@@ -3,10 +3,23 @@ extends CharacterBody2D
 
 signal departed(actor: BattleHero)
 signal summon_requested(actor: BattleHero, action: HeroSkill)
+signal projectile_requested(shot: CombatProjectile, origin: Vector2)
+
+enum TestMode { BOTH, BASIC, PRIMARY, MANUAL }
+const SUPPORT := [HeroSkill.Action.HEAL, HeroSkill.Action.ANTHEM, HeroSkill.Action.JUDGMENT]
+
+class Pulse:
+	var area: HeroActionArea
+	var action: HeroSkill
+	var power: float
+	var left: int
+	var duration: float
+	var elapsed: float
+	var next_hit: float
+	var first := false
 
 const Recovery := 0.5
 const BodyRadius := 7.0
-const KnightReach := 52.0
 const Group := preload("res://scripts/combat/lightweight_enemy_group.gd")
 
 var mastery_levels: Dictionary = {}
@@ -23,6 +36,19 @@ var recovery_left: float
 var basic_hits: int
 var skill_hits: int
 var power: float
+var test_mode := TestMode.BOTH
+var allies: Array[BattleHero] = []
+var can_summon: Callable
+var applications: int
+var _resolved: AttributeResolver.Resolution
+var _blessing: SkillStatus
+var _anthem: SkillStatus
+var _shield_left: float
+var _hit_frames: PackedInt32Array
+var _hit_index: int
+var _windup_fps: float
+var _locked_point: Vector2
+var _cue_generation: int
 var lifetime := -1.0
 var _group: Group
 var _effects: DeathEffects
@@ -39,12 +65,10 @@ var _direction := Vector2.RIGHT
 var _windup: float
 var _guard_left: float
 var _channel_left: float
-var _pulse: SkillStatus
-var _pulse_area: HeroActionArea
-var _pulse_limit: int
+var _pulses: Array[Pulse] = []
 var _area: HeroActionArea
 var _area_left: float
-var _frames := {}
+
 
 
 func setup(definition: HeroConfig, rank: int, regeneration: float, group: Group,
@@ -90,6 +114,8 @@ func _resolve_level(rank: int) -> float:
 	var values: Dictionary[StringName, float] = {
 		&"ATTRIBUTE.max_hp": _base_hp, &"ATTRIBUTE.attack_damage": _base_power,
 		&"ATTRIBUTE.move_speed": _speed, &"ATTRIBUTE.hp_regeneration": _regeneration,
+		&"ATTRIBUTE.attack_interval": config.attack_interval,
+		&"ATTRIBUTE.attack_reach": config.combat_reach_override if config.combat_reach_override > 0.0 else config.attack_reach,
 	}
 	var modifiers: Array[AttributeResolver.Modifier] = [
 		AttributeResolver.Modifier.new(&"run_level_hp", AttributeResolver.Scope.ATTRIBUTE,
@@ -103,11 +129,11 @@ func _resolve_level(rank: int) -> float:
 		&"attack_damage", AttributeResolver.Operation.MULTIPLY, 1.0 + 0.02 * int(mastery_levels.get("attack", 0))))
 	modifiers.append(AttributeResolver.Modifier.new(&"bestiary_attack", AttributeResolver.Scope.ATTRIBUTE,
 		&"attack_damage", AttributeResolver.Operation.MULTIPLY, 1.0 + bestiary_attack_bonus))
-	var resolved := AttributeResolver.resolve(AttributeResolver.Reference.new(values), modifiers)
-	power = resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"attack_damage")
-	_regeneration = resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"hp_regeneration")
-	_speed = resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"move_speed")
-	return resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"max_hp")
+	_resolved = AttributeResolver.resolve(AttributeResolver.Reference.new(values), modifiers)
+	power = _resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"attack_damage")
+	_regeneration = _resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"hp_regeneration")
+	_speed = _resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"move_speed")
+	return _resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"max_hp")
 
 
 func upgrade(rank: int) -> void:
@@ -137,7 +163,8 @@ func advance(delta: float) -> void:
 		_guard_left = maxf(0.0, _guard_left - delta)
 		if _guard_left <= 0.0:
 			health.guardian_reduction = 0.0
-	_advance_pulse(delta)
+	_advance_statuses(delta)
+	_advance_pulses(delta)
 	if _area_left > 0.0:
 		_area_left = maxf(0.0, _area_left - delta)
 		queue_redraw()
@@ -147,37 +174,85 @@ func advance(delta: float) -> void:
 	recovery_left = maxf(0.0, recovery_left - delta)
 	if _action != null:
 		_windup -= delta
-		if _windup <= 0.000001:
-			_resolve_action()
+		while _action != null and _windup <= 0.000001:
+			_resolve_hit()
 		return
 	_channel_left = maxf(0.0, _channel_left - delta)
-	if recovery_left > 0.0 or _channel_left > 0.0:
+	if recovery_left > 0.0 or _channel_left > 0.0 or test_mode == TestMode.MANUAL:
 		return
+	var allow_primary := test_mode != TestMode.BASIC
+	var allow_basic := test_mode != TestMode.PRIMARY
+	_refresh_target()
+	if allow_primary and _try_action(_skill):
+		return
+	if allow_basic and _try_action(_basic):
+		return
+	if _target != null:
+		var reach := _reach(_basic) if allow_basic else (_reach(_skill) if _skill != null else 0.0)
+		if global_position.distance_squared_to(_target.global_position) > reach * reach:
+			_move(_target.global_position, delta)
+			return
+	visual.advance_locomotion(0.0, _speed, false)
+
+
+func request_action(primary: bool) -> bool:
+	if not health.is_alive() or _action != null or _channel_left > 0.0 or recovery_left > 0.0:
+		return false
+	_refresh_target()
+	return _try_action(_skill if primary else _basic)
+
+
+func _refresh_target() -> void:
 	if not is_instance_valid(_target) or not _target.is_targetable() \
 			or not _target.within_reach(global_position, config.detection_radius):
 		_target = CombatTarget.closest(_group.live_targets(), global_position, global_position, config.detection_radius)
-	if _target == null:
-		visual.advance_locomotion(0.0, _speed, false)
-		return
-	var offset := _target.global_position - global_position
-	var basic_reach := _reach(_basic)
-	if _skill != null and skill_left <= 0.0 and offset.length_squared() <= _reach(_skill) ** 2:
-		skill_left = _skill.cooldown
+
+
+func _try_action(action: HeroSkill) -> bool:
+	if action == null:
+		return false
+	var primary := action == _skill
+	if (skill_left if primary else basic_left) > 0.0:
+		return false
+	var offset := Vector2.ZERO
+	if action.action == HeroSkill.Action.SUMMON:
+		if config.id != &"necromancer" or not can_summon.is_valid() or not can_summon.call(self, action):
+			return false
+	elif action.action not in SUPPORT:
+		if _target == null:
+			return false
+		offset = _target.global_position - global_position
+		if offset.length_squared() > _reach(action) ** 2:
+			return false
+	if primary:
+		skill_left = action.cooldown
 		bars.set_remaining(skill_left)
-		_begin_action(_skill, offset)
-	elif basic_left <= 0.0 and offset.length_squared() <= basic_reach * basic_reach:
-		basic_left = config.attack_interval
-		_begin_action(_basic, offset)
-	elif offset.length_squared() > basic_reach * basic_reach:
-		_move(_target.global_position, delta)
 	else:
-		visual.advance_locomotion(0.0, _speed, false)
+		basic_left = effective_basic_interval()
+	_begin_action(action, offset)
+	return true
+
+
+func effective_basic_interval() -> float:
+	var frequency := 1.0 + (_anthem.magnitude if _anthem != null else 0.0)
+	return _resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"attack_interval") / frequency
+
+
+func effective_power() -> float:
+	return power * (1.0 + (_blessing.magnitude if _blessing != null else 0.0))
+
+
+func effective_stats() -> Dictionary:
+	return {"hp": health.current, "max_hp": health.maximum, "attack": effective_power(),
+		"speed": _speed, "detection": config.detection_radius, "regen": _regeneration,
+		"basic_reach": _reach(_basic), "basic_interval": effective_basic_interval(),
+		"primary_reach": _reach(_skill) if _skill != null else 0.0,
+		"primary_interval": _skill.cooldown if _skill != null else 0.0}
 
 
 func _reach(action: HeroSkill) -> float:
-	var baseline := KnightReach if config.id == &"knight" else config.attack_reach
-	return config.detection_radius if action.action == HeroSkill.Action.SUMMON \
-		else action.attack_reach_for(baseline, config.attack_reach)
+	return config.detection_radius if action.action == HeroSkill.Action.SUMMON else action.attack_reach_for(
+		_resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"attack_reach"), config.attack_reach)
 
 
 func _move(destination: Vector2, delta: float) -> void:
@@ -195,8 +270,7 @@ func reposition(point: Vector2) -> bool:
 	if not health.is_alive() or not _bounds.has_point(point) or not _group.is_spawn_clear(point):
 		return false
 	_action = null
-	_pulse = null
-	_channel_left = 0.0
+	_cancel_channel()
 	_target = null
 	visual.stop_timed_action()
 	global_position = point
@@ -207,107 +281,341 @@ func reposition(point: Vector2) -> bool:
 
 func _begin_action(action: HeroSkill, offset: Vector2) -> void:
 	_action = action
+	_locked_point = global_position + offset
 	_direction = offset.normalized() if offset.length_squared() > 0.0 else _direction
 	if absf(_direction.x) > 0.01:
 		visual.flip_h = _direction.x < 0.0
 	var animation := config.animation
-	var fps := action.animation_fps if action.animation_fps > 0.0 else animation.skill_fps
+	_windup_fps = action.animation_fps if action.animation_fps > 0.0 else animation.skill_fps
 	var frame := animation.skill_apply_frame if action == _skill else animation.basic_frame
-	if not action.hit_frames.is_empty():
-		frame = action.hit_frames[0]
-	_windup = maxf(0.0, (frame - action.animation_first_frame) / fps)
+	_hit_frames = action.hit_frames if not action.hit_frames.is_empty() else PackedInt32Array([frame])
+	_hit_index = 0
+	_windup = maxf(0.0, (_hit_frames[0] - action.animation_first_frame) / _windup_fps)
 	var duration := action.execution_duration if action.execution_duration > 0.0 \
-		else (5 - action.animation_first_frame) / fps
-	visual.play_timed_action(true, fps, duration, false, action.hold_last_frame, action.animation_first_frame)
+		else (5 - action.animation_first_frame) / _windup_fps
+	visual.play_timed_action(true, _windup_fps, duration, action.loop_animation,
+		action.hold_last_frame, action.animation_first_frame)
+	if action.action != HeroSkill.Action.SUMMON:
+		_emit_effects(action, HeroActionEffect.Event.START, _locked_point, global_position)
 
 
-func _resolve_action() -> void:
+func _resolve_hit() -> void:
 	var action := _action
-	_action = null
-	if action.action == HeroSkill.Action.SUMMON:
-		if config.id == &"necromancer":
-			summon_requested.emit(self, action)
-		return
-	var center := global_position
-	var target_point := center
-	if is_instance_valid(_target) and _target.is_targetable():
-		target_point = _target.global_position
-	if action.action == HeroSkill.Action.TARGET_AREA:
-		if center.distance_squared_to(target_point) > _reach(action) ** 2:
-			return
-		center = target_point
-	_area = HeroActionArea.from_skill(action, center, _direction, _reach(action))
-	if _area.shape == HeroSkill.Action.LINE:
-		_area.size.y += action.area_width_bonus
-	if action.action == HeroSkill.Action.SINGLE:
-		_area.shape = HeroSkill.Action.CONE
-		_area.angle = deg_to_rad(55.0)
-		_area.radius = _reach(action)
-	var targets := _area.targets(_group.live_targets(), 0 if action == _basic else action.limit)
-	for enemy in targets:
-		enemy.receive_damage(power * action.damage * action.initial_damage_scale)
-	if action == _basic:
-		basic_hits += targets.size()
+	var first := _hit_index == 0
+	_hit_index += 1
+	if _hit_index < _hit_frames.size():
+		_windup += (_hit_frames[_hit_index] - _hit_frames[_hit_index - 1]) / _windup_fps
 	else:
-		skill_hits += targets.size()
-		if action.damage_reduction > 0.0:
-			health.guardian_reduction = action.damage_reduction
-			_guard_left = action.duration
-		if action.pulse_attack_scale > 0.0 and action.hits > 0 and action.tick_interval > 0.0:
-			_pulse = SkillStatus.new(action.duration, 0)
-			_pulse.ticks = action.hits
-			_pulse.interval = action.tick_interval
-			_pulse.next_tick = action.tick_interval
-			_pulse.tick_damage = power * action.damage * action.pulse_attack_scale
-			_pulse_area = _area
-			_pulse_limit = action.limit
-			_channel_left = action.execution_duration
-	for effect in action.effects:
-		if effect.event == HeroActionEffect.Event.APPLY or effect.event == HeroActionEffect.Event.IMPACT:
-			play_effect(effect, target_point if effect.origin == HeroActionEffect.Origin.TARGET else global_position)
+		_action = null
+	applications += 1
+	if action.action == HeroSkill.Action.SUMMON:
+		summon_requested.emit(self, action)
+		return
+	var has_target := is_instance_valid(_target) and _target.is_targetable()
+	var target_point := _target.global_position if has_target else _locked_point
+	if action.action in [HeroSkill.Action.MISSILE, HeroSkill.Action.FLASK]:
+		if (has_target and global_position.distance_squared_to(target_point) <= _reach(action) ** 2) \
+				or (not has_target and action.action == HeroSkill.Action.FLASK):
+			_launch(action, target_point)
+		return
+	if action.action == HeroSkill.Action.TARGET_AREA and not has_target:
+		return
+	if action.action == HeroSkill.Action.GRASP:
+		target_point = _grasp_center(action, target_point)
+	var area := _make_area(action, target_point)
+	if first:
+		_emit_effects(action, HeroActionEffect.Event.APPLY, target_point, area.origin)
+		if action.hold_last_frame:
+			visual.hold_action_frame()
+	if action.action in SUPPORT:
+		_apply_support(action, area)
+		if action.action != HeroSkill.Action.JUDGMENT:
+			return
+	if action.damage_reduction > 0.0:
+		health.guardian_reduction = action.damage_reduction
+		_guard_left = action.duration
+	_apply_damage_area(action, area, effective_power(), first)
+
+
+func _make_area(action: HeroSkill, point: Vector2, direction := Vector2.ZERO) -> HeroActionArea:
+	var center := point if action.action in [HeroSkill.Action.TARGET_AREA, HeroSkill.Action.GRASP,
+		HeroSkill.Action.FLASK, HeroSkill.Action.MISSILE] else global_position
+	var area := HeroActionArea.from_skill(action, center, _direction if direction.is_zero_approx() else direction,
+		_reach(action))
+	area.radius += action.area_radius_bonus
+	if area.shape == HeroSkill.Action.LINE:
+		area.size.y += action.area_width_bonus
+	if action.action in [HeroSkill.Action.SINGLE, HeroSkill.Action.TWIN]:
+		area.shape = HeroSkill.Action.CONE
+		area.angle = deg_to_rad(action.basic_cone_angle * 0.5)
+		area.radius = _reach(action)
+	return area
+
+
+func preview_area(primary: bool, point: Vector2) -> HeroActionArea:
+	var action := _skill if primary else _basic
+	if action == null:
+		return null
+	var direction := _direction
+	var offset := point - global_position
+	if not offset.is_zero_approx():
+		direction = offset.normalized()
+	return _make_area(action, point, direction)
+
+
+func _grasp_center(action: HeroSkill, fallback: Vector2) -> Vector2:
+	var best := fallback
+	var largest := 0
+	var candidates := _group.live_targets()
+	for candidate in candidates:
+		if not candidate.is_targetable() or not candidate.within_reach(global_position, _reach(action)):
+			continue
+		var count := _make_area(action, candidate.global_position).count_targets(candidates, action.limit)
+		if count > largest:
+			best = candidate.global_position
+			largest = count
+			if action.limit > 0 and count >= action.limit:
+				break
+	return best
+
+
+func _launch(action: HeroSkill, point: Vector2) -> void:
+	var shot := CombatProjectile.new()
+	shot.source = self
+	shot.source_is_hero = true
+	shot.source_active = health.is_alive
+	shot.target = _target if is_instance_valid(_target) else null
+	shot.skill = action
+	shot.speed = action.projectile_speed if action.projectile_speed > 0.0 else config.projectile_speed
+	shot.fixed = action.action == HeroSkill.Action.FLASK
+	shot.destination = point + action.projectile_landing_offset
+	shot.arc_height = action.projectile_arc
+	shot.visual_offset = action.projectile_visual_offset
+	shot.magic = config.attack == HeroConfig.Attack.MAGIC
+	shot.launch_origin = global_position + config.animation.thrust_origin
+	shot.impact = _impact.bind(action, effective_power())
+	projectile_requested.emit(shot, shot.launch_origin)
+	for spec in action.effects:
+		if spec != null and spec.event == HeroActionEffect.Event.FLIGHT and spec.valid_sheet():
+			shot.flight_visual = HeroCombatVfx.spawn(spec, shot, shot.global_position, _direction, action.duration)
+			shot.flight_aim = spec.aim
+			shot.flight_offset = shot.flight_visual.global_position - shot.global_position
+			shot.sprite_effect = true
+			break
+
+
+func _impact(target: CombatTarget, point: Vector2, action: HeroSkill, cast_power: float) -> void:
+	if not health.is_alive():
+		return
+	var center := target.global_position if action.action != HeroSkill.Action.FLASK and is_instance_valid(target) else point
+	var area := _make_area(action, center)
+	_emit_effects(action, HeroActionEffect.Event.IMPACT, point, center)
+	if action.action == HeroSkill.Action.FLASK:
+		_apply_damage_area(action, area, cast_power, true)
+		return
+	if not is_instance_valid(target) or not target.is_targetable():
+		return
+	target.receive_damage(action.flat_damage + cast_power * action.damage)
+	_count_hits(action, 1)
+	if action.radius > 0.0 and action.secondary > 0.0:
+		var nearby := area.targets(_group.live_targets(), 0)
+		nearby.erase(target)
+		if action.limit > 0 and nearby.size() > action.limit:
+			nearby.resize(action.limit)
+		for enemy in nearby:
+			enemy.receive_damage(action.flat_damage + cast_power * action.secondary)
+		_count_hits(action, nearby.size())
+	_show_area(area)
+
+
+func _apply_damage_area(action: HeroSkill, area: HeroActionArea, cast_power: float, first: bool) -> void:
+	if first and action.leaves_damage_area():
+		var placed := false
+		for spec in action.effects:
+			if spec == null or spec.placement_damage_radius_ratio <= 0.0 or spec.placements.is_empty():
+				continue
+			placed = true
+			for index in spec.placements.size():
+				var focus := HeroActionArea.new()
+				focus.shape = HeroSkill.Action.CIRCLE
+				focus.origin = spec.placement_point(area.origin, action.radius, index)
+				focus.radius = action.radius * spec.placement_damage_radius_ratio
+				focus.uses_impact_point = area.uses_impact_point
+				_schedule_pulse(action, focus, cast_power, spec.placement_delay(index), spec.sequence_duration(), true)
+		if not placed:
+			_schedule_pulse(action, area, cast_power, 0.0, action.duration, false)
+		if action.execution_duration > 0.0:
+			_channel_left = maxf(0.0, action.execution_duration - (_hit_frames[0] - action.animation_first_frame) / _windup_fps)
+		if placed:
+			return
+	_damage_targets(action, area, cast_power, false)
+	_show_area(area)
+
+
+func _damage_targets(action: HeroSkill, area: HeroActionArea, cast_power: float, pulsing: bool) -> void:
+	var multiplier := action.damage
+	var scale_value := action.initial_damage_scale
+	if pulsing:
+		multiplier = action.damage * action.pulse_attack_scale if action.pulse_attack_scale > 0.0 \
+			else action.secondary * action.pulse_secondary_scale
+		scale_value = 1.0
+	if scale_value <= 0.0:
+		return
+	var limit := 0 if action == _basic else action.limit
+	if pulsing and limit > 0:
+		limit += action.pulse_limit_bonus
+	var targets := area.targets(_group.live_targets(), limit)
+	var landed := 0
+	for index in targets.size():
+		var amount := multiplier
+		if not pulsing and index > 0 and action.action == HeroSkill.Action.LINE \
+				and not action.leaves_damage_area() and action.secondary > 0.0:
+			amount = action.secondary
+		var damage := maxf(0.0, (action.flat_damage + cast_power * amount) * scale_value)
+		if damage > 0.0:
+			targets[index].receive_damage(damage)
+			landed += 1
+	_count_hits(action, landed)
+
+
+func _schedule_pulse(action: HeroSkill, area: HeroActionArea, cast_power: float, delay: float,
+		duration: float, initial: bool) -> void:
+	var pulse := Pulse.new()
+	pulse.action = action
+	pulse.area = area
+	pulse.power = cast_power
+	pulse.left = action.hits if action.hits > 1 else -1
+	pulse.duration = delay + duration
+	pulse.next_hit = delay if initial else delay + action.tick_interval
+	pulse.first = initial
+	_pulses.append(pulse)
+
+
+func _advance_pulses(delta: float) -> void:
+	for index in range(_pulses.size() - 1, -1, -1):
+		var pulse := _pulses[index]
+		pulse.elapsed += delta
+		while pulse.next_hit <= minf(pulse.duration, pulse.elapsed) + 0.000001 and pulse.left != 0:
+			_damage_targets(pulse.action, pulse.area, pulse.power, not pulse.first)
+			_show_area(pulse.area)
+			if not pulse.first and pulse.left > 0:
+				pulse.left -= 1
+			pulse.first = false
+			pulse.next_hit += pulse.action.tick_interval
+		if pulse.left == 0 or pulse.elapsed >= pulse.duration:
+			_pulses.remove_at(index)
+
+
+func _cancel_channel() -> void:
+	if _channel_left > 0.0:
+		for index in range(_pulses.size() - 1, -1, -1):
+			if _pulses[index].action.execution_duration > 0.0:
+				_pulses.remove_at(index)
+	_channel_left = 0.0
+
+
+func _apply_support(action: HeroSkill, area: HeroActionArea) -> void:
+	for ally in allies:
+		if not ally.health.is_alive():
+			continue
+		var point := ally.global_position
+		var area_point := point + ally.config.animation.thrust_origin if area.uses_impact_point else point
+		if not area.contains(area_point):
+			continue
+		match action.action:
+			HeroSkill.Action.HEAL:
+				ally.health.heal(ally.health.maximum * action.magnitude)
+				ally._blessing = SkillStatus.new(action.duration, 0, action.blessing_power)
+			HeroSkill.Action.ANTHEM:
+				ally._anthem = SkillStatus.new(action.duration, 0, action.magnitude)
+			HeroSkill.Action.JUDGMENT:
+				ally.health.shield = maxf(ally.health.shield, ally.health.maximum * action.magnitude)
+				ally._shield_left = action.duration
+		_emit_effects(action, HeroActionEffect.Event.ALLY, point, point, ally)
+	_show_area(area)
+
+
+func _advance_statuses(delta: float) -> void:
+	if _blessing != null:
+		_blessing.remaining -= delta
+		if _blessing.remaining <= 0.0:
+			_blessing = null
+	if _anthem != null:
+		_anthem.remaining -= delta
+		if _anthem.remaining <= 0.0:
+			_anthem = null
+	if _shield_left > 0.0:
+		_shield_left -= delta
+		if _shield_left <= 0.0:
+			health.shield = 0.0
+
+
+func _count_hits(action: HeroSkill, count: int) -> void:
+	if action == _basic:
+		basic_hits += count
+	else:
+		skill_hits += count
+
+
+func _show_area(area: HeroActionArea) -> void:
+	_area = area
 	_area_left = 0.16
 	queue_redraw()
 
 
-func _advance_pulse(delta: float) -> void:
-	if _pulse == null:
-		return
-	_pulse.next_tick -= delta
-	if _pulse.next_tick <= 0.000001:
-		var targets := _pulse_area.targets(_group.live_targets(), _pulse_limit)
-		for enemy in targets:
-			enemy.receive_damage(_pulse.tick_damage)
-		skill_hits += targets.size()
-		_pulse.next_tick += _pulse.interval
-		_pulse.ticks -= 1
-		if _pulse.ticks == 0:
-			_pulse = null
+func _emit_effects(action: HeroSkill, event: HeroActionEffect.Event, target_point: Vector2,
+		area_point: Vector2, ally: BattleHero = null) -> void:
+	for spec in action.effects:
+		if spec == null or spec.event != event or not spec.valid_sheet():
+			continue
+		var point := global_position
+		match spec.origin:
+			HeroActionEffect.Origin.TARGET, HeroActionEffect.Origin.TARGET_CENTER:
+				point = target_point
+			HeroActionEffect.Origin.GROUND:
+				point = area_point
+			HeroActionEffect.Origin.WEAPON:
+				point += config.animation.thrust_origin
+		if ally != null:
+			point = ally.global_position
+		var parent: Node2D = get_parent()
+		if spec.follow:
+			parent = ally if ally != null else self
+		var count := maxi(1, spec.placements.size())
+		for index in count:
+			var where := spec.placement_point(point, action.radius, index)
+			var delay := spec.placement_delay(index)
+			if event == HeroActionEffect.Event.START:
+				delay += maxf(0.0, (spec.emission_frame - action.animation_first_frame) / _windup_fps)
+			if delay > 0.0:
+				get_tree().create_timer(delay, false, true).timeout.connect(
+					_play_delayed.bind(spec, parent, where, _direction, action.duration, _cue_generation))
+			else:
+				HeroCombatVfx.spawn(spec, parent, where, _direction, action.duration)
+
+
+func _play_delayed(spec: HeroActionEffect, parent: Node2D, point: Vector2, direction: Vector2,
+		duration: float, generation: int) -> void:
+	if generation == _cue_generation and is_instance_valid(parent) and health.is_alive():
+		HeroCombatVfx.spawn(spec, parent, point, direction, duration)
 
 
 func play_effect(spec: HeroActionEffect, point: Vector2) -> void:
-	if spec.texture == null or spec.frame_size.x < 1 or spec.frame_size.y < 1:
-		return
-	if not _frames.has(spec):
-		var frames := SpriteFrames.new()
-		frames.set_animation_loop(&"default", false)
-		frames.set_animation_speed(&"default", spec.fps)
-		var columns := spec.texture.get_width() / float(spec.frame_size.x)
-		for index in spec.frame_count:
-			var frame := AtlasTexture.new()
-			frame.atlas = spec.texture
-			var row := floori(index / columns)
-			frame.region = Rect2(Vector2i(index % int(columns), row) * spec.frame_size, spec.frame_size)
-			frames.add_frame(&"default", frame)
-		_frames[spec] = frames
-	var effect := AnimatedSprite2D.new()
-	effect.sprite_frames = _frames[spec]
-	effect.scale = spec.scale
-	effect.rotation = _direction.angle() if spec.aim else 0.0
-	effect.z_index = spec.z_index
-	get_parent().add_child(effect)
-	effect.global_position = point + Vector2(spec.offset.x, 0).rotated(_direction.angle()) + Vector2(0, spec.offset.y)
-	effect.animation_finished.connect(effect.queue_free)
-	effect.play()
+	HeroCombatVfx.spawn(spec, get_parent(), point, _direction, 0.0)
+
+
+func clear_actions() -> void:
+	_cue_generation += 1
+	_action = null
+	_target = null
+	_channel_left = 0.0
+	_pulses.clear()
+	_area_left = 0.0
+	visual.stop_timed_action()
+	for child in get_children():
+		if child is HeroCombatVfx:
+			child.queue_free()
+	queue_redraw()
 
 
 func _die() -> void:
@@ -315,6 +623,7 @@ func _die() -> void:
 	set_deferred("collision_layer", 0)
 	set_deferred("collision_mask", 0)
 	_action = null
+	_pulses.clear()
 	visual.show_faint()
 	_effects.play_hero(visual, null, config.animation.faint_hold)
 	hide()

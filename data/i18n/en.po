@@ -440,3 +440,303 @@ msgstr "Total: %d"
 
 msgid "RESULT_REWARDS"
 msgstr "Rewards"
+
+msgid "LAB_TITLE"
+msgstr "Hero Lab"
+
+msgid "LAB_LEVEL"
+msgstr "Level %d"
+
+msgid "LAB_ONE"
+msgstr "Spawn one"
+
+msgid "LAB_GROUP"
+msgstr "Spawn group"
+
+msgid "LAB_AUTO_BOTH"
+msgstr "Automatic: Basic + Primary"
+
+msgid "LAB_AUTO_BASIC"
+msgstr "Automatic: Basic only"
+
+msgid "LAB_AUTO_PRIMARY"
+msgstr "Automatic: Primary only"
+
+msgid "LAB_MANUAL"
+msgstr "Manual"
+
+msgid "LAB_BASIC"
+msgstr "Test Basic"
+
+msgid "LAB_PRIMARY"
+msgstr "Test Primary"
+
+msgid "LAB_GEOMETRY"
+msgstr "Range and impact area"
+
+msgid "LAB_WOUND"
+msgstr "Add / wound an ally"
+
+msgid "LAB_CLEAR"
+msgstr "Clear targets"
+
+msgid "LAB_RESET"
+msgstr "Reset scenario"
+
+msgid "LAB_EXIT"
+msgstr "Return to World"
+
+msgid "THEME_ALCHEMIST_1"
+msgstr "Volatile Mixture"
+
+msgid "THEME_ALCHEMIST_2"
+msgstr "Field Tonic"
+
+msgid "THEME_ALCHEMIST_3"
+msgstr "Stone Solvent"
+
+msgid "THEME_ALCHEMIST_4"
+msgstr "Mason's Compound"
+
+msgid "THEME_ALCHEMIST_5"
+msgstr "Great Elixir"
+
+msgid "THEME_ARCHER_1"
+msgstr "Arrow Volley"
+
+msgid "THEME_ARCHER_2"
+msgstr "Scout's Bandage"
+
+msgid "THEME_ARCHER_3"
+msgstr "Broadhead Volley"
+
+msgid "THEME_ARCHER_4"
+msgstr "Arrow Curtain"
+
+msgid "THEME_ARCHER_5"
+msgstr "Skyfall Volley"
+
+msgid "THEME_ASSASSIN_1"
+msgstr "Hidden Blades"
+
+msgid "THEME_ASSASSIN_2"
+msgstr "Escape Tonic"
+
+msgid "THEME_ASSASSIN_3"
+msgstr "Twin Ambush"
+
+msgid "THEME_ASSASSIN_4"
+msgstr "Night Cut"
+
+msgid "THEME_ASSASSIN_5"
+msgstr "Silent Execution"
+
+msgid "THEME_BARBARIAN_1"
+msgstr "Axe Hail"
+
+msgid "THEME_BARBARIAN_2"
+msgstr "Survivor's Draught"
+
+msgid "THEME_BARBARIAN_3"
+msgstr "Rending Sweep"
+
+msgid "THEME_BARBARIAN_4"
+msgstr "Blood Frenzy"
+
+msgid "THEME_BARBARIAN_5"
+msgstr "Horde Breaker"
+
+msgid "THEME_BARD_1"
+msgstr "Healing Verse"
+
+msgid "THEME_BARD_2"
+msgstr "Dissonance"
+
+msgid "THEME_BARD_3"
+msgstr "Mason's Song"
+
+msgid "THEME_BARD_4"
+msgstr "Chorus of Renewal"
+
+msgid "THEME_BARD_5"
+msgstr "Finale of Thunder"
+
+msgid "THEME_CLERIC_1"
+msgstr "First Prayer"
+
+msgid "THEME_CLERIC_2"
+msgstr "Consecrated Stone"
+
+msgid "THEME_CLERIC_3"
+msgstr "Hallowed Light"
+
+msgid "THEME_CLERIC_4"
+msgstr "Rite of Restoration"
+
+msgid "THEME_CLERIC_5"
+msgstr "Sanctuary's Grace"
+
+msgid "THEME_DRUID_1"
+msgstr "Thorn Patch"
+
+msgid "THEME_DRUID_2"
+msgstr "Herbal Poultice"
+
+msgid "THEME_DRUID_3"
+msgstr "Bramble Ring"
+
+msgid "THEME_DRUID_4"
+msgstr "Living Rampart"
+
+msgid "THEME_DRUID_5"
+msgstr "Ancient Grove"
+
+msgid "THEME_FIREMAGE_1"
+msgstr "Cinder Flare"
+
+msgid "THEME_FIREMAGE_2"
+msgstr "Warmth of Embers"
+
+msgid "THEME_FIREMAGE_3"
+msgstr "Fireburst"
+
+msgid "THEME_FIREMAGE_4"
+msgstr "Scorching Circle"
+
+msgid "THEME_FIREMAGE_5"
+msgstr "Inferno"
+
+msgid "THEME_GUARDIAN_1"
+msgstr "Field Brace"
+
+msgid "THEME_GUARDIAN_2"
+msgstr "Shield Sweep"
+
+msgid "THEME_GUARDIAN_3"
+msgstr "Guardian's Aid"
+
+msgid "THEME_GUARDIAN_4"
+msgstr "Rampart Renewal"
+
+msgid "THEME_GUARDIAN_5"
+msgstr "Last Bulwark"
+
+msgid "THEME_KNIGHT_1"
+msgstr "Cleave"
+
+msgid "THEME_KNIGHT_2"
+msgstr "First Aid"
+
+msgid "THEME_KNIGHT_3"
+msgstr "Repair"
+
+msgid "THEME_KNIGHT_4"
+msgstr "Steel Circle"
+
+msgid "THEME_KNIGHT_5"
+msgstr "Oath of Relief"
+
+msgid "THEME_LANCER_1"
+msgstr "Spear Rain"
+
+msgid "THEME_LANCER_2"
+msgstr "Rider's Remedy"
+
+msgid "THEME_LANCER_3"
+msgstr "Pike Barrage"
+
+msgid "THEME_LANCER_4"
+msgstr "Palisade Repair"
+
+msgid "THEME_LANCER_5"
+msgstr "Impaling Storm"
+
+msgid "THEME_MAGE_1"
+msgstr "Arcane Burst"
+
+msgid "THEME_MAGE_2"
+msgstr "Arcane Renewal"
+
+msgid "THEME_MAGE_3"
+msgstr "Rune Masonry"
+
+msgid "THEME_MAGE_4"
+msgstr "Mana Storm"
+
+msgid "THEME_MAGE_5"
+msgstr "Starfall"
+
+msgid "THEME_NECROMANCER_1"
+msgstr "Bone Shards"
+
+msgid "THEME_NECROMANCER_2"
+msgstr "Soul Draught"
+
+msgid "THEME_NECROMANCER_3"
+msgstr "Grave Echo"
+
+msgid "THEME_NECROMANCER_4"
+msgstr "Ossuary Repair"
+
+msgid "THEME_NECROMANCER_5"
+msgstr "Abyssal Rupture"
+
+msgid "THEME_PALADIN_1"
+msgstr "Protective Rite"
+
+msgid "THEME_PALADIN_2"
+msgstr "Radiant Sweep"
+
+msgid "THEME_PALADIN_3"
+msgstr "Mercy's Light"
+
+msgid "THEME_PALADIN_4"
+msgstr "Sacred Repairs"
+
+msgid "THEME_PALADIN_5"
+msgstr "Dawn's Reckoning"
+
+msgid "THEME_DAMAGE"
+msgstr "Deal %.1f damage in a %.0f px area."
+
+msgid "THEME_HEAL"
+msgstr "Restore up to %.1f HP to a living hero."
+
+msgid "THEME_REPAIR"
+msgstr "Restore up to %.1f tower HP."
+
+msgid "THEME_OFFENSE"
+msgstr "Offensive"
+
+msgid "THEME_SUPPORT"
+msgstr "Support"
+
+msgid "THEME_ANY_COST"
+msgstr "Any cost"
+
+msgid "THEME_ANY_TYPE"
+msgstr "Any type"
+
+msgid "THEME_RANK"
+msgstr "Card %s"
+
+msgid "THEME_PREP_POOL"
+msgstr "Available cards: %s"
+
+msgid "THEME_NEW"
+msgstr "NEW"
+
+msgid "LAB_DRAG"
+msgstr "Drag the hero to a free position."
+
+msgid "LAB_ACTION_OK"
+msgstr "Action started."
+
+msgid "LAB_ACTION_BLOCKED"
+msgstr "Check range, valid target and cooldown."
+
+msgid "LAB_SPAWNED"
+msgstr "Enemies spawned: %d."
+
+msgid "LAB_STATS"
+msgstr "HP %.1f / %.1f · ATK %.2f\nSpeed %.1f · Detection %.0f\nRegeneration %.2f HP/s\nBasic: %.0f px · %.2f / %.2f s\nPrimary: %.0f px · %.2f / %.2f s"

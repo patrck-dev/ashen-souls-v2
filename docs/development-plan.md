@@ -42,9 +42,9 @@
 | **V2-08 Hero Mastery** | Hero Souls por participação elegível, upgrades individuais e ranks orientados a dados, iniciar com subset validável. | Efeitos reais, cálculo único, salvamento idempotente e sem alterar save de testes. **Parar.** |
 | **V2-09 Global Mastery** | Melhorias globais somente sistêmicas/tower; grafo de upgrades sem cruzamentos; conectar efeitos reais à mão, energia, torre conforme especificação. | Custos, gates, efeitos e persistência testados. **Parar.** |
 | **V2-10 Bestiary** | Descoberta por espécie, kills elegíveis inclusive derrota, thresholds de domínio e bônus passivos; consolidar sem duplicidade por ID de run. | Avanço real e bônus resolvidos sem polling por inimigo. **Parar.** |
-| **V2-11 Bosses & Relics** | Primeiro boss e primeira recompensa de relíquia, equipar antes da partida, 3 slots, efeitos orientados a eventos; ampliar catálogo depois. | Gate, primeira vitória e efeito validado; sem recursão. **Parar.** |
-| **V2-12 Content Expansion** | Expandir classes, cartas, bosses, trials e fases conforme aprovação caso a caso; substituir placeholders mediante assets fornecidos. | Cada conteúdo com testes funcionais e de balanceamento, sem gerar massa de conteúdo não validado. **Parar.** |
-| **V2-13 Polish & Performance** | Acabamento visual gradual, profiling CPU/GPU/memória/GC e escala de horda, otimizações mensuradas, ajustes de UX, localização e save. | Benchmarks com hardware/condições/fps explicitados; regressões e qualidade aprovadas. |
+| **V2-11 Bosses & Relics** | Varkhan, primeira recompensa de relíquia e equipamento antes da partida. Oito chefes demonstrativos conforme o escopo revisado. | **Aprovada pelo desenvolvedor.** [Relatório](reports/v2-11.md). |
+| **V2-12 Content Expansion** | Expansão em nove subetapas, com aceite separado conforme a ordem abaixo. | **V2-12.2 implementada e disponível para avaliação pelo F5.** |
+| **V2-13 Polish & Performance** | Refinamento visual e de UX, desempenho e preparação para distribuição. | Benchmarks com hardware/condições/fps explicitados; regressões e qualidade aprovadas. |
 
 **Dependências:** V2-00 → Combat Core → Wave Director → Energy/Cards → Hero Composition → Vertical Slice. Metaprogressão e conteúdo extensivo somente após aprovação do slice. Etapas podem ser subdivididas internamente quando reduzirem risco, sem execução automática além do gate autorizado.
 
@@ -73,7 +73,23 @@ Após cada etapa, registrar em `docs/reports/v2-XX.md`: escopo executado, arquiv
 
 Manter o [registro de desenvolvimento](development-log.md) atualizado com a etapa corrente, as entregas, os testes e as pendências.
 
-**Próximo gate:** validar V2-10 antes de V2-11. [Relatório](reports/v2-10.md).
+O próximo aceite é a avaliação da V2-12.2 pelo F5. A V2-12.3 aguarda autorização.
+
+## V2-12 — Subdivisão operacional
+
+| Subetapa | Entrega | Status |
+| --- | --- | --- |
+| **V2-12.1 — Hero Combat** | Completar o combate das 14 classes, Basic e Primary, com Hero Lab usando a lógica da partida. | **Aprovada pelo desenvolvedor.** [Relatório e matriz](reports/v2-12-1.md). |
+| **V2-12.2 — Cartas temáticas** | Implementar as 70 cartas temáticas. | **Implementada, com aceite pendente.** [Relatório e cobertura](reports/v2-12-2.md). |
+| **V2-12.3 — Hero Mastery e Ultimate** | Completar Hero Mastery e as habilidades Ultimate. | Planejada. |
+| **V2-12.4 — Inimigos e Bestiary** | Expandir os inimigos e o Bestiary. | Planejada. |
+| **V2-12.5 — World Map** | Implementar as 70 fases convencionais. | Planejada. |
+| **V2-12.6 — Chefes** | Implementar os oito chefes restantes. | Planejada. |
+| **V2-12.7 — Relíquias** | Expandir o catálogo de relíquias. | Planejada. |
+| **V2-12.8 — Relic Trials** | Implementar os Relic Trials. | Planejada. |
+| **V2-12.9 — Balanceamento** | Balancear dificuldade, economia e progressão. | Planejada. |
+
+Validar cada subetapa pelo F5, registrar evidências e aguardar o aceite antes da próxima.
 
 ## Revisão de fidelidade estrutural — screens.html
 

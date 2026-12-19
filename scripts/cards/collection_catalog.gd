@@ -1,28 +1,37 @@
 extends RefCounted
 
-const Reference := preload("res://data/cards/test_loadout.tres")
-const StageRanks := {"first_stage": 1, "knight_path_a": 2, "knight_path_b": 3}
+const Definitions: ThemeCardCatalog = preload("res://data/cards/thematic_catalog.tres")
+const Classes := ["alchemist", "archer", "assassin", "barbarian", "bard", "cleric", "druid",
+	"firemage", "guardian", "knight", "lancer", "mage", "necromancer", "paladin"]
+const LastRank := 5
 
-static func unlocked_rank(hero_id: String, completed: Dictionary) -> int:
-	var rank := 1
-	if hero_id == "knight":
-		for stage_id in StageRanks:
-			if completed.has(stage_id):
-				rank = maxi(rank, StageRanks[stage_id])
-	return rank
+static var _by_id: Dictionary[StringName, BattleCard] = {}
+
 
 static func definition(hero_id: String, rank: int) -> BattleCard:
-	if hero_id != "knight" or rank < 1 or rank > 3:
-		return null
-	var card: BattleCard = Reference.pool[rank - 1].duplicate()
-	card.id = StringName("knight_card_" + str(rank))
-	return card
+	if _by_id.is_empty():
+		for card in Definitions.cards:
+			_by_id[card.id] = card
+	return _by_id.get(StringName(hero_id + "_card_" + str(rank)))
 
-static func eligible(hero_id: String, protagonist: String, completed: Dictionary, energy_limit: int) -> Array[BattleCard]:
+
+static func unlocked_rank(hero_id: String, completed: Dictionary) -> int:
+	if definition(hero_id, 1) == null:
+		return 0
+	var highest := 1
+	for rank in range(2, LastRank + 1):
+		var card := definition(hero_id, rank)
+		if card != null and not card.unlock_stage.is_empty() and completed.get(String(card.unlock_stage), false):
+			highest = rank
+	return highest
+
+
+static func eligible(hero_id: String, temporary_protagonist: String, completed: Dictionary, energy_limit: int,
+		first_card_free := false) -> Array[BattleCard]:
 	var result: Array[BattleCard] = []
-	var limit := 5 if hero_id == protagonist else unlocked_rank(hero_id, completed)
+	var limit := LastRank if hero_id == temporary_protagonist else unlocked_rank(hero_id, completed)
 	for rank in range(1, limit + 1):
 		var card := definition(hero_id, rank)
-		if card != null and card.cost <= energy_limit:
+		if card != null and (card.cost <= energy_limit or first_card_free):
 			result.append(card)
 	return result

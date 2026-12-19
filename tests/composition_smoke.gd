@@ -85,6 +85,7 @@ func _ready() -> void:
 	_check(actor.level == 5 and actor.power > previous_damage, "level five affects resolved damage")
 	_check(not _play(arena, upgrade, actor.position + Vector2(0, -24)), "level six rejected")
 	var necromancer := arena.roster[Arena.Necromancer.id].actor
+	necromancer.test_mode = BattleHero.TestMode.MANUAL
 	var spell := HeroSkill.for_class(Arena.Necromancer.id)
 	var prior := arena._actors.size()
 	arena._summon(actor, spell)

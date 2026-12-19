@@ -24,10 +24,11 @@ var _hover: Tween
 var _compact := false
 
 
-func build(compact: bool) -> void:
+func build(compact: bool, display_scale := 0.0) -> void:
 	_compact = compact
 	var face_size := Style.face_size()
-	custom_minimum_size = face_size * (0.30 if compact else 1.0)
+	var zoom := display_scale if display_scale > 0.0 else (0.30 if compact else 1.0)
+	custom_minimum_size = face_size * zoom
 	base_scale = custom_minimum_size / face_size
 	size = custom_minimum_size
 	mouse_default_cursor_shape = CURSOR_POINTING_HAND
@@ -83,7 +84,7 @@ func set_card(card: BattleCard) -> void:
 	definition = card
 	var title := card.display_title()
 	_title.text = title
-	tooltip_text = tr(card.description_key)
+	tooltip_text = card.display_description()
 	if _description != null:
 		_description.text = tooltip_text
 	_cost.text = str(card.cost) if _compact else tr("CARD_ENERGY_COST") % card.cost
@@ -140,6 +141,8 @@ func _art_for(card: BattleCard) -> Texture2D:
 	match card.target:
 		BattleCard.Target.HERO: index = 6
 		BattleCard.Target.TOWER: index = 10
+	if card.art_slot >= 0:
+		index = card.art_slot
 	var art := AtlasTexture.new()
 	art.atlas = Atlas
 	art.region = Rect2(Vector2(index % 4, index >> 2) * 64, Vector2(64, 64))

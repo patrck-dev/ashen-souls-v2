@@ -440,3 +440,303 @@ msgstr "Total: %d"
 
 msgid "RESULT_REWARDS"
 msgstr "Recompensas"
+
+msgid "LAB_TITLE"
+msgstr "Laboratório de Heróis"
+
+msgid "LAB_LEVEL"
+msgstr "Nível %d"
+
+msgid "LAB_ONE"
+msgstr "Gerar inimigo"
+
+msgid "LAB_GROUP"
+msgstr "Gerar grupo"
+
+msgid "LAB_AUTO_BOTH"
+msgstr "Automático: Básico + Primary"
+
+msgid "LAB_AUTO_BASIC"
+msgstr "Automático: só Básico"
+
+msgid "LAB_AUTO_PRIMARY"
+msgstr "Automático: só Primary"
+
+msgid "LAB_MANUAL"
+msgstr "Manual"
+
+msgid "LAB_BASIC"
+msgstr "Testar básico"
+
+msgid "LAB_PRIMARY"
+msgstr "Testar Primary"
+
+msgid "LAB_GEOMETRY"
+msgstr "Alcance e área de impacto"
+
+msgid "LAB_WOUND"
+msgstr "Adicionar / ferir aliado"
+
+msgid "LAB_CLEAR"
+msgstr "Limpar alvos"
+
+msgid "LAB_RESET"
+msgstr "Reiniciar cenário"
+
+msgid "LAB_EXIT"
+msgstr "Voltar ao World"
+
+msgid "THEME_ALCHEMIST_1"
+msgstr "Mistura volátil"
+
+msgid "THEME_ALCHEMIST_2"
+msgstr "Tônico de campo"
+
+msgid "THEME_ALCHEMIST_3"
+msgstr "Solvente de pedra"
+
+msgid "THEME_ALCHEMIST_4"
+msgstr "Composto de pedreiro"
+
+msgid "THEME_ALCHEMIST_5"
+msgstr "Grande elixir"
+
+msgid "THEME_ARCHER_1"
+msgstr "Salva de flechas"
+
+msgid "THEME_ARCHER_2"
+msgstr "Bandagem do batedor"
+
+msgid "THEME_ARCHER_3"
+msgstr "Salva de pontas largas"
+
+msgid "THEME_ARCHER_4"
+msgstr "Cortina de flechas"
+
+msgid "THEME_ARCHER_5"
+msgstr "Chuva cerrada"
+
+msgid "THEME_ASSASSIN_1"
+msgstr "Lâminas ocultas"
+
+msgid "THEME_ASSASSIN_2"
+msgstr "Tônico de fuga"
+
+msgid "THEME_ASSASSIN_3"
+msgstr "Emboscada dupla"
+
+msgid "THEME_ASSASSIN_4"
+msgstr "Corte noturno"
+
+msgid "THEME_ASSASSIN_5"
+msgstr "Execução silenciosa"
+
+msgid "THEME_BARBARIAN_1"
+msgstr "Saraivada de machados"
+
+msgid "THEME_BARBARIAN_2"
+msgstr "Bebida do sobrevivente"
+
+msgid "THEME_BARBARIAN_3"
+msgstr "Varredura dilacerante"
+
+msgid "THEME_BARBARIAN_4"
+msgstr "Frenesi sangrento"
+
+msgid "THEME_BARBARIAN_5"
+msgstr "Quebra-horda"
+
+msgid "THEME_BARD_1"
+msgstr "Verso curativo"
+
+msgid "THEME_BARD_2"
+msgstr "Dissonância"
+
+msgid "THEME_BARD_3"
+msgstr "Canção do pedreiro"
+
+msgid "THEME_BARD_4"
+msgstr "Coro da renovação"
+
+msgid "THEME_BARD_5"
+msgstr "Finale do trovão"
+
+msgid "THEME_CLERIC_1"
+msgstr "Primeira prece"
+
+msgid "THEME_CLERIC_2"
+msgstr "Pedra consagrada"
+
+msgid "THEME_CLERIC_3"
+msgstr "Luz sagrada"
+
+msgid "THEME_CLERIC_4"
+msgstr "Rito de restauração"
+
+msgid "THEME_CLERIC_5"
+msgstr "Graça do santuário"
+
+msgid "THEME_DRUID_1"
+msgstr "Moita de espinhos"
+
+msgid "THEME_DRUID_2"
+msgstr "Cataplasma de ervas"
+
+msgid "THEME_DRUID_3"
+msgstr "Anel de silvas"
+
+msgid "THEME_DRUID_4"
+msgstr "Muralha viva"
+
+msgid "THEME_DRUID_5"
+msgstr "Bosque ancestral"
+
+msgid "THEME_FIREMAGE_1"
+msgstr "Clarão de brasas"
+
+msgid "THEME_FIREMAGE_2"
+msgstr "Calor das brasas"
+
+msgid "THEME_FIREMAGE_3"
+msgstr "Explosão de chamas"
+
+msgid "THEME_FIREMAGE_4"
+msgstr "Círculo abrasador"
+
+msgid "THEME_FIREMAGE_5"
+msgstr "Inferno"
+
+msgid "THEME_GUARDIAN_1"
+msgstr "Reforço de campo"
+
+msgid "THEME_GUARDIAN_2"
+msgstr "Varredura de escudo"
+
+msgid "THEME_GUARDIAN_3"
+msgstr "Auxílio do guardião"
+
+msgid "THEME_GUARDIAN_4"
+msgstr "Renovação da muralha"
+
+msgid "THEME_GUARDIAN_5"
+msgstr "Último baluarte"
+
+msgid "THEME_KNIGHT_1"
+msgstr "Golpe amplo"
+
+msgid "THEME_KNIGHT_2"
+msgstr "Primeiros socorros"
+
+msgid "THEME_KNIGHT_3"
+msgstr "Reparo"
+
+msgid "THEME_KNIGHT_4"
+msgstr "Círculo de aço"
+
+msgid "THEME_KNIGHT_5"
+msgstr "Juramento de alívio"
+
+msgid "THEME_LANCER_1"
+msgstr "Chuva de lanças"
+
+msgid "THEME_LANCER_2"
+msgstr "Remédio do cavaleiro"
+
+msgid "THEME_LANCER_3"
+msgstr "Barragem de piques"
+
+msgid "THEME_LANCER_4"
+msgstr "Reparo da paliçada"
+
+msgid "THEME_LANCER_5"
+msgstr "Tempestade perfurante"
+
+msgid "THEME_MAGE_1"
+msgstr "Explosão arcana"
+
+msgid "THEME_MAGE_2"
+msgstr "Renovação arcana"
+
+msgid "THEME_MAGE_3"
+msgstr "Alvenaria rúnica"
+
+msgid "THEME_MAGE_4"
+msgstr "Tempestade de mana"
+
+msgid "THEME_MAGE_5"
+msgstr "Queda estelar"
+
+msgid "THEME_NECROMANCER_1"
+msgstr "Estilhaços de osso"
+
+msgid "THEME_NECROMANCER_2"
+msgstr "Elixir de almas"
+
+msgid "THEME_NECROMANCER_3"
+msgstr "Eco do túmulo"
+
+msgid "THEME_NECROMANCER_4"
+msgstr "Reparo do ossuário"
+
+msgid "THEME_NECROMANCER_5"
+msgstr "Ruptura abissal"
+
+msgid "THEME_PALADIN_1"
+msgstr "Rito protetor"
+
+msgid "THEME_PALADIN_2"
+msgstr "Varredura radiante"
+
+msgid "THEME_PALADIN_3"
+msgstr "Luz da misericórdia"
+
+msgid "THEME_PALADIN_4"
+msgstr "Reparos sagrados"
+
+msgid "THEME_PALADIN_5"
+msgstr "Juízo da alvorada"
+
+msgid "THEME_DAMAGE"
+msgstr "Causa %.1f de dano numa área de %.0f px."
+
+msgid "THEME_HEAL"
+msgstr "Recupera até %.1f HP de um herói vivo."
+
+msgid "THEME_REPAIR"
+msgstr "Recupera até %.1f HP da torre."
+
+msgid "THEME_OFFENSE"
+msgstr "Ofensiva"
+
+msgid "THEME_SUPPORT"
+msgstr "Suporte"
+
+msgid "THEME_ANY_COST"
+msgstr "Qualquer custo"
+
+msgid "THEME_ANY_TYPE"
+msgstr "Qualquer tipo"
+
+msgid "THEME_RANK"
+msgstr "Carta %s"
+
+msgid "THEME_PREP_POOL"
+msgstr "Cartas disponíveis: %s"
+
+msgid "THEME_NEW"
+msgstr "NOVA"
+
+msgid "LAB_DRAG"
+msgstr "Arraste o herói para um ponto livre."
+
+msgid "LAB_ACTION_OK"
+msgstr "Ação iniciada."
+
+msgid "LAB_ACTION_BLOCKED"
+msgstr "Confira alcance, alvo válido e recarga."
+
+msgid "LAB_SPAWNED"
+msgstr "Inimigos gerados: %d."
+
+msgid "LAB_STATS"
+msgstr "HP %.1f / %.1f · ATK %.2f\nMov. %.1f · Detecção %.0f\nRegeneração %.2f HP/s\nBásico: %.0f px · %.2f / %.2f s\nPrimary: %.0f px · %.2f / %.2f s"

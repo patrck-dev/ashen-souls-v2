@@ -35,6 +35,8 @@ static var _skills: Dictionary[StringName, HeroSkill] = {}
 ## Ajuste da largura transversal somado depois dos modificadores da classe.
 @export var area_width_bonus := 0.0
 @export var angle := 0.0
+## Cone de referência para básicos herdados que ainda usam SINGLE.
+@export_range(1.0, 360.0) var basic_cone_angle := 110.0
 @export var area_size := Vector2.ZERO
 ## Deslocamento local com X para frente e Y perpendicular à direção do ataque.
 @export var area_offset := Vector2.ZERO

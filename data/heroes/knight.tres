@@ -25,3 +25,4 @@ animation = SubResource("Animation")
 base_max_hp = 25.0
 hp_points = 1
 attack_interval = 1.2
+combat_reach_override = 52.0

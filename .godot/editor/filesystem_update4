@@ -10,3 +10,16 @@ res://scripts/ui/bestiary_view.gd
 res://scripts/stages/boss_catalog.gd
 res://scripts/stages/global_mastery.gd
 res://scripts/stages/world_map.gd
+res://scripts/stages/stage_definition.gd
+res://scripts/composition_sample.gd
+res://scripts/cards/card_hud.gd
+res://scripts/cards/card_state.gd
+res://scripts/stages/run_ledger.gd
+res://data/heroes/knight.tres
+res://scripts/combat/hero_config.gd
+res://scripts/combat/hero_skill.gd
+res://scripts/combat/projectile.gd
+res://scripts/cards/battle_card.gd
+res://scripts/cards/card_button.gd
+res://scripts/cards/collection_catalog.gd
+res://scripts/ui/collection_view.gd

@@ -23,6 +23,8 @@ const TIER_COLORS: Array[Color] = [Color("#e5ddd2"), Color("#8dc8ee"), Color("#d
 @export var attack: Attack
 @export_range(0.05, 30.0) var attack_interval: float = 1.5
 @export_range(1.0, 360.0) var attack_reach: float = 40.0
+## Mantém o alcance de classe já aprovado, separado da referência dos modificadores.
+@export_range(0.0, 360.0) var combat_reach_override: float = 0.0
 @export_range(1.0, 400.0) var move_speed: float = 75.0
 @export_range(1.0, 1000.0) var projectile_speed: float = 300.0
 @export_range(1.0, 2000.0) var detection_radius: float = 273.0

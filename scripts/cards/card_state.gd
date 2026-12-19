@@ -51,7 +51,7 @@ func offers(intermission: int) -> Array[BattleCard]:
 	var eligible: Array[BattleCard] = []
 	var ids: Dictionary[StringName, bool] = {}
 	for card in config.pool:
-		if card != null and card.cost <= config.energy_limit and not ids.has(card.id):
+		if card != null and (card.cost <= config.energy_limit or first_card_free) and not ids.has(card.id):
 			eligible.append(card)
 			ids[card.id] = true
 	var choices: Array[BattleCard] = []

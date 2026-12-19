@@ -4,6 +4,7 @@ const RelicStore := preload("res://scripts/stages/relic_store.gd")
 const HeroChoices: Array[HeroConfig] = [preload("res://data/heroes/alchemist.tres"), preload("res://data/heroes/archer.tres"), preload("res://data/heroes/assassin.tres"), preload("res://data/heroes/barbarian.tres"), preload("res://data/heroes/bard.tres"), preload("res://data/heroes/cleric.tres"), preload("res://data/heroes/druid.tres"), preload("res://data/heroes/firemage.tres"), preload("res://data/heroes/guardian.tres"), preload("res://data/heroes/knight.tres"), preload("res://data/heroes/lancer.tres"), preload("res://data/heroes/mage.tres"), preload("res://data/heroes/necromancer.tres"), preload("res://data/heroes/paladin.tres")]
 var _protagonist: HeroConfig = HeroChoices[9]
 const Battle := preload("res://scenes/vertical_slice_battle.tscn")
+const LabScene := preload("res://scenes/hero_lab.tscn")
 const Ledger := preload("res://scripts/stages/run_ledger.gd")
 
 const PrototypeTheme := preload("res://scripts/ui/prototype_theme.gd")
@@ -13,10 +14,12 @@ const GlobalStore := preload("res://scripts/stages/global_mastery.gd")
 const MasteryView := preload("res://scripts/ui/hero_mastery_view.gd")
 const MasteryStore := preload("res://scripts/stages/hero_mastery.gd")
 const Collection := preload("res://scripts/ui/collection_view.gd")
+const ThemeCards := preload("res://scripts/cards/collection_catalog.gd")
 const WorldMap := preload("res://scripts/stages/world_map.gd")
 var _selected_stage: StageDefinition
 var _selected_title: String
 var _new_relic := false
+var _new_cards: Dictionary[StringName, bool] = {}
 
 var _battle: Node
 var _screen: CanvasLayer
@@ -29,6 +32,11 @@ var _page_transition: Tween
 
 func _ready() -> void:
 	_show_map()
+	if "--studio-validate" in OS.get_cmdline_user_args():
+		var path := "res://tests/thematic_cards_smoke.gd" if "--thematic-cards" in OS.get_cmdline_user_args() \
+			else "res://tests/hero_lab_smoke.gd"
+		var suite: Node = load(path).new()
+		add_child.call_deferred(suite)
 
 func _show_map() -> void:
 	_panel("MAP_TITLE")
@@ -67,10 +75,22 @@ func _show_map() -> void:
 	var legend := Label.new()
 	legend.text = tr("UI_MAP_LEGEND")
 	_content.add_child(legend)
+	_button("LAB_TITLE", _show_hero_lab)
+
+
+func _show_hero_lab() -> void:
+	_screen.hide()
+	var lab := LabScene.instantiate()
+	lab.classes = HeroChoices
+	lab.exit_requested.connect(func() -> void:
+		lab.queue_free()
+		_screen.show())
+	add_child(lab)
 
 func _show_collection() -> void:
 	_panel("COL_TITLE")
 	var view := Collection.new()
+	view.new_cards = _new_cards
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(view)
 	_back_action = _show_map
@@ -271,15 +291,21 @@ func _button(key: String, action: Callable) -> void:
 func _show_preparation() -> void:
 	_panel("SLICE_PREP")
 	_label(tr(_selected_title))
+	var arsenal := Label.new()
+	arsenal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if not _selected_stage.boss_id.is_empty():
 		var choice := OptionButton.new()
 		for definition in HeroChoices:
 			choice.add_item(tr(HeroConfig.name_key(definition.id)))
 		choice.select(9)
-		choice.item_selected.connect(func(index: int) -> void: _protagonist = HeroChoices[index])
+		choice.item_selected.connect(func(index: int) -> void:
+			_protagonist = HeroChoices[index]
+			_preview_arsenal(arsenal))
 		_content.add_child(choice)
 	else:
 		_label(tr("HERO_KNIGHT_NAME"))
+	_content.add_child(arsenal)
+	_preview_arsenal(arsenal)
 	if not RelicStore.equipped().is_empty():
 		_label(tr("RELIC_EMBER"))
 	_label(tr("SLICE_RULES"))
@@ -294,6 +320,15 @@ func _show_preparation() -> void:
 	_button("SLICE_START", _start)
 	_button("MAP_BACK", _show_map)
 	_back_action = _show_map
+
+
+func _preview_arsenal(label: Label) -> void:
+	var hero_id := String(_protagonist.id)
+	var temporary := hero_id if _selected_stage.boss_id.is_empty() else ""
+	var names := PackedStringArray()
+	for card in ThemeCards.eligible(hero_id, temporary, Ledger.totals()["completed"], 10):
+		names.append(tr("CARD_COST") % [card.display_title(), card.cost])
+	label.text = tr("THEME_PREP_POOL") % " · ".join(names)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and is_instance_valid(_screen) and _back_action.is_valid():
@@ -340,7 +375,14 @@ func _result_column(parent: HBoxContainer, heading: String) -> VBoxContainer:
 	return column
 
 func _show_results() -> void:
+	var stage_id := String(_result.get("stage", ""))
+	var completed: Dictionary = Ledger.totals()["completed"]
+	var first_win := bool(_result.get("won", false)) and not completed.has(stage_id)
 	var saved := Ledger.commit_run(_run_id, _result) == OK
+	if saved and first_win:
+		for card in ThemeCards.Definitions.cards:
+			if not card.unlock_stage.is_empty() and String(card.unlock_stage) == stage_id:
+				_new_cards[card.id] = true
 	_panel("SLICE_VICTORY" if _result["won"] else "SLICE_DEFEAT")
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL

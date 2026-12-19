@@ -10,6 +10,8 @@ const BestiaryStore := preload("res://scripts/stages/bestiary.gd")
 const GlobalMasteryStore := preload("res://scripts/stages/global_mastery.gd")
 const HeroMasteryStore := preload("res://scripts/stages/hero_mastery.gd")
 var _mastery_snapshot: Dictionary = {}
+var _collection_snapshot: Dictionary = {}
+var _temporary_protagonist := ""
 
 var _run_seconds := 0.0
 var _kills: Dictionary = {}
@@ -37,15 +39,62 @@ func _ready() -> void:
 	bestiary_hero_attack_bonus = float(bestiary_bonuses["attack"])
 	global_tower_hp_multiplier *= 1.0 + float(bestiary_bonuses["tower_hp"])
 	global_tower_attack_multiplier *= 1.0 + float(bestiary_bonuses["tower_attack"])
-	var completed_stages: Dictionary = Ledger.totals()["completed"]
-	var temporary_protagonist := String(protagonist.id) if stage.boss_id.is_empty() else ""
-	loadout.pool = CollectionCatalog.eligible(String(protagonist.id), temporary_protagonist, completed_stages, loadout.energy_limit)
+	_collection_snapshot = Ledger.totals()["completed"]
+	_temporary_protagonist = String(protagonist.id) if stage.boss_id.is_empty() else ""
+	loadout.pool = CollectionCatalog.eligible(String(protagonist.id), _temporary_protagonist,
+		_collection_snapshot, loadout.energy_limit)
 	loadout.initial_hand = loadout.pool.slice(0, 2)
 	super()
 	cards.first_card_free = RelicStore.equipped().has(RelicStore.Id)
 	_refresh_cards()
 	enemies.enemy_defeated.connect(_record_kill)
 	spawn_button.hide()
+
+
+func _start_studio_validation() -> void:
+	# A cena principal coordena seus testes; este combate não inicia a suíte da amostra.
+	pass
+
+
+func _thematic_pool() -> Array[BattleCard]:
+	var eligible: Array[BattleCard] = []
+	for slot in roster.values():
+		if not slot.alive():
+			continue
+		eligible.append_array(CollectionCatalog.eligible(String(slot.definition.id), _temporary_protagonist,
+			_collection_snapshot, cards.config.energy_limit, cards.first_card_free))
+	return eligible
+
+
+func _offers_for_interval() -> Array[BattleCard]:
+	var pool := _thematic_pool()
+	cards.config.pool = pool
+	var previous := super()
+	var themes: Array[BattleCard] = []
+	for card in pool:
+		if not cards.hand.has(card):
+			themes.append(card)
+	var selected: Array[BattleCard] = []
+	var contextual_limit := 3 if themes.is_empty() else 2
+	for card in previous:
+		if card is CompositionCard and selected.size() < contextual_limit:
+			selected.append(card)
+	if not themes.is_empty():
+		for index in mini(3 - selected.size(), themes.size()):
+			selected.append(themes[(director.wave_index + index) % themes.size()])
+	for card in previous:
+		if selected.size() >= 3:
+			break
+		if card is CompositionCard and not selected.has(card):
+			selected.append(card)
+	return selected
+
+
+func _offer_is_valid(card: BattleCard) -> bool:
+	if card is CompositionCard:
+		return super(card)
+	return _thematic_pool().has(card) and not cards.hand.has(card)
+
 
 func _mastery_for(definition: HeroConfig) -> Dictionary:
 	return _mastery_snapshot.get(String(definition.id), {})

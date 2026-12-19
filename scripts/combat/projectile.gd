@@ -4,6 +4,7 @@ extends Node2D
 var source: Node2D
 ## O chamador identifica a origem, sem depender do controlador de heróis.
 var source_is_hero: bool
+var source_active: Callable
 var target: CombatTarget
 var speed: float
 var damage: float
@@ -17,11 +18,17 @@ var effects_visible := true
 var sprite_effect := false
 var arc_height := 0.0
 var visual_offset := Vector2.ZERO
+var flight_visual: Node2D
+var flight_aim := false
+var flight_offset: Vector2
 var _active := true
 
 
 func advance(delta: float) -> void:
 	if not _active:
+		return
+	if source_is_hero and (not source_active.is_valid() or not source_active.call()):
+		cancel()
 		return
 	if not fixed:
 		if not is_instance_valid(target) or not target.is_targetable():
@@ -38,6 +45,10 @@ func advance(delta: float) -> void:
 		return
 	look_at(destination)
 	global_position = global_position.move_toward(destination, step)
+	if is_instance_valid(flight_visual):
+		flight_visual.global_position = visual_position() + flight_offset
+		if flight_aim:
+			flight_visual.global_rotation = global_rotation
 	queue_redraw()
 
 

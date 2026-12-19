@@ -43,12 +43,15 @@ func _create_actor(definition: HeroConfig, rank: int, point: Vector2,
 	var actor := BattleHero.new()
 	actor.mastery_levels = _mastery_for(definition)
 	actor.bestiary_attack_bonus = 0.0 if definition == Skeleton else bestiary_hero_attack_bonus
+	actor.allies = _actors
+	actor.can_summon = _can_summon
 	actor.position = point
 	$Actors.add_child(actor)
 	var regeneration := 0.0 if definition == Skeleton else _base_hero_regeneration()
 	actor.setup(definition, rank, regeneration, enemies, effects, BattleBounds, hp_override, power_override)
 	actor.departed.connect(_actor_departed)
 	actor.summon_requested.connect(_summon)
+	actor.projectile_requested.connect(_add_hero_projectile)
 	actor.health.changed.connect(_hero_health_changed)
 	_actors.append(actor)
 	return actor
@@ -64,6 +67,26 @@ func _actor_departed(actor: BattleHero) -> void:
 		_dragging_hero = null
 	if actor.config == Skeleton:
 		actor.queue_free()
+
+
+func _add_hero_projectile(shot: CombatProjectile, origin: Vector2) -> void:
+	projectiles.add_child(shot)
+	shot.global_position = origin
+	_shots.append(shot)
+
+
+func _can_summon(summoner: BattleHero, action: HeroSkill) -> bool:
+	var existing := 0
+	for actor in _actors:
+		if actor.config == Skeleton:
+			existing += 1
+	if existing >= action.limit:
+		return false
+	for offset in [Vector2(-26, 16), Vector2(26, 16), Vector2(0, -30), Vector2(0, 30)]:
+		var point: Vector2 = summoner.position + offset
+		if BattleBounds.has_point(point) and enemies.is_spawn_clear(point):
+			return true
+	return false
 
 
 func _summon(summoner: BattleHero, action: HeroSkill) -> void:

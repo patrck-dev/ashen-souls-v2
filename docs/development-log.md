@@ -1,5 +1,25 @@
 # Registro de desenvolvimento — Ashen Souls V2
 
+## Retomada na V2-12
+
+O desenvolvedor aprovou a V2-11 no escopo revisado de Varkhan e Ember Crown. A base local `main`, `origin/main` e a `main` do GitHub coincidem em `5824359`. O próximo gate é o aceite do planejamento da V2-12.1.
+
+A expansão foi subdividida em V2-12.1 a V2-12.9 no [plano](development-plan.md). A auditoria confirmou os 14 perfis e as 28 ações em recursos da V1, com lacunas de execução concentradas em projéteis, suporte, pulsos e seleção de alvos. A V2 ainda não possui Hero Lab. O [diagnóstico e proposta](reports/v2-12-1-plan.md) define o executor compartilhado, o laboratório sem persistência e os critérios de aceite. O trabalho desta rodada foi documental.
+
+### V2-12.1 — Hero Combat e Hero Lab
+
+Após aprovação do planejamento, as 28 ações passaram pelo teste dirigido com o executor compartilhado. O Laboratório de Heróis abre pelo F5, permite selecionar classe e nível, gerar inimigos, testar Básico e Primary separadamente e reiniciar sem sair do jogo. A equipe manteve a lógica de partida, os coeficientes dos recursos e o perfil de testes isolado. [Relatório e matriz](reports/v2-12-1.md)
+
+A V2-12.1 aguarda avaliação pelo F5. A V2-12.2 ainda não começou.
+
+O desenvolvedor autorizou o avanço após a V2-12.1. O próximo trabalho é a V2-12.2, com o catálogo temático e sua integração à Coleção e às partidas.
+
+### V2-12.2 — Cartas temáticas
+
+Foram integradas 70 cartas em português e inglês, cinco por classe, usando as famílias existentes de dano em área, cura de herói e reparo de torre. A Coleção exibe progresso, filtros e detalhes das cartas descobertas. A preparação de fase e as ofertas de combate consultam o mesmo catálogo e seguem as regras de acesso temporário, desbloqueio permanente e custo.
+
+O teste direcionado percorreu a entrada normal do jogo, exerceu as 70 cartas no executor de batalha e verificou desbloqueios com um perfil isolado. A Coleção também foi renderizada em português em uma janela de 1600 × 900. A [implementação e as pendências de conteúdo](reports/v2-12-2.md) estão disponíveis para aceite pelo F5. A próxima etapa planejada é a V2-12.3, Hero Mastery e Ultimate.
+
 ## Estado atual
 
 **V2-06 — World & Stage Progression.** Implementação inicial publicada; aguarda testes manuais e aceite. F5 abre o mapa com revelação por vitória e três fases jogáveis. A V2-05 teve avanço autorizado pelo desenvolvedor. As descrições abaixo referem-se à arena reutilizada.

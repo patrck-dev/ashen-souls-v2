@@ -21,6 +21,8 @@ def main() -> int:
             ("waves", ["--fixed-fps", "60", "res://scenes/wave_sample.tscn", "--", "--studio-validate"]),
             ("cards", ["--fixed-fps", "60", "res://scenes/card_sample.tscn", "--", "--studio-validate"]),
             ("composition", ["--fixed-fps", "60", "res://scenes/composition_sample.tscn", "--", "--studio-validate"]),
+            ("hero_lab", ["--fixed-fps", "60", "--", "--studio-validate"]),
+            ("thematic_cards", ["--fixed-fps", "60", "--", "--studio-validate", "--thematic-cards"]),
         ):
             result = subprocess.run(
                 [godot, "--headless", "--path", str(project), *args],

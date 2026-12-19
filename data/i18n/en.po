@@ -305,3 +305,21 @@ msgstr "Upgrade saved"
 
 msgid "MASTERY_ERROR"
 msgstr "Purchase unavailable or save failed"
+
+msgid "UI_SPEED"
+msgstr "Attack speed"
+
+msgid "UI_RANGE"
+msgstr "Attack range"
+
+msgid "UI_RECOVERY"
+msgstr "Skill recovery"
+
+msgid "UI_POWER"
+msgstr "Skill power"
+
+msgid "UI_PENDING"
+msgstr "Pending"
+
+msgid "UI_MAP_LEGEND"
+msgstr "○ Available    ✓ Completed    × Boss gate"

@@ -4,7 +4,7 @@ R01.2: recursos necessários com proveniência, hash, dimensões e importação 
 R01.3: cena isolada com estados dos componentes, foco teclado/mouse, scroll, popup, tooltip, texto longo EN/PT-BR, sem alteração de saves.
 R01.4: shell integrado ao World Map atual; navegação para todas as telas existentes, retorno/escape, seleção, preparação, Hero Lab e resultados preservados. Sem alteração de combate ou topologia.
 R01.5: capturas 1280×720, 1600×900, 1920×1080; comparação lado a lado com demos renderizados; sem clipping, overlap, overflow horizontal indevido, texto ilegível ou CTA inacessível. Sem erros de parser/runtime. Testes focais em perfil isolado <=30s por execução quando aplicável. Sem regressão perceptível de transições; benchmark de combate não pertence a este gate. Aceite visual explícito do desenvolvedor.
-Limitação atual: auditoria estática de HTML/CSS e código Godot, sem renderização comparativa. Nenhuma alegação de fidelidade visual validada. Tipografia, escala e estrutura propostas são decisões de implementação sujeitas ao gate.
+Evidência atual de R01.5: [matriz de execução e comparação renderizada](../reports/v2-ui-r01-5.md). As diferenças de composição da preparação e do mapa estão registradas. O aceite visual pelo desenvolvedor está pendente.
 
 ## 2026-12-19 — R01.3: refinamento de controles
 Validar popup opaco sobre texto, destaque discreto, indicador de seleção legível, abas distintas de botões, altura alvo 44 px, estados ativo/hover/foco/desabilitado e ausência de clipping nas três resoluções. Aceite visual pendente.

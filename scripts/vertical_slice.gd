@@ -75,16 +75,19 @@ func _show_map() -> void:
 	world.enter = Button.new()
 	world.enter.text = tr("MAP_PREPARE")
 	world.enter.custom_minimum_size.y = 48
-	if use_shell:
-		world.enter.theme_type_variation = &"PrimaryButton"
 	world.enter.disabled = true
 	world.enter.pressed.connect(world.confirm_selection)
+	if use_shell:
+		world.enter.theme_type_variation = &"PrimaryButton"
 	details.add_child(world.enter)
 	world._inspect(0)
 	var legend := Label.new()
 	legend.text = tr("UI_MAP_LEGEND")
 	_content.add_child(legend)
 	_button("LAB_TITLE", _show_hero_lab)
+	if use_shell:
+		var world_tab := _screen.get_node("AppShell/Margins/Layout/Navigation/World") as Button
+		world_tab.grab_focus.call_deferred()
 
 
 func _map_shell() -> void:
@@ -112,12 +115,14 @@ func _map_shell() -> void:
 			tab.pressed.connect(actions[i])
 
 func _show_hero_lab() -> void:
+	var return_focus: Control = _footer.get_child(0)
 	_screen.hide()
 	var lab := LabScene.instantiate()
 	lab.classes = HeroChoices
 	lab.exit_requested.connect(func() -> void:
 		lab.queue_free()
-		_screen.show())
+		_screen.show()
+		return_focus.grab_focus.call_deferred())
 	add_child(lab)
 
 func _show_collection() -> void:

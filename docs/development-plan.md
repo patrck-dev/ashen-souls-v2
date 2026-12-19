@@ -2,7 +2,7 @@
 
 **Hub documental V2:** https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/V2 — [GDD](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/gdd.html), [Design técnico](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md), [Telas](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html) e [Guided Experience](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/guided-experience.html). O plano neste repositório é o espelho operacional da cópia central V2; manter conteúdo sincronizado em futuras mudanças.
 
-**Status atual:** baseline visual V2-UI-R01.3 aprovada; próxima etapa R01.4, aguardando autorização de execução; consultar o handoff e os registros cronológicos abaixo para os gates vigentes. **Responsável pela execução local:** Codex. **Regra:** uma etapa por vez, com aceite explícito antes da próxima.
+**Status atual:** V2-UI-R01.5 validada tecnicamente na `main` local e disponível pelo F5. Aceite visual pendente. R02 aguarda autorização. [Relatório e matriz](reports/v2-ui-r01-5.md).
 
 ## 1. Ambientes e fontes de verdade
 

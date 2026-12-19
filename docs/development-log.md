@@ -184,3 +184,7 @@ Refinamento de componentes: popup do select com fundo sólido opaco; destaque de
 
 ## 2026-12-19 — App Shell R01.4
 R01.4 — primeira integração publicada: cena editável scenes/ui/shell/app_shell.tscn, Theme aprovado, navegação com seis destinos existentes, slot de conteúdo e rodapé; World Map reutiliza lógica e dados existentes, demais telas permanecem legadas. Fallback por argumento de usuário --legacy-ui (após -- na linha de comando). Validação local F5 pendente: mapa, seleção/preparação, navegação ida/volta, Hero Lab, resoluções e fallback. Sem alteração de saves, combate ou topologia. Não avançar R01.5 sem aceite.
+
+## V2-UI-R01.5 — Validação integrada da fundação visual
+
+O App Shell e o Design System passaram na matriz renderizada de 1280×720, 1600×900 e 1920×1080 em EN e PT-BR. O teste com perfil isolado percorreu navegação, seleção, preparação, retorno, Hero Lab e popup. Foram corrigidos o foco de retorno e a ação de preparação no fallback. A suíte de smoke passou. O [relatório](reports/v2-ui-r01-5.md) registra a comparação com os demos e o roteiro de aceite pelo F5. A etapa aguarda aprovação visual. R02 não iniciada.

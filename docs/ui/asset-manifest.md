@@ -11,3 +11,10 @@ Origem oficial: patrck-dev/codex-game-studio/ashen-souls/visual-assets/png.
 | icons/skills.png; retro-skills.png | idem | avaliar correspondência com habilidades reais |
 | cursors/cursors.png | assets/runtime/ui/cursors/ | validar células e hotspot antes de ativar |
 Fontes Cinzel.ttf e Alegreya.ttf e licenças OFL já em assets/runtime/ui/fonts/. Sprites heróis/inimigos, cartas e artes de habilidades já presentes: reutilizar sem cópias. Não importar toda galeria. Background de World Map, molduras nine-slice e ícones de navegação: lacunas a verificar visualmente; não inventar substitutos definitivos. PNG original, hash/proveniência, dimensões, alpha, atlas e filtro registrados no momento da importação. Não copiar .import da V1.
+
+## UI-R01.2 — Preparação seletiva
+R01.1 aprovada. Quatro backgrounds originais importados com igualdade de Git blob SHA; dimensões e tipo PNG verificados no IHDR. Usar cover, filtro linear e overlay escuro por tela; sem ativação no runtime nesta etapa. Atlas de ícones e cursores adiados até uso específico e inspeção de células/hotspots; não são dependências do tema base. Importação pelo editor e inspeção visual ainda pendentes.
+- assets/runtime/ui/backgrounds/heroes-background.png: 1672×941, PNG color type 2, blob f4653b0353f3c7e10130790bc7dfd1f9aaf22ce9
+- assets/runtime/ui/backgrounds/bestiary-background.png: 1672×941, PNG color type 2, blob c73b5ddce88e612c907552a8433136ca779dab6f
+- assets/runtime/ui/backgrounds/mastery-tree-background.png: 1672×941, PNG color type 2, blob d6f1f4e00d10df2bd53a1b0544e130a559320368
+- assets/runtime/ui/backgrounds/relics-background.png: 1672×941, PNG color type 2, blob d87e7b7a00f6423a6a3d5bef505612ca615cae2a

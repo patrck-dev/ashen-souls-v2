@@ -120,3 +120,10 @@ Distribuição provisória: 10 espécies por atributo (ataque de herói, ataque 
 
 ## V2-UI-R01.1 — Prioridade de refinamento pré-batalha
 Especificação em docs/ui/; aguarda aceite antes da importação/implementação. Expansão mundial posterior à consolidação das fases iniciais; gameplay das fases adiado até refinamento UI. Ultimates pendentes. Nenhuma mudança runtime.
+
+## UI-R01.2 — Preparação seletiva
+R01.1 aprovada. Quatro backgrounds originais importados com igualdade de Git blob SHA; dimensões e tipo PNG verificados no IHDR. Usar cover, filtro linear e overlay escuro por tela; sem ativação no runtime nesta etapa. Atlas de ícones e cursores adiados até uso específico e inspeção de células/hotspots; não são dependências do tema base. Importação pelo editor e inspeção visual ainda pendentes.
+- assets/runtime/ui/backgrounds/heroes-background.png: 1672×941, PNG color type 2, blob f4653b0353f3c7e10130790bc7dfd1f9aaf22ce9
+- assets/runtime/ui/backgrounds/bestiary-background.png: 1672×941, PNG color type 2, blob c73b5ddce88e612c907552a8433136ca779dab6f
+- assets/runtime/ui/backgrounds/mastery-tree-background.png: 1672×941, PNG color type 2, blob d6f1f4e00d10df2bd53a1b0544e130a559320368
+- assets/runtime/ui/backgrounds/relics-background.png: 1672×941, PNG color type 2, blob d87e7b7a00f6423a6a3d5bef505612ca615cae2a

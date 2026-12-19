@@ -2,6 +2,7 @@ extends HBoxContainer
 
 const Store := preload("res://scripts/stages/hero_mastery.gd")
 const Classes := ["alchemist", "archer", "assassin", "barbarian", "bard", "cleric", "druid", "firemage", "guardian", "knight", "lancer", "mage", "necromancer", "paladin"]
+var refined_visual := false
 var selected := "knight"
 var details: VBoxContainer
 var profile: VBoxContainer
@@ -11,33 +12,53 @@ var status := ""
 func _ready() -> void:
 	add_theme_constant_override("separation", 16)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size.x = 220
+	scroll.custom_minimum_size.x = 190 if refined_visual else 220
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
+	if refined_visual:
+		var sidebar := PanelContainer.new()
+		sidebar.theme_type_variation = &"ListingPanel"
+		add_child(sidebar)
+		sidebar.add_child(scroll)
+	else:
+		add_child(scroll)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
+	if refined_visual:
+		list.add_theme_constant_override("separation", 3)
+		var heading := Label.new()
+		heading.text = tr("COL_CLASSES")
+		list.add_child(heading)
 	for hero_id in Classes:
 		var button := Button.new()
 		button.text = tr(HeroConfig.name_key(StringName(hero_id)))
+		if refined_visual:
+			button.theme_type_variation = &"CollectionRow"
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.custom_minimum_size.y = 30
+			button.add_theme_font_size_override("font_size", 14)
 		button.toggle_mode = true
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		button.pressed.connect(_select.bind(hero_id))
 		list.add_child(button)
 		buttons[hero_id] = button
 	var profile_panel := PanelContainer.new()
-	profile_panel.custom_minimum_size.x = 300
+	profile_panel.custom_minimum_size.x = 220 if refined_visual else 300
+	if refined_visual:
+		profile_panel.theme_type_variation = &"DetailPanel"
 	profile_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(profile_panel)
 	profile = VBoxContainer.new()
 	profile.add_theme_constant_override("separation", 12)
 	profile_panel.add_child(profile)
 	var panel := PanelContainer.new()
-	panel.size_flags_stretch_ratio = 1.25
+	panel.size_flags_stretch_ratio = 1.65 if refined_visual else 1.25
+	if refined_visual:
+		panel.theme_type_variation = &"DetailPanel"
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(panel)
 	details = VBoxContainer.new()
-	details.add_theme_constant_override("separation", 14)
+	details.add_theme_constant_override("separation", 8 if refined_visual else 14)
 	var detail_scroll := ScrollContainer.new()
 	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	panel.add_child(detail_scroll)
@@ -53,7 +74,8 @@ func _select(hero_id: String) -> void:
 func _label(value: String, font_size: int = 18) -> void:
 	var label := Label.new()
 	label.text = value
-	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_font_size_override("font_size", mini(font_size, 16) if refined_visual else font_size)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	details.add_child(label)
 
 func _refresh() -> void:
@@ -72,11 +94,14 @@ func _refresh() -> void:
 	var name_label := Label.new()
 	name_label.text = tr(HeroConfig.name_key(StringName(selected)))
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_label.add_theme_font_size_override("font_size", 26)
+	name_label.add_theme_font_size_override("font_size", 22 if refined_visual else 26)
 	profile.add_child(name_label)
 	var portrait := ColorRect.new()
 	portrait.color = Color("#30291f")
 	portrait.custom_minimum_size.y = 140
+	if refined_visual:
+		portrait.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		portrait.color = Color("#242729")
 	profile.add_child(portrait)
 	var rank_label := Label.new()
 	rank_label.text = tr("MASTERY_RANK") % [tr("MASTERY_ASCENDED" if points >= 30 else ("MASTERY_ELITE" if points >= 15 else ("MASTERY_VETERAN" if points >= 8 else ("MASTERY_ADEPT" if points >= 3 else "MASTERY_AWAKENED")))), points]
@@ -93,14 +118,42 @@ func _refresh() -> void:
 	_label(tr("MASTERY_BALANCE") % balance, 24)
 	for category in Store.Categories:
 		var level := int(levels.get(category, 0))
-		_label(tr("MASTERY_" + category.to_upper()) + " · %d / 5 · %s%d%%" % [level, "-" if category == "skill_recovery" else "+", roundi(level * Store.Rates[category] * 100)])
+		var summary := tr("MASTERY_" + category.to_upper()) + " · %d / 5 · %s%d%%" % [level, "-" if category == "skill_recovery" else "+", roundi(level * Store.Rates[category] * 100)]
+		var target: Container = details
+		if refined_visual:
+			var section := PanelContainer.new()
+			section.theme_type_variation = &"ListingPanel"
+			details.add_child(section)
+			var row := HBoxContainer.new()
+			section.add_child(row)
+			var info := VBoxContainer.new()
+			info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(info)
+			var label := Label.new()
+			label.text = summary
+			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			label.add_theme_font_size_override("font_size", 14)
+			info.add_child(label)
+			var bar := ProgressBar.new()
+			bar.max_value = 5
+			bar.value = level
+			bar.show_percentage = false
+			bar.custom_minimum_size.y = 8
+			info.add_child(bar)
+			target = row
+		else:
+			_label(summary)
 		var button := Button.new()
 		button.text = tr("MASTERY_MAX") if level >= 5 else tr("MASTERY_BUY") % Store.Costs[level]
 		button.disabled = not Store.available(category, levels) or level >= 5 or balance < Store.Costs[mini(level, 4)]
 		if not Store.available(category, levels):
 			button.text = tr("MASTERY_REQUIRES_ADEPT")
 		button.pressed.connect(_purchase.bind(category))
-		details.add_child(button)
+		if refined_visual:
+			button.add_theme_font_size_override("font_size", 13)
+			button.custom_minimum_size = Vector2(130, 32)
+			button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		target.add_child(button)
 	if not status.is_empty():
 		_label(tr(status))
 

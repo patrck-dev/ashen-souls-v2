@@ -194,8 +194,13 @@ func _show_collection() -> void:
 	_back_action = _show_map
 
 func _show_heroes() -> void:
-	_panel("MASTERY_TITLE")
+	var refined := not OS.get_cmdline_user_args().has("--legacy-ui")
+	if refined:
+		_map_shell(2)
+	else:
+		_panel("MASTERY_TITLE")
 	var view := MasteryView.new()
+	view.refined_visual = refined
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(view)
 	_back_action = _show_map

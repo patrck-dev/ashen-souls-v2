@@ -38,6 +38,8 @@ func _find_card_at(point: Vector2) -> Dictionary:
 
 func refresh(state: CardState, allow_cards: bool) -> void:
 	energy_label.text = tr("CARD_ENERGY") % [state.energy, state.config.energy_limit]
+	if state.first_card_free:
+		energy_label.text += "\n" + tr("RELIC_FREE_READY")
 	essence_bar.max_value = state.config.essence_per_energy
 	essence_bar.value = essence_bar.max_value if state.energy == state.config.energy_limit else float(state.essence)
 	if hand_row.get_child_count() != state.hand.size():
@@ -49,7 +51,7 @@ func refresh(state: CardState, allow_cards: bool) -> void:
 		var button := hand_row.get_child(slot) as CardView
 		var card := state.hand[slot]
 		button.set_card(card)
-		button.drag_enabled = allow_cards and state.energy >= card.cost
+		button.drag_enabled = allow_cards and state.can_pay(slot, card)
 		button.disabled = not button.drag_enabled
 		button.modulate.a = 1.0 if button.drag_enabled else 0.68
 

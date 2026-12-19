@@ -13,6 +13,13 @@ var _mastery_snapshot: Dictionary = {}
 var _run_seconds := 0.0
 var _kills: Dictionary = {}
 var _reported := false
+const BossDefinitions := preload("res://scripts/stages/boss_catalog.gd")
+var _boss: Enemy
+var _boss_spawned := false
+var _boss_clock := 9.0
+var _boss_warning := 0.0
+var _boss_origin := Vector2.ZERO
+var _boss_direction := Vector2.DOWN
 
 func _ready() -> void:
 	_mastery_snapshot = HeroMasteryStore.snapshot()["levels"]
@@ -39,7 +46,66 @@ func _mastery_for(definition: HeroConfig) -> Dictionary:
 func _physics_process(delta: float) -> void:
 	if not _finished and not _selection_holds_combat():
 		_run_seconds += delta
+	if not _finished and not _selection_holds_combat() and stage.boss_id == &"varkhan":
+		if director.phase == WaveDirector.Phase.CLEANUP and not _boss_spawned:
+			_spawn_reference_boss()
+			if not _boss_spawned:
+				return
+		_advance_boss_special(delta)
 	super(delta)
+
+func _spawn_reference_boss() -> void:
+	var definition := BossDefinitions.definition("varkhan")
+	var stats := EnemyStats.new()
+	stats.max_hp = int(definition["hp"])
+	stats.attack_damage = float(definition["attack"])
+	stats.attack_interval = float(definition["interval"])
+	stats.move_speed = float(definition["speed"])
+	stats.attack_reach = float(definition["reach"])
+	var species := EnemySpecies.new()
+	species.id = &"varkhan"
+	species.kind = EnemySpecies.Kind.BOSS
+	species.runtime = EnemySpecies.Runtime.PROVISIONAL_BOSS
+	species.legacy_sheet = preload("res://assets/runtime/bosses/varkhan.png")
+	species.visual_scale = 1.5
+	for point in [Vector2(640,120), Vector2(420,120), Vector2(860,120)]:
+		_boss = enemies.spawn(species, enemies.to_local(point), 3, stats)
+		if _boss != null:
+			_boss_spawned = true
+			return
+
+func _advance_boss_special(delta: float) -> void:
+	if not is_instance_valid(_boss) or not _boss.is_targetable():
+		if _boss_warning > 0.0:
+			_boss_warning = 0.0
+			queue_redraw()
+		return
+	if _boss_warning > 0.0:
+		_boss_warning = maxf(0.0, _boss_warning - delta)
+		if _boss_warning == 0.0:
+			for actor in _actors.duplicate():
+				if is_instance_valid(actor) and _inside_boss_cleave(actor.global_position):
+					actor.health.take_damage(2.0, -_boss.spawn_id)
+			_boss_clock = 9.0
+			queue_redraw()
+		return
+	_boss_clock -= delta
+	if _boss_clock <= 0.0:
+		_boss_origin = _boss.global_position
+		_boss_direction = _boss_origin.direction_to(tower.global_position)
+		_boss_warning = 1.5
+		queue_redraw()
+
+func _inside_boss_cleave(point: Vector2) -> bool:
+	var offset := point - _boss_origin
+	return offset.dot(_boss_direction) >= 0.0 and offset.dot(_boss_direction) <= 100.0 and absf(offset.dot(_boss_direction.orthogonal())) <= 40.0
+
+func _draw() -> void:
+	super()
+	if _boss_warning > 0.0 and not _finished:
+		var side := _boss_direction.orthogonal() * 40.0
+		var end := _boss_origin + _boss_direction * 100.0
+		draw_colored_polygon(PackedVector2Array([_boss_origin + side, end + side, end - side, _boss_origin - side]), Color(0.9,0.2,0.1,0.35))
 
 func _record_kill(enemy: Enemy) -> void:
 	if not _finished and enemy.species.bestiary_eligible:

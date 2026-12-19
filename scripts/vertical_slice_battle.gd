@@ -5,6 +5,7 @@ signal completed(result: Dictionary)
 const CollectionCatalog := preload("res://scripts/cards/collection_catalog.gd")
 const Ledger := preload("res://scripts/stages/run_ledger.gd")
 
+const GlobalMasteryStore := preload("res://scripts/stages/global_mastery.gd")
 const HeroMasteryStore := preload("res://scripts/stages/hero_mastery.gd")
 var _mastery_snapshot: Dictionary = {}
 
@@ -15,6 +16,12 @@ var _reported := false
 func _ready() -> void:
 	_mastery_snapshot = HeroMasteryStore.snapshot()["levels"]
 	loadout = loadout.duplicate() as CardLoadout
+	var global_state := GlobalMasteryStore.snapshot()
+	loadout.hand_limit = global_state["hand"]
+	loadout.energy_limit = global_state["energy"]
+	loadout.essence_per_energy = global_state["essence"]
+	global_tower_hp_multiplier = global_state["hp"]
+	global_tower_attack_multiplier = global_state["attack"]
 	loadout.pool = CollectionCatalog.eligible("knight", "knight", Ledger.totals()["completed"], loadout.energy_limit)
 	loadout.initial_hand = loadout.pool.slice(0, 2)
 	super()
@@ -49,7 +56,7 @@ func _end_battle() -> void:
 	var result := {"stage": String(stage.id), "won": _round_won,
 		"seconds": int(_run_seconds), "waves": waves_completed,
 		"wave_total": stage.waves.size(), "kills": _kills.duplicate(),
-		"souls": souls}
+		"souls": souls, "ashes": 20 if _round_won else 0}
 	call_deferred("_emit_completed", result)
 
 func _emit_completed(result: Dictionary) -> void:

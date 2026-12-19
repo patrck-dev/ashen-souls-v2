@@ -29,7 +29,13 @@ func _ready() -> void:
 		var heading := Label.new()
 		heading.text = tr("COL_CLASSES")
 		list.add_child(heading)
-	for hero_id in Classes:
+	var ordered := Classes.duplicate()
+	if refined_visual:
+		ordered.erase("knight")
+		ordered.sort_custom(func(a: String, b: String) -> bool:
+			return tr(HeroConfig.name_key(StringName(a))).naturalnocasecmp_to(tr(HeroConfig.name_key(StringName(b)))) < 0)
+		ordered.push_front("knight")
+	for hero_id in ordered:
 		var button := Button.new()
 		button.text = tr(HeroConfig.name_key(StringName(hero_id)))
 		if refined_visual:
@@ -58,7 +64,7 @@ func _ready() -> void:
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(panel)
 	details = VBoxContainer.new()
-	details.add_theme_constant_override("separation", 8 if refined_visual else 14)
+	details.add_theme_constant_override("separation", 6 if refined_visual else 14)
 	var detail_scroll := ScrollContainer.new()
 	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	panel.add_child(detail_scroll)
@@ -106,6 +112,8 @@ func _refresh() -> void:
 	var rank_label := Label.new()
 	rank_label.text = tr("MASTERY_RANK") % [tr("MASTERY_ASCENDED" if points >= 30 else ("MASTERY_ELITE" if points >= 15 else ("MASTERY_VETERAN" if points >= 8 else ("MASTERY_ADEPT" if points >= 3 else "MASTERY_AWAKENED")))), points]
 	rank_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if refined_visual:
+		rank_label.add_theme_font_size_override("font_size", 14)
 	profile.add_child(rank_label)
 	var progress := ProgressBar.new()
 	progress.max_value = 30
@@ -114,6 +122,8 @@ func _refresh() -> void:
 	var ultimate := Label.new()
 	ultimate.text = tr("MASTERY_ULTIMATE") + "\n" + tr("MASTERY_ULTIMATE_PENDING") + "\n" + tr("MASTERY_ULTIMATE_ELITE")
 	ultimate.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if refined_visual:
+		ultimate.add_theme_font_size_override("font_size", 13)
 	profile.add_child(ultimate)
 	_label(tr("MASTERY_BALANCE") % balance, 24)
 	for category in Store.Categories:
@@ -122,7 +132,7 @@ func _refresh() -> void:
 		var target: Container = details
 		if refined_visual:
 			var section := PanelContainer.new()
-			section.theme_type_variation = &"ListingPanel"
+			section.theme_type_variation = &"UpgradeRow"
 			details.add_child(section)
 			var row := HBoxContainer.new()
 			section.add_child(row)
@@ -138,7 +148,8 @@ func _refresh() -> void:
 			bar.max_value = 5
 			bar.value = level
 			bar.show_percentage = false
-			bar.custom_minimum_size.y = 8
+			bar.theme_type_variation = &"UpgradeProgress"
+			bar.custom_minimum_size.y = 6
 			info.add_child(bar)
 			target = row
 		else:
@@ -151,8 +162,10 @@ func _refresh() -> void:
 		button.pressed.connect(_purchase.bind(category))
 		if refined_visual:
 			button.add_theme_font_size_override("font_size", 13)
-			button.custom_minimum_size = Vector2(130, 32)
+			button.custom_minimum_size = Vector2(160, 32)
 			button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			button.tooltip_text = button.text
 		target.add_child(button)
 	if not status.is_empty():
 		_label(tr(status))

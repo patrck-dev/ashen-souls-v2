@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=50 format=3]
+[gd_resource type="Theme" load_steps=53 format=3]
 
 [ext_resource type="FontFile" path="res://assets/runtime/ui/fonts/NotoSans.ttf" id="1"]
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/normal.svg" id="frame_normal"]
@@ -361,6 +361,24 @@ content_margin_top = 4.0
 border_width_bottom = 1
 content_margin_bottom = 4.0
 
+[sub_resource type="StyleBoxFlat" id="upgrade_row"]
+bg_color = Color(0.10, 0.105, 0.11, 1)
+border_color = Color(0.32, 0.27, 0.20, 1)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+content_margin_left = 10.0
+content_margin_right = 10.0
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="upgrade_track"]
+bg_color = Color(0.07, 0.075, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="upgrade_fill"]
+bg_color = Color(0.65, 0.51, 0.30, 1)
+
 [resource]
 default_font = ExtResource("1")
 default_font_size = 16
@@ -468,3 +486,9 @@ CollectionRow/styles/hover = SubResource("list_hover")
 CollectionRow/styles/pressed = SubResource("list_active")
 CollectionRow/styles/hover_pressed = SubResource("list_active")
 CollectionRow/fonts/font = ExtResource("1")
+
+UpgradeRow/base_type = &"PanelContainer"
+UpgradeRow/styles/panel = SubResource("upgrade_row")
+UpgradeProgress/base_type = &"ProgressBar"
+UpgradeProgress/styles/background = SubResource("upgrade_track")
+UpgradeProgress/styles/fill = SubResource("upgrade_fill")

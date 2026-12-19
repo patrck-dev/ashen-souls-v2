@@ -188,3 +188,6 @@ R01.4 — primeira integração publicada: cena editável scenes/ui/shell/app_sh
 ## V2-UI-R01.5 — Validação integrada da fundação visual
 
 O App Shell e o Design System passaram na matriz renderizada de 1280×720, 1600×900 e 1920×1080 em EN e PT-BR. O teste com perfil isolado percorreu navegação, seleção, preparação, retorno, Hero Lab e popup. Foram corrigidos o foco de retorno e a ação de preparação no fallback. A suíte de smoke passou. O [relatório](reports/v2-ui-r01-5.md) registra a comparação com os demos e o roteiro de aceite pelo F5. A etapa aguarda aprovação visual. R02 não iniciada.
+
+## 2026-12-19 — R02.1 World Map
+R01.5: aceite visual explícito do desenvolvedor após relatório técnico publicado em 4374be4. R02.1: primeira revisão visual do World Map implementada: geometria proporcional centralizada, fundo cartográfico discreto, estados de nós e chefes diferenciados, anel de seleção, conexões por estado e painel contextual ajustado. Preservados Nodes, Edges, revelação, elegibilidade, dados, preparação e fallback legado. Sem novos assets, zoom ou filtros. Validação F5 e comparação visual pendentes; não avançar R02.2 antes do aceite. Referência: screens.html e docs/ui/screen-specifications.md.

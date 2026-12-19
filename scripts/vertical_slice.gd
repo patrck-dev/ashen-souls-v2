@@ -46,17 +46,18 @@ func _show_map() -> void:
 	else:
 		_panel("MAP_TITLE")
 	var world := WorldMap.new()
+	world.refined_visual = use_shell
 	world.permanent_max_energy = GlobalStore.snapshot()["energy"]
 	world.completed = Ledger.totals()["completed"]
 	world.stage_selected.connect(_select_stage)
 	var layout := HBoxContainer.new()
-	layout.add_theme_constant_override("separation", 20)
+	layout.add_theme_constant_override("separation", 16 if use_shell else 20)
 	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(layout)
 	layout.add_child(world)
 	world.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size.x = 300
+	panel.custom_minimum_size.x = 320 if use_shell else 300
 	if use_shell:
 		panel.theme_type_variation = &"DetailPanel"
 	layout.add_child(panel)
@@ -65,7 +66,7 @@ func _show_map() -> void:
 	panel.add_child(details)
 	var heading := Label.new()
 	heading.text = tr("MAP_DETAILS")
-	heading.add_theme_font_size_override("font_size", 24)
+	heading.add_theme_font_size_override("font_size", 22 if use_shell else 24)
 	details.add_child(heading)
 	world.detail = Label.new()
 	world.detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

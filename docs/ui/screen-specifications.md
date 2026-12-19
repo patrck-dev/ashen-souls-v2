@@ -11,3 +11,6 @@ Fonte: screens.html, blob 53e73750ae946c20e58da4d19dc1e34db379258a. Proporções
 | Relics | três slots, toolbar, grid 3 colunas | filtros e estados equipados; somente conteúdo funcional disponível |
 | Main Menu/Settings | não há demo completo equivalente confirmado | especificação visual própria antes da implementação |
 Cada tela: conteúdo rolável independente, CTA e navegação acessíveis, textos localizados, estados vazios/bloqueados reais. Não copiar valores simulados do HTML. Capturar referência renderizada e runtime na mesma resolução antes de aprovar cada tela.
+
+## 2026-12-19 — R02.1 World Map
+R01.5: aceite visual explícito do desenvolvedor após relatório técnico publicado em 4374be4. R02.1: primeira revisão visual do World Map implementada: geometria proporcional centralizada, fundo cartográfico discreto, estados de nós e chefes diferenciados, anel de seleção, conexões por estado e painel contextual ajustado. Preservados Nodes, Edges, revelação, elegibilidade, dados, preparação e fallback legado. Sem novos assets, zoom ou filtros. Validação F5 e comparação visual pendentes; não avançar R02.2 antes do aceite. Referência: screens.html e docs/ui/screen-specifications.md.

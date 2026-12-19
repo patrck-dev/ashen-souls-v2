@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	if not _finished and not _selection_holds_combat() and stage.boss_id == &"varkhan":
 		if director.phase == WaveDirector.Phase.CLEANUP and not _boss_spawned:
 			_spawn_reference_boss()
-			if not _boss_spawned:
+			if not _boss_spawned and enemies.count() == 0:
 				return
 		_advance_boss_special(delta)
 	super(delta)

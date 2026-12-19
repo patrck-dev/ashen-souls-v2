@@ -761,3 +761,12 @@ msgstr "Ascended"
 
 msgid "MASTERY_REQUIRES_ADEPT"
 msgstr "Requires Adept"
+
+msgid "MASTERY_ULTIMATE"
+msgstr "Ultimate Skill"
+
+msgid "MASTERY_ULTIMATE_PENDING"
+msgstr "Not implemented yet"
+
+msgid "MASTERY_ULTIMATE_ELITE"
+msgstr "Planned unlock: Elite (15 MP)"

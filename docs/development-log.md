@@ -135,3 +135,6 @@ Teste manual do desenvolvedor confirmou tela de vitória com Ember Crown e equip
 
 ## V2-12.3A — Hero Mastery
 V2-12.2 aprovada pelo desenvolvedor. Seis categorias, gates Adept, ranks até Ascended, UI rolável e modificadores no resolver publicados. Skill Power escala dano Primary e magnitude de suporte, sem duração; efeito de invocação Necromancer ainda pendente de definição. Attack Range apenas básico; Skill Recovery apenas Primary. Ultimate não implementada. Sem execução Godot nesta rodada; validar F5 e efeitos antes do aceite.
+
+### V2-12.3B — Ultimate adiada pelo desenvolvedor
+Placeholder informativo localizado em Heroes para todas as classes; sem lógica de combate. Análise individual de VFX e aprovação de cada Ultimate necessárias antes da implementação. Nenhuma alteração de save ou combate. F5 pendente.

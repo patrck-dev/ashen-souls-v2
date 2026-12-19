@@ -761,3 +761,12 @@ msgstr "Ascendido"
 
 msgid "MASTERY_REQUIRES_ADEPT"
 msgstr "Requer Adepto"
+
+msgid "MASTERY_ULTIMATE"
+msgstr "Habilidade Ultimate"
+
+msgid "MASTERY_ULTIMATE_PENDING"
+msgstr "Implementação pendente"
+
+msgid "MASTERY_ULTIMATE_ELITE"
+msgstr "Desbloqueio previsto: Elite (15 MP)"

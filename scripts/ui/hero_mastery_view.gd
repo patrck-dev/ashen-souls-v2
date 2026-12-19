@@ -86,6 +86,10 @@ func _refresh() -> void:
 	progress.max_value = 30
 	progress.value = points
 	profile.add_child(progress)
+	var ultimate := Label.new()
+	ultimate.text = tr("MASTERY_ULTIMATE") + "\n" + tr("MASTERY_ULTIMATE_PENDING") + "\n" + tr("MASTERY_ULTIMATE_ELITE")
+	ultimate.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	profile.add_child(ultimate)
 	_label(tr("MASTERY_BALANCE") % balance, 24)
 	for category in Store.Categories:
 		var level := int(levels.get(category, 0))

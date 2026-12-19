@@ -121,7 +121,7 @@ Cinzel-OFL.txt::TextFile::-1::1797661128::0::1::::<><><>0<>0<><>::
 Cinzel.ttf::FontFile::8152416056297703851::1797661128::1797661133::1::::<><><>0<>0<>a2db98c8e187e7a7d97aff442ba38faa<>res://.godot/imported/Cinzel.ttf-7dc90af3c50f9ae6486e817386bea6c5.fontdata::
 NotoSans-OFL.txt::TextFile::-1::1797688600::0::1::::<><><>0<>0<><>::
 NotoSans.ttf::FontFile::1892312804204165681::1797688600::1797688605::1::::<><><>0<>0<>1357dacd2a69d025a41018cbc213eacc<>res://.godot/imported/NotoSans.ttf-db22d86a8cc6cd84f25eecb507b30c50.fontdata::
-::res://assets/runtime/ui/frames/::1797690743
+::res://assets/runtime/ui/frames/::1797691079
 detail.svg::CompressedTexture2D::1832398570586692801::1797690743::1797690747::1::::<><><>0<>0<>21ac841663ee5276ac6fc8877231f088<>res://.godot/imported/detail.svg-ca6b7cb887f1efab461778b250b6197e.ctex::
 disabled.svg::CompressedTexture2D::6785406898694327123::1797690743::1797690747::1::::<><><>0<>0<>3835d6c71ce5742f649ee688c13c5f95<>res://.godot/imported/disabled.svg-9058ed4bf87da5f59ed63fc310f9d6dc.ctex::
 hover.svg::CompressedTexture2D::7312857438018959363::1797690743::1797690747::1::::<><><>0<>0<>d79822aba03365cafd898a6e7384d3fb<>res://.godot/imported/hover.svg-3c33e60d654366b79db924958cb61483.ctex::
@@ -132,7 +132,13 @@ normal.svg::CompressedTexture2D::2534494726174758431::1797690743::1797690747::1:
 panel.svg::CompressedTexture2D::4570136844269236006::1797690743::1797690747::1::::<><><>0<>0<>1a2e58b8bb9798f4571e3401a6042b3c<>res://.godot/imported/panel.svg-1c31d7d01d40b413bfdb602c89731319.ctex::
 pressed.svg::CompressedTexture2D::8239310591325676908::1797690743::1797690747::1::::<><><>0<>0<>9a7eb47b5598a4f6e51a1c30b4bcd7d7<>res://.godot/imported/pressed.svg-e23eb16bb711a7c6a0a011f5321dee14.ctex::
 primary.svg::CompressedTexture2D::6937159357147607905::1797690743::1797690747::1::::<><><>0<>0<>7ebd3c7345eb0d767cce56d715ccacaa<>res://.godot/imported/primary.svg-28bbf674739d72ffb064bd8d30ce8db1.ctex::
+radio_selected.svg::CompressedTexture2D::7872384519720816106::1797691000::1797691083::1::::<><><>0<>0<>32c81e6e4ab5a3c29312671282159bdf<>res://.godot/imported/radio_selected.svg-855ca8636a0ecc901d5aabb3f6186018.ctex::
+radio_unselected.svg::CompressedTexture2D::9047164205958439759::1797691000::1797691083::1::::<><><>0<>0<>2ee2970a8aacaef831f0269bbb82995b<>res://.godot/imported/radio_unselected.svg-60cbf2dfd584dd308f48061773409396.ctex::
 selected.svg::CompressedTexture2D::8886987284208132827::1797690743::1797690747::1::::<><><>0<>0<>60c2f8c6d8f68d263a7dc82722867b14<>res://.godot/imported/selected.svg-a92de4f0509c07b01ae09a2ecebeacda.ctex::
+tab_active.svg::CompressedTexture2D::2303027714620298055::1797691079::1797691083::1::::<><><>0<>0<>50218fbdcfffa79ef495ce5c452138cc<>res://.godot/imported/tab_active.svg-c327bed9046675fab3e9880af39d4c58.ctex::
+tab_disabled.svg::CompressedTexture2D::8057043254118031563::1797691079::1797691083::1::::<><><>0<>0<>1329460ce62848b5fd9c69488e31b053<>res://.godot/imported/tab_disabled.svg-1dd7bf88fffeef1c6da4ea962a7dade5.ctex::
+tab_hover.svg::CompressedTexture2D::8012114251646439613::1797691079::1797691083::1::::<><><>0<>0<>e7d5ab0bdd1dc317940214399fbdce0c<>res://.godot/imported/tab_hover.svg-d7b3a15a2b1eb845046eb0eaaf2767a4.ctex::
+tab_normal.svg::CompressedTexture2D::8384696016828050843::1797691079::1797691083::1::::<><><>0<>0<>8a5dd39ed4fea90a0bebb646ce21d93d<>res://.godot/imported/tab_normal.svg-2b367921a2ad765a9a399c4fb67a7e2e.ctex::
 ::res://assets/runtime/vfx/::1797661128
 ::res://assets/runtime/vfx/alchemist/::1797661133
 acid-splash.png::CompressedTexture2D::2899510235470644008::1797661128::1797661133::1::::<><><>0<>0<>c4dcceeaa2dc392a626ce256b067c70d<>res://.godot/imported/acid-splash.png-5ab05f6c581f24c3149363a55462f102.ctex::
@@ -292,8 +298,8 @@ design-system.md::TextFile::-1::1797690743::0::1::::<><><>0<>0<><>::
 refinement-handoff.md::TextFile::-1::1797689842::0::1::::<><><>0<>0<><>::
 screen-specifications.md::TextFile::-1::1797686721::0::1::::<><><>0<>0<><>::
 ::res://resources/::1797688300
-::res://resources/ui/::1797690743
-ashen_theme.tres::Theme::-1::1797690743::0::1::::<><><>0<>0<><>::res://assets/runtime/ui/fonts/NotoSans.ttf
+::res://resources/ui/::1797691079
+ashen_theme.tres::Theme::-1::1797691079::0::1::::<><><>0<>0<><>::res://assets/runtime/ui/fonts/NotoSans.ttf<>res://assets/runtime/ui/frames/normal.svg<>res://assets/runtime/ui/frames/hover.svg<>res://assets/runtime/ui/frames/pressed.svg<>res://assets/runtime/ui/frames/selected.svg<>res://assets/runtime/ui/frames/disabled.svg<>res://assets/runtime/ui/frames/locked.svg<>res://assets/runtime/ui/frames/primary.svg<>res://assets/runtime/ui/frames/panel.svg<>res://assets/runtime/ui/frames/detail.svg<>res://assets/runtime/ui/frames/listing.svg<>res://assets/runtime/ui/frames/modal.svg
 ::res://scenes/::1797682386
 card_sample.tscn::PackedScene::-1::1797661129::0::1::::<><><>0<>0<><>::
 combat_sample.tscn::PackedScene::-1::1797661129::0::1::::<><><>0<>0<><>::
@@ -304,9 +310,9 @@ lightweight_enemy.tscn::PackedScene::-1::1797661129::0::1::::<><><>0<>0<><>::res
 vertical_slice.tscn::PackedScene::-1::1797661736::0::1::::<><><>0<>0<><>::res://scripts/vertical_slice.gd
 vertical_slice_battle.tscn::PackedScene::-1::1797661736::0::1::::<><><>0<>0<><>::res://scenes/composition_sample.tscn<>res://scripts/vertical_slice_battle.gd
 wave_sample.tscn::PackedScene::-1::1797661129::0::1::::<><><>0<>0<><>::
-::res://scenes/ui/::1797690743
+::res://scenes/ui/::1797691079
 card_hud.tscn::PackedScene::-1::1797661129::0::1::::<><><>0<>0<><>::res://scripts/cards/card_hud.gd<>res://scripts/cards/card_drop_surface.gd
-design_system_lab.tscn::PackedScene::-1::1797690743::0::1::::<><><>0<>0<><>::
+design_system_lab.tscn::PackedScene::-1::1797691079::0::1::::<><><>0<>0<><>::
 ::res://scenes/ui/components/::1797688300
 section_panel.tscn::PackedScene::-1::1797688300::0::1::::<><><>0<>0<><>::res://resources/ui/ashen_theme.tres
 ::res://scripts/::1797685912

@@ -49,3 +49,7 @@ Mapa, preparação e resultados revisados; HUD/cartas preservados, revisão estr
 ### Referência de navegação V1
 
 Referência somente leitura: `scripts/session/sanctuary_flow.gd` e `scenes/ui/sanctuary_home.tscn`. V2 adapta cabeçalho, aba World Map, quadros e fade de conteúdo de 0,24 s; nós circulares com hover, seleção, conclusão e detalhes laterais. Sem importar imagens ou sistemas legados. Abas futuras, crossfade completo entre abas e bloqueio de entrada durante troca ainda pendentes. Commits f066e5c e 5385520; reteste F5 pendente.
+
+# V2-07 — Collection
+
+Implementação parcial publicada. Navegação World Map / Collection, 14 classes × 5 slots, filtros, painel de detalhes e localização. Slot I inicial por regra de design, II–V ocultos quanto ao conteúdo. Cleave existente exibido como referência provisória do Knight I; combate e loadout preservados. Não há novos efeitos nem recompensas fictícias. Ainda pendentes: catálogo temático aprovado, integração de desbloqueio permanente II–V com fases correspondentes, pool temporário do protagonista e validação de uso. A V2-06 teve continuidade autorizada com ressalva visual. Sem execução local. Gate V2-07 permanece aberto.

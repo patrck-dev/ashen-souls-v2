@@ -266,3 +266,42 @@ msgstr "Mage"
 
 msgid "HERO_PALADIN_NAME"
 msgstr "Paladin"
+
+msgid "MASTERY_TITLE"
+msgstr "Heroes"
+
+msgid "MASTERY_BALANCE"
+msgstr "Hero Souls: %d"
+
+msgid "MASTERY_RANK"
+msgstr "Rank: %s · %d mastery points"
+
+msgid "MASTERY_AWAKENED"
+msgstr "Awakened"
+
+msgid "MASTERY_ADEPT"
+msgstr "Adept"
+
+msgid "MASTERY_VETERAN"
+msgstr "Veteran"
+
+msgid "MASTERY_ATTACK"
+msgstr "Attack"
+
+msgid "MASTERY_VITALITY"
+msgstr "Vitality"
+
+msgid "MASTERY_MAX"
+msgstr "Maximum level"
+
+msgid "MASTERY_BUY"
+msgstr "Upgrade · %d Hero Souls"
+
+msgid "MASTERY_PENDING"
+msgstr "Other mastery categories and ultimate skills pending."
+
+msgid "MASTERY_SAVED"
+msgstr "Upgrade saved"
+
+msgid "MASTERY_ERROR"
+msgstr "Purchase unavailable or save failed"

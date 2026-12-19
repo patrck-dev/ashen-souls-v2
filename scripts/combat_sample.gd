@@ -5,6 +5,7 @@ const Skeleton: HeroConfig = preload("res://data/summons/necro_skeleton.tres")
 
 var _hero: BattleHero
 var _actors: Array[BattleHero] = []
+var bestiary_hero_attack_bonus := 0.0
 var global_tower_hp_multiplier := 1.0
 var global_tower_attack_multiplier := 1.0
 var _tower_health: CombatHealth
@@ -40,6 +41,7 @@ func _create_actor(definition: HeroConfig, rank: int, point: Vector2,
 		hp_override := 0.0, power_override := 0.0) -> BattleHero:
 	var actor := BattleHero.new()
 	actor.mastery_levels = _mastery_for(definition)
+	actor.bestiary_attack_bonus = 0.0 if definition == Skeleton else bestiary_hero_attack_bonus
 	actor.position = point
 	$Actors.add_child(actor)
 	var regeneration := 0.0 if definition == Skeleton else _base_hero_regeneration()

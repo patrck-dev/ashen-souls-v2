@@ -4,15 +4,17 @@ Novo projeto independente na Godot. O projeto anterior permanece preservado e é
 
 ## Iniciar pelo plano
 
+**Central de documentação V2:** https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/V2 — [GDD visual](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/gdd.html), [Design técnico](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md), [Plano](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/development-plan.md), [Telas](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html) e [Guided Experience](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/guided-experience.html).
+
 **Plano de desenvolvimento e gates:** [docs/development-plan.md](docs/development-plan.md)
 
 **Etapa atual:** V2-00 — Project Foundation (**planejada**; execução e aceite pendentes).
 
 ## Referências
 
-- [Documento técnico oficial da nova versão](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/card-world-expansion/design.md) — regras e decisões de produto; consultar capítulos relevantes.
-- [HTML de especificação visual e interações](https://patrck-dev.github.io/codex-game-studio/ashen-souls/card-world-expansion/index.html) — referência conceitual, não runtime.
-- [Experiência guiada](https://patrck-dev.github.io/codex-game-studio/ashen-souls/playable-experience/index.html) — sequência ilustrativa.
+- [Documento técnico oficial da nova versão](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md) — regras e decisões de produto; consultar capítulos relevantes.
+- [HTML de especificação visual e interações](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html) — referência conceitual, não runtime.
+- [Experiência guiada](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/guided-experience.html) — sequência ilustrativa.
 - [Projeto V1](https://github.com/patrck-dev/ashen-souls) — recursos reutilizáveis; **não modificar**.
 
 O desenvolvedor já criou a pasta local V2 e este repositório. O Codex tem acesso às pastas locais V1 e V2: deve usar a **pasta V2 existente**, sem criar outro projeto, copiar assets seletivamente da V1 (nunca mover ou editar a origem), e preservar o V1 integralmente.

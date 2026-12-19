@@ -1,7 +1,7 @@
 extends VBoxContainer
 
 const Store := preload("res://scripts/stages/global_mastery.gd")
-const Skin := preload("res://scripts/ui/prototype_theme.gd")
+const PrototypeTheme := preload("res://scripts/ui/prototype_theme.gd")
 var state: Dictionary
 var selected := 0
 var graph: Control
@@ -79,7 +79,7 @@ func _refresh() -> void:
 			var fill := "#283d34" if owned else "#252525"
 			if mode != "normal":
 				fill = "#51432e"
-			var style := Skin.surface(fill, node["color"], 27)
+			var style := PrototypeTheme.surface(fill, node["color"], 27)
 			style.set_content_margin_all(0)
 			button.add_theme_stylebox_override(mode, style)
 		button.set_pressed_no_signal(i == selected)

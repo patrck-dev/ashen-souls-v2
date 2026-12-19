@@ -80,3 +80,12 @@ Referência obrigatória: https://patrck-dev.github.io/codex-game-studio/ashen-s
 # V2-09 — Global Mastery
 
 Subset publicado, aguardando F5. Economia aprovada: 20 Ashes por vitória nova, custo inicial 20, sem coleta durante combate. Vitórias antigas não recebem crédito retroativo (decisão conservadora, sem migração). Cinco nós em quatro categorias, centro gratuito, quatro rotas iniciais e ataque da torre dependente de HP. Mão 3→4, energia 3→4, Essence 4→3, HP e ataque da torre +5%. Valores provisórios. Ledger isolado registra compras por ID e saldo líquido; snapshot por partida, sem alterar Hero Souls. Gate do chefe lê energia permanente, combate de chefe ainda indisponível. UI geométrica baseada em screens.html, resumo, constelação e painel de compra; legenda e expansão de rotas pendentes. Sem execução local. Testar vitória +20, derrota +0, compra e débito, bloqueio por saldo e pré-requisito, persistência, efeitos na arena e requisito de chefe. V2-08 continuidade autorizada, sem confirmação quantitativa de efeitos. Parar antes de V2-10.
+
+# V2-10 — Bestiary
+
+V2-09 aceita pelo desenvolvedor após correção Skin → PrototypeTheme (9152cd4). V2-10 subset publicado, aguardando F5.
+
+- Catálogo real de três espécies elegíveis: Goblin Warrior, Goblin Archer, Skeleton Warrior. Descoberta no primeiro abate; contagem derivada do ledger idempotente existente, inclusive derrotas registradas. Sem migração ou moeda nova.
+- Marcos provisórios conforme design: 100/250/500, bônus acumulados 0,5/1/2%. Associação provisória: Warrior ataque de heróis, Archer ataque da torre, Skeleton HP da torre. Snapshot no início da partida; heróis via AttributeResolver, torre combina multiplicadores existentes; invocações não recebem bônus direto duplicado.
+- Aba Bestiary conforme screens.html: resumo, roster, perfil, progressão; placeholder geométrico, nomes ocultos até descoberta. Sem Find on Map, sprites ou descrição final nesta etapa.
+- Testar F5, descoberta, contagem após vitória e derrota, persistência, marcos e efeito real, ausência de duplicação ao reabrir. Sem execução local; não editar saves reais. Abandono não registra abates no fluxo atual. Parar antes de V2-11.

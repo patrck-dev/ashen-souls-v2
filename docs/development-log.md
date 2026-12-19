@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-**V2-05 — Vertical Slice.** Implementação inicial publicada na main, com avanço autorizado pelo desenvolvedor. Aguarda importação, testes manuais pelo F5 e aceite explícito. O F5 abre a preparação da partida; resultados e progresso isolado são registrados ao concluir. As descrições abaixo referem-se à arena reutilizada.
+**V2-06 — World & Stage Progression.** Implementação inicial publicada; aguarda testes manuais e aceite. F5 abre o mapa com revelação por vitória e três fases jogáveis. A V2-05 teve avanço autorizado pelo desenvolvedor. As descrições abaixo referem-se à arena reutilizada.
 
 O F5 abre em janela de **1600 × 900**, com referência lógica de 1280 × 720 e expansão conforme a proporção da janela. O Knight e a torre enfrentam 39 inimigos distribuídos em três ondas. Arraste o Knight para um ponto livre para reposicioná-lo. Use **Reiniciar** para repetir a fase.
 
@@ -27,7 +27,8 @@ Correção `fef8cda`: `RunLedger.totals()` retorna contadores zerados quando o d
 | **V2-02 — Wave Director** | Três ondas configuráveis, entradas pelo topo e laterais, HUD segmentada, regeneração de HP e limpeza final. O teste admitiu 39 inimigos, fez dois intervalos e registrou uma vitória. [Relatório](reports/v2-02.md) | Concluída. Prosseguimento autorizado para V2-03. |
 | **V2-03 — Energy & Cards** | Energia por baixas, seleção de uma entre três cartas, mão, substituição, arraste, validação de alvo e consumo. [Relatório](reports/v2-03.md) | Concluída. Prosseguimento autorizado para V2-04. |
 | **V2-04 — Hero Composition** | Até três classes únicas, evolução até 5, morte com vaga reservada, retorno no nível conquistado e invocações exclusivas do Necromante. [Relatório](reports/v2-04.md) | Implementada e testada; avanço autorizado para V2-05. |
-| **V2-05 — Vertical Slice** | Primeira fase completa, preparação, resultados e persistência inicial de recompensas. | Implementação inicial publicada; testes locais pendentes. [Relatório](reports/v2-05.md) |
+| **V2-05 — Vertical Slice** | Primeira fase completa, preparação, resultados e persistência inicial de recompensas. | Avanço autorizado para V2-06. [Relatório](reports/v2-05.md) |
+| **V2-06 — World & Stage Progression** | Mapa nativo, descoberta por vitória, três fases e gate de chefe provisório. [Relatório](reports/v2-06.md) | Implementação inicial publicada; testes locais pendentes. |
 
 A meta de 500 inimigos simultâneos a 60 FPS em combate completo segue pendente de medição.
 

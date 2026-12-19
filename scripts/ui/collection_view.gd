@@ -13,7 +13,12 @@ func _ready() -> void:
 	add_theme_constant_override("separation", 16)
 	var left := VBoxContainer.new()
 	left.custom_minimum_size.x = 200
-	add_child(left)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size.x = 220
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(left)
 	var heading := Label.new()
 	heading.text = tr("COL_CLASSES")
 	left.add_child(heading)

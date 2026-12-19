@@ -431,3 +431,12 @@ msgstr "Primeira carta gratuita"
 
 msgid "RELIC_ALL"
 msgstr "Todas as relíquias"
+
+msgid "RESULT_PERFORMANCE"
+msgstr "Desempenho"
+
+msgid "RESULT_TOTAL_KILLS"
+msgstr "Total: %d"
+
+msgid "RESULT_REWARDS"
+msgstr "Recompensas"

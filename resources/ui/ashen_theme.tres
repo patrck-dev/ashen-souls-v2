@@ -1,7 +1,17 @@
-[gd_resource type="Theme" load_steps=12 format=3]
+[gd_resource type="Theme" load_steps=14 format=3]
 
-[ext_resource type="FontFile" path="res://assets/runtime/ui/fonts/Cinzel.ttf" id="1"]
-[ext_resource type="FontFile" path="res://assets/runtime/ui/fonts/Alegreya.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/runtime/ui/fonts/NotoSans.ttf" id="1"]
+[sub_resource type="FontVariation" id="Medium"]
+base_font = ExtResource("1")
+variation_opentype = {2003265652: 500}
+
+[sub_resource type="FontVariation" id="SemiBold"]
+base_font = ExtResource("1")
+variation_opentype = {2003265652: 600}
+
+[sub_resource type="FontVariation" id="Bold"]
+base_font = ExtResource("1")
+variation_opentype = {2003265652: 700}
 
 [sub_resource type="StyleBoxFlat" id="normal"]
 bg_color = Color(0.09804, 0.10588, 0.11373, 1)
@@ -149,7 +159,7 @@ corner_radius_bottom_left = 3
 corner_radius_bottom_right = 3
 
 [resource]
-default_font = ExtResource("2")
+default_font = ExtResource("1")
 default_font_size = 16
 Button/styles/normal = SubResource("normal")
 Button/styles/hover = SubResource("hover")
@@ -192,10 +202,10 @@ DetailPanel/base_type = &"PanelContainer"
 ResourceValue/base_type = &"Label"
 Heading/font_sizes/font_size = 28
 Caption/font_sizes/font_size = 14
-ResourceValue/font_sizes/font_size = 18
-PrimaryButton/font_sizes/font_size = 18
-Heading/fonts/font = ExtResource("1")
-PrimaryButton/fonts/font = ExtResource("1")
+ResourceValue/font_sizes/font_size = 20
+PrimaryButton/font_sizes/font_size = 16
+Heading/fonts/font = SubResource("Bold")
+PrimaryButton/fonts/font = SubResource("SemiBold")
 Heading/colors/font_color = Color(0.84314, 0.71765, 0.47843, 1)
 ResourceValue/colors/font_color = Color(0.84314, 0.71765, 0.47843, 1)
 Caption/colors/font_color = Color(0.72157, 0.70588, 0.67059, 1)
@@ -227,3 +237,7 @@ HBoxContainer/constants/separation = 8
 VBoxContainer/constants/separation = 8
 GridContainer/constants/h_separation = 12
 GridContainer/constants/v_separation = 12
+
+Button/fonts/font = SubResource("SemiBold")
+NavTab/fonts/font = SubResource("Medium")
+ResourceValue/fonts/font = SubResource("Bold")

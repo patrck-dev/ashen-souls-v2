@@ -103,7 +103,7 @@ func _filter(parent: HBoxContainer, keys: Array) -> OptionButton:
 	var filter := OptionButton.new()
 	if refined_visual:
 		filter.add_theme_font_size_override("font_size", 14)
-		filter.custom_minimum_size.y = 32
+		filter.custom_minimum_size.y = 36
 	for key in keys:
 		filter.add_item(tr(key))
 	filter.item_selected.connect(func(_index: int) -> void: _refresh())
@@ -255,6 +255,7 @@ func _show_refined_detail(card: BattleCard) -> void:
 	info.add_child(description)
 	var close := Button.new()
 	close.text = tr("COL_CLOSE")
+	close.custom_minimum_size = Vector2(110, 36)
 	close.size_flags_horizontal = Control.SIZE_SHRINK_END
 	close.pressed.connect(_close_card_modal)
 	body.add_child(close)

@@ -66,7 +66,7 @@ func _show_map() -> void:
 		layout.add_child(map_column)
 		var map_heading := Label.new()
 		map_heading.text = tr("MAP_TITLE")
-		map_heading.add_theme_font_size_override("font_size", 18)
+		map_heading.add_theme_font_size_override("font_size", 20)
 		map_column.add_child(map_heading)
 		world.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		map_column.add_child(world)
@@ -130,7 +130,7 @@ func _show_map() -> void:
 	details.add_child(world.detail)
 	world.enter = Button.new()
 	world.enter.text = tr("MAP_PREPARE")
-	world.enter.custom_minimum_size.y = 48
+	world.enter.custom_minimum_size.y = 40 if use_shell else 48
 	world.enter.disabled = true
 	world.enter.pressed.connect(world.confirm_selection)
 	if use_shell:
@@ -171,7 +171,7 @@ func _map_shell(active_tab: int = 0) -> void:
 			tab.pressed.connect(actions[i])
 	var menu := Button.new()
 	menu.text = tr("UI_BACK_MENU")
-	menu.custom_minimum_size.y = 32
+	menu.custom_minimum_size.y = 36
 	menu.pressed.connect(_show_main_menu)
 	_footer.add_child(menu)
 
@@ -805,7 +805,7 @@ func _show_refined_relics() -> void:
 	var equip := Button.new()
 	equip.text = tr("RELIC_UNEQUIP") if equipped else tr("RELIC_EQUIP")
 	equip.disabled = not unlocked
-	equip.custom_minimum_size.y = 36
+	equip.custom_minimum_size.y = 40
 	right.add_child(equip)
 	equip.pressed.connect(func() -> void:
 		if RelicStore.set_equipped(RelicStore.equipped().is_empty()) == OK:

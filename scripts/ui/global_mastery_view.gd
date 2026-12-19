@@ -42,7 +42,7 @@ func _ready() -> void:
 	var side := VBoxContainer.new()
 	panel.add_child(side)
 	if refined_visual:
-		side.add_theme_constant_override("separation", 14)
+		side.add_theme_constant_override("separation", 12)
 		var heading := Label.new()
 		heading.text = tr("GM_TITLE")
 		heading.add_theme_font_size_override("font_size", 20)

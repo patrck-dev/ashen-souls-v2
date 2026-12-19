@@ -323,3 +323,33 @@ msgstr "Pendente"
 
 msgid "UI_MAP_LEGEND"
 msgstr "○ Disponível    ✓ Concluída    × Portal do chefe"
+
+msgid "GM_TITLE"
+msgstr "Maestria"
+
+msgid "GM_BUY"
+msgstr "Desbloquear maestria"
+
+msgid "GM_SUMMARY"
+msgstr "Ashes: %d   |   Mão: %d   |   Energia: %d   |   Essence / Energia: %d"
+
+msgid "GM_HAND"
+msgstr "Capacidade da mão +1"
+
+msgid "GM_ENERGY"
+msgstr "Capacidade de energia +1"
+
+msgid "GM_ESSENCE"
+msgstr "Requisito de Essence −1"
+
+msgid "GM_TOWER_HP"
+msgstr "HP da torre +5%"
+
+msgid "GM_TOWER_ATTACK"
+msgstr "Ataque da torre +5%"
+
+msgid "GM_COST"
+msgstr "Custo: %d Ashes"
+
+msgid "GM_REWARD"
+msgstr "Recompensa em Ashes: %d"

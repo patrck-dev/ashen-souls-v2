@@ -24,7 +24,7 @@ var _hover: Tween
 var _compact := false
 
 
-func build(compact: bool, display_scale := 0.0) -> void:
+func build(compact: bool, display_scale := 0.0, collection_typography := false) -> void:
 	_compact = compact
 	var face_size := Style.face_size()
 	var zoom := display_scale if display_scale > 0.0 else (0.30 if compact else 1.0)
@@ -64,10 +64,16 @@ func build(compact: bool, display_scale := 0.0) -> void:
 		illustration_region = Rect2(0.0, 0.39, 1.0, 0.43)
 		tag_region = Rect2(0.0, 0.83, 1.0, 0.13)
 	_title = _label(_region(title_region), TitleFont, 30 if compact else Style.title_font_size, Color("#f5deb0"))
+	if collection_typography:
+		_title.add_theme_font_override("font", preload("res://assets/runtime/ui/fonts/NotoSans.ttf"))
+		_title.texture_filter = TEXTURE_FILTER_LINEAR
 	_illustration = _texture(front, null, _region(illustration_region))
 	if not compact:
 		_description = _label(_region(Style.description_region), BodyFont, Style.body_font_size, Color("#f0e6d4"))
 	_cost = _label(_region(tag_region), BodyFont, 32 if compact else Style.tag_font_size, Color("#e9c475"))
+	if collection_typography:
+		_cost.add_theme_font_override("font", preload("res://assets/runtime/ui/fonts/NotoSans.ttf"))
+		_cost.texture_filter = TEXTURE_FILTER_LINEAR
 	back = _texture(visual, Back, Rect2(Vector2.ZERO, face_size))
 	show_front(compact)
 	_center_art()

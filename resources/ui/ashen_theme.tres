@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=44 format=3]
+[gd_resource type="Theme" load_steps=50 format=3]
 
 [ext_resource type="FontFile" path="res://assets/runtime/ui/fonts/NotoSans.ttf" id="1"]
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/normal.svg" id="frame_normal"]
@@ -289,6 +289,78 @@ content_margin_right = 16.0
 content_margin_top = 12.0
 content_margin_bottom = 12.0
 
+[sub_resource type="StyleBoxFlat" id="scroll_track"]
+bg_color = Color(0.08, 0.09, 0.10, 1)
+border_color = Color(0.23, 0.21, 0.18, 1)
+border_width_left = 1
+content_margin_left = 4.0
+border_width_right = 1
+content_margin_right = 4.0
+border_width_top = 1
+content_margin_top = 4.0
+border_width_bottom = 1
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="scroll_thumb"]
+bg_color = Color(0.35, 0.29, 0.21, 1)
+border_color = Color(0.52, 0.43, 0.29, 1)
+border_width_left = 1
+content_margin_left = 3.0
+border_width_right = 1
+content_margin_right = 3.0
+border_width_top = 1
+content_margin_top = 3.0
+border_width_bottom = 1
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="scroll_hot"]
+bg_color = Color(0.53, 0.43, 0.29, 1)
+border_color = Color(0.73, 0.60, 0.40, 1)
+border_width_left = 1
+content_margin_left = 3.0
+border_width_right = 1
+content_margin_right = 3.0
+border_width_top = 1
+content_margin_top = 3.0
+border_width_bottom = 1
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="list_idle"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(0, 0, 0, 0)
+border_width_left = 1
+content_margin_left = 8.0
+border_width_right = 1
+content_margin_right = 8.0
+border_width_top = 1
+content_margin_top = 4.0
+border_width_bottom = 1
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="list_hover"]
+bg_color = Color(0.20, 0.18, 0.14, 1)
+border_color = Color(0.32, 0.27, 0.20, 1)
+border_width_left = 1
+content_margin_left = 8.0
+border_width_right = 1
+content_margin_right = 8.0
+border_width_top = 1
+content_margin_top = 4.0
+border_width_bottom = 1
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="list_active"]
+bg_color = Color(0.25, 0.21, 0.15, 1)
+border_color = Color(0.66, 0.53, 0.34, 1)
+border_width_left = 1
+content_margin_left = 8.0
+border_width_right = 1
+content_margin_right = 8.0
+border_width_top = 1
+content_margin_top = 4.0
+border_width_bottom = 1
+content_margin_bottom = 4.0
+
 [resource]
 default_font = ExtResource("1")
 default_font_size = 16
@@ -353,14 +425,14 @@ PrimaryButton/styles/normal = SubResource("primary")
 NavTab/styles/pressed = SubResource("tab_active")
 ProgressBar/styles/background = SubResource("track")
 ProgressBar/styles/fill = SubResource("fill")
-HScrollBar/styles/scroll = SubResource("track")
-HScrollBar/styles/grabber = SubResource("fill")
-HScrollBar/styles/grabber_highlight = SubResource("hover")
-HScrollBar/styles/grabber_pressed = SubResource("hover")
-VScrollBar/styles/scroll = SubResource("track")
-VScrollBar/styles/grabber = SubResource("fill")
-VScrollBar/styles/grabber_highlight = SubResource("hover")
-VScrollBar/styles/grabber_pressed = SubResource("hover")
+HScrollBar/styles/scroll = SubResource("scroll_track")
+HScrollBar/styles/grabber = SubResource("scroll_thumb")
+HScrollBar/styles/grabber_highlight = SubResource("scroll_hot")
+HScrollBar/styles/grabber_pressed = SubResource("scroll_hot")
+VScrollBar/styles/scroll = SubResource("scroll_track")
+VScrollBar/styles/grabber = SubResource("scroll_thumb")
+VScrollBar/styles/grabber_highlight = SubResource("scroll_hot")
+VScrollBar/styles/grabber_pressed = SubResource("scroll_hot")
 PopupMenu/styles/hover = SubResource("popup_item_hover")
 PopupMenu/colors/font_color = Color(0.93333, 0.91373, 0.87451, 1)
 PopupMenu/colors/font_hover_color = Color(0.84314, 0.71765, 0.47843, 1)
@@ -389,3 +461,10 @@ NavTab/styles/disabled = SubResource("tab_disabled")
 
 ModalPanel/base_type = &"PanelContainer"
 ModalPanel/styles/panel = SubResource("modal")
+
+CollectionRow/base_type = &"Button"
+CollectionRow/styles/normal = SubResource("list_idle")
+CollectionRow/styles/hover = SubResource("list_hover")
+CollectionRow/styles/pressed = SubResource("list_active")
+CollectionRow/styles/hover_pressed = SubResource("list_active")
+CollectionRow/fonts/font = ExtResource("1")

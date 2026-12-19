@@ -34,6 +34,8 @@ func _ready() -> void:
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(left)
+	if refined_visual:
+		left.add_theme_constant_override("separation", 3)
 	var heading := Label.new()
 	heading.text = tr("COL_CLASSES")
 	left.add_child(heading)
@@ -46,8 +48,9 @@ func _ready() -> void:
 			button.text = "%s   %d/5" % [tr(HeroConfig.name_key(StringName(hero_id))),
 				Catalog.unlocked_rank(hero_id, _completed)]
 		if refined_visual:
+			button.theme_type_variation = &"CollectionRow"
 			button.add_theme_font_size_override("font_size", 14)
-			button.custom_minimum_size.y = 32
+			button.custom_minimum_size.y = 30
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.toggle_mode = true
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -59,6 +62,9 @@ func _ready() -> void:
 	add_child(center)
 	var filters := HBoxContainer.new()
 	center.add_child(filters)
+	if refined_visual:
+		for child in filters.get_children():
+			child.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if refined_visual:
 		filters.add_theme_constant_override("separation", 8)
 	_discovery_filter = _filter(filters, ["COL_ALL", "COL_UNLOCKED", "COL_LOCKED"])
@@ -100,6 +106,8 @@ func _filter(parent: HBoxContainer, keys: Array) -> OptionButton:
 		filter.add_item(tr(key))
 	filter.item_selected.connect(func(_index: int) -> void: _refresh())
 	parent.add_child(filter)
+	if refined_visual:
+		filter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return filter
 
 
@@ -140,6 +148,9 @@ func _refresh() -> void:
 
 func _add_card(card: BattleCard, unlocked: bool) -> void:
 	var tile := VBoxContainer.new()
+	if refined_visual:
+		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tile.alignment = BoxContainer.ALIGNMENT_CENTER
 	_grid.add_child(tile)
 	var label := Label.new()
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -149,6 +160,8 @@ func _add_card(card: BattleCard, unlocked: bool) -> void:
 	if not unlocked:
 		var card_back := TextureRect.new()
 		card_back.custom_minimum_size = View.Style.face_size() * 0.39
+		if refined_visual:
+			card_back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		card_back.texture = Back
 		card_back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		card_back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -157,7 +170,9 @@ func _add_card(card: BattleCard, unlocked: bool) -> void:
 		return
 	var view := View.new()
 	tile.add_child(view)
-	view.build(true, 0.39)
+	view.build(true, 0.39, refined_visual)
+	if refined_visual:
+		view.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	view.set_card(card)
 	var marker := Label.new()
 	marker.text = "THEME_NEW"
@@ -175,8 +190,50 @@ func _add_card(card: BattleCard, unlocked: bool) -> void:
 
 
 func _show_detail(card: BattleCard) -> void:
+	if refined_visual:
+		_show_refined_detail(card)
+		return
 	var category := tr("THEME_OFFENSE") if card.is_offensive() else tr("THEME_SUPPORT")
 	_detail.dialog_text = "%s · %s\n%s\n\n%s" % [tr(HeroConfig.name_key(card.hero_id)),
 		tr("THEME_RANK") % Ranks[card.rank - 1], tr("CARD_COST") % [card.display_title(), card.cost],
 		category + "\n" + card.display_description()]
 	_detail.popup_centered(Vector2i(480, 260))
+
+func _show_refined_detail(card: BattleCard) -> void:
+	var popup := PopupPanel.new()
+	popup.theme = theme if theme != null else preload("res://resources/ui/ashen_theme.tres")
+	popup.exclusive = true
+	add_child(popup)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 12)
+	popup.add_child(body)
+	var title := Label.new()
+	title.text = card.display_title()
+	title.add_theme_font_size_override("font_size", 20)
+	body.add_child(title)
+	var row := HBoxContainer.new()
+	body.add_child(row)
+	var preview := View.new()
+	row.add_child(preview)
+	preview.build(true, 0.45, true)
+	preview.set_card(card)
+	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	preview.focus_mode = Control.FOCUS_NONE
+	var info := VBoxContainer.new()
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(info)
+	var details := Label.new()
+	details.text = "%s · %s\n%s\n\n%s" % [tr(HeroConfig.name_key(card.hero_id)), tr("THEME_RANK") % Ranks[card.rank - 1], tr("CARD_COST") % [card.display_title(), card.cost], tr("THEME_OFFENSE") if card.is_offensive() else tr("THEME_SUPPORT")]
+	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.add_child(details)
+	var description := Label.new()
+	description.text = card.display_description()
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.add_child(description)
+	var close := Button.new()
+	close.text = tr("COL_CLOSE")
+	close.size_flags_horizontal = Control.SIZE_SHRINK_END
+	close.pressed.connect(popup.hide)
+	body.add_child(close)
+	popup.popup_hide.connect(popup.queue_free)
+	popup.popup_centered(Vector2i(560, 320))

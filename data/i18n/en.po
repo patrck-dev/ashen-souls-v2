@@ -1022,3 +1022,6 @@ msgstr "Objective"
 
 msgid "PREP_ENERGY"
 msgstr "%d energy"
+
+msgid "COL_CLOSE"
+msgstr "Close"

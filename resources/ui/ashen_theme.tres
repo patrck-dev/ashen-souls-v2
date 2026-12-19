@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=32 format=3]
+[gd_resource type="Theme" load_steps=34 format=3]
 
 [ext_resource type="FontFile" path="res://assets/runtime/ui/fonts/NotoSans.ttf" id="1"]
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/normal.svg" id="frame_normal"]
@@ -12,6 +12,9 @@
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/detail.svg" id="frame_detail"]
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/listing.svg" id="frame_listing"]
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/modal.svg" id="frame_modal"]
+
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/radio_selected.svg" id="radio_selected"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/radio_unselected.svg" id="radio_unselected"]
 
 [sub_resource type="FontVariation" id="Medium"]
 base_font = ExtResource("1")
@@ -315,3 +318,5 @@ SelectedButton/styles/hover_pressed = SubResource("selected")
 NavTab/styles/hover_pressed = SubResource("selected")
 ListingPanel/base_type = &"PanelContainer"
 ListingPanel/styles/panel = SubResource("listing")
+PopupMenu/icons/radio_checked = ExtResource("radio_selected")
+PopupMenu/icons/radio_unchecked = ExtResource("radio_unselected")

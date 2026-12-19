@@ -2,7 +2,7 @@
 
 **Hub documental V2:** https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/V2 — [GDD](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/gdd.html), [Design técnico](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md), [Telas](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html) e [Guided Experience](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/guided-experience.html). O plano neste repositório é o espelho operacional da cópia central V2; manter conteúdo sincronizado em futuras mudanças.
 
-**Status atual:** refinamento pré-batalha V2-UI-R01.3 em andamento; consultar o handoff e os registros cronológicos abaixo para os gates vigentes. **Responsável pela execução local:** Codex. **Regra:** uma etapa por vez, com aceite explícito antes da próxima.
+**Status atual:** baseline visual V2-UI-R01.3 aprovada; próxima etapa R01.4, aguardando autorização de execução; consultar o handoff e os registros cronológicos abaixo para os gates vigentes. **Responsável pela execução local:** Codex. **Regra:** uma etapa por vez, com aceite explícito antes da próxima.
 
 ## 1. Ambientes e fontes de verdade
 
@@ -141,3 +141,6 @@ Entrada permanente: https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/
 
 ## 2026-12-19 — R01.3: refinamento de controles
 Refinamento de componentes: popup do select com fundo sólido opaco; destaque de item sutil, sem reutilizar a moldura externa do select; indicador de seleção dedicado. Abas NavTab com SVGs próprios, chanfros superiores, base reta, destaque dourado superior no estado ativo e altura alvo de 44 px. Commit das abas: 1d66bfea. A conexão com o painel de conteúdo fica para o App Shell. Validação visual da última revisão e aceite integral de R01.3 pendentes; não avançar R01.4.
+
+## Aceite visual R01.3 e próximo gate
+2026-12-19 — Desenvolvedor aprovou visualmente a revisão R01.3 do Design System. Baseline visual aceita; validação técnica completa nas três resoluções, foco, localização e cobertura dos componentes não comprovada integralmente. Próxima etapa proposta: R01.4 App Shell, integrado inicialmente ao World Map existente, sem alterar topologia, gameplay ou saves; preservar fallback legado. Aguardar autorização de execução. Refinamentos de componentes complementares sob demanda nas telas reais; manter pendências de validação para R01.5.

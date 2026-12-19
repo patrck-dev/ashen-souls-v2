@@ -8,3 +8,6 @@ Limitação atual: auditoria estática de HTML/CSS e código Godot, sem renderiz
 
 ## 2026-12-19 — R01.3: refinamento de controles
 Validar popup opaco sobre texto, destaque discreto, indicador de seleção legível, abas distintas de botões, altura alvo 44 px, estados ativo/hover/foco/desabilitado e ausência de clipping nas três resoluções. Aceite visual pendente.
+
+## Aceite visual R01.3 e próximo gate
+2026-12-19 — Desenvolvedor aprovou visualmente a revisão R01.3 do Design System. Baseline visual aceita; validação técnica completa nas três resoluções, foco, localização e cobertura dos componentes não comprovada integralmente. Próxima etapa proposta: R01.4 App Shell, integrado inicialmente ao World Map existente, sem alterar topologia, gameplay ou saves; preservar fallback legado. Aguardar autorização de execução. Refinamentos de componentes complementares sob demanda nas telas reais; manter pendências de validação para R01.5.

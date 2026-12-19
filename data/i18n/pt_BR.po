@@ -212,3 +212,27 @@ msgstr "Selecione uma fase descoberta."
 
 msgid "MAP_PREPARE"
 msgstr "Preparar batalha"
+
+msgid "COL_TITLE"
+msgstr "Coleção"
+
+msgid "COL_CLASSES"
+msgstr "Classes de heróis"
+
+msgid "COL_ALL"
+msgstr "Todos os espaços"
+
+msgid "COL_UNLOCKED"
+msgstr "Desbloqueado"
+
+msgid "COL_LOCKED"
+msgstr "Bloqueado"
+
+msgid "COL_COUNT"
+msgstr "%d / %d espaços desbloqueados"
+
+msgid "COL_PENDING"
+msgstr "Espaço reservado. Definição e efeito da carta pendentes."
+
+msgid "COL_REFERENCE"
+msgstr "Efeito jogável de referência do conjunto de testes existente; associação temática provisória."

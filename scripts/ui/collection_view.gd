@@ -6,6 +6,7 @@ const Ledger := preload("res://scripts/stages/run_ledger.gd")
 const View := preload("res://scripts/cards/card_button.gd")
 const Back := preload("res://assets/runtime/cards/card_back.png")
 
+var refined_visual := false
 var new_cards: Dictionary[StringName, bool] = {}
 var _completed: Dictionary = {}
 var _class_buttons: Array[Button] = []
@@ -21,9 +22,15 @@ func _ready() -> void:
 	_completed = Ledger.totals()["completed"]
 	add_theme_constant_override("separation", 16)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size.x = 220
+	scroll.custom_minimum_size.x = 190 if refined_visual else 220
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
+	if refined_visual:
+		var sidebar := PanelContainer.new()
+		sidebar.theme_type_variation = &"ListingPanel"
+		add_child(sidebar)
+		sidebar.add_child(scroll)
+	else:
+		add_child(scroll)
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(left)
@@ -38,6 +45,9 @@ func _ready() -> void:
 			var hero_id: String = Catalog.Classes[index]
 			button.text = "%s   %d/5" % [tr(HeroConfig.name_key(StringName(hero_id))),
 				Catalog.unlocked_rank(hero_id, _completed)]
+		if refined_visual:
+			button.add_theme_font_size_override("font_size", 14)
+			button.custom_minimum_size.y = 32
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.toggle_mode = true
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -49,6 +59,8 @@ func _ready() -> void:
 	add_child(center)
 	var filters := HBoxContainer.new()
 	center.add_child(filters)
+	if refined_visual:
+		filters.add_theme_constant_override("separation", 8)
 	_discovery_filter = _filter(filters, ["COL_ALL", "COL_UNLOCKED", "COL_LOCKED"])
 	_type_filter = _filter(filters, ["THEME_ANY_TYPE", "THEME_OFFENSE", "THEME_SUPPORT"])
 	_cost_filter = _filter(filters, ["THEME_ANY_COST"])
@@ -59,6 +71,8 @@ func _ready() -> void:
 	for hero_id in Catalog.Classes:
 		total += Catalog.unlocked_rank(hero_id, _completed)
 	count.text = tr("COL_COUNT") % [total, Catalog.Definitions.cards.size()]
+	if refined_visual:
+		count.add_theme_font_size_override("font_size", 14)
 	center.add_child(count)
 	_grid = GridContainer.new()
 	_grid.columns = Ranks.size()
@@ -69,6 +83,8 @@ func _ready() -> void:
 	gallery.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	center.add_child(gallery)
 	gallery.add_child(_grid)
+	if refined_visual:
+		_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail = AcceptDialog.new()
 	_detail.title = tr("COL_TITLE")
 	add_child(_detail)
@@ -77,6 +93,9 @@ func _ready() -> void:
 
 func _filter(parent: HBoxContainer, keys: Array) -> OptionButton:
 	var filter := OptionButton.new()
+	if refined_visual:
+		filter.add_theme_font_size_override("font_size", 14)
+		filter.custom_minimum_size.y = 32
 	for key in keys:
 		filter.add_item(tr(key))
 	filter.item_selected.connect(func(_index: int) -> void: _refresh())

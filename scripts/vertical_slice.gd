@@ -145,7 +145,7 @@ func _show_map() -> void:
 		world_tab.grab_focus.call_deferred()
 
 
-func _map_shell() -> void:
+func _map_shell(active_tab: int = 0) -> void:
 	_back_action = Callable()
 	if is_instance_valid(_screen):
 		_screen.queue_free()
@@ -163,7 +163,7 @@ func _map_shell() -> void:
 		var tab := nav.get_child(i) as Button
 		tab.button_group = group
 		tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		if i == 0:
+		if i == active_tab:
 			tab.set_pressed_no_signal(true)
 			tab.pressed.connect(func() -> void: tab.set_pressed_no_signal(true))
 		else:
@@ -181,8 +181,13 @@ func _show_hero_lab() -> void:
 	add_child(lab)
 
 func _show_collection() -> void:
-	_panel("COL_TITLE")
+	var refined := not OS.get_cmdline_user_args().has("--legacy-ui")
+	if refined:
+		_map_shell(1)
+	else:
+		_panel("COL_TITLE")
 	var view := Collection.new()
+	view.refined_visual = refined
 	view.new_cards = _new_cards
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(view)

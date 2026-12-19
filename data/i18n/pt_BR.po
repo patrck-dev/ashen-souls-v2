@@ -1052,3 +1052,21 @@ msgstr "Configurações"
 
 msgid "UI_MENU_QUIT"
 msgstr "Sair"
+
+msgid "UI_SETTINGS_LANGUAGE"
+msgstr "Idioma"
+
+msgid "UI_SETTINGS_FULLSCREEN"
+msgstr "Tela cheia"
+
+msgid "UI_SETTINGS_VOLUME"
+msgstr "Volume geral"
+
+msgid "UI_SETTINGS_CANCEL"
+msgstr "Cancelar"
+
+msgid "UI_SETTINGS_APPLY"
+msgstr "Aplicar"
+
+msgid "UI_SETTINGS_ERROR"
+msgstr "Não foi possível salvar as configurações."

@@ -1052,3 +1052,21 @@ msgstr "Settings"
 
 msgid "UI_MENU_QUIT"
 msgstr "Quit"
+
+msgid "UI_SETTINGS_LANGUAGE"
+msgstr "Language"
+
+msgid "UI_SETTINGS_FULLSCREEN"
+msgstr "Fullscreen"
+
+msgid "UI_SETTINGS_VOLUME"
+msgstr "Master volume"
+
+msgid "UI_SETTINGS_CANCEL"
+msgstr "Cancel"
+
+msgid "UI_SETTINGS_APPLY"
+msgstr "Apply"
+
+msgid "UI_SETTINGS_ERROR"
+msgstr "Could not save settings."

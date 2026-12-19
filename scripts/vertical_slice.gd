@@ -32,6 +32,7 @@ var _footer: HBoxContainer
 var _page_transition: Tween
 
 func _ready() -> void:
+	_load_menu_settings()
 	if OS.get_cmdline_user_args().has("--legacy-ui") or OS.get_cmdline_user_args().has("--studio-validate"):
 		_show_map()
 	else:
@@ -884,10 +885,108 @@ func _show_main_menu() -> void:
 	var settings := Button.new()
 	settings.text = tr("UI_MENU_SETTINGS")
 	settings.custom_minimum_size.y = 40
-	settings.disabled = true
+	settings.pressed.connect(_show_settings)
 	column.add_child(settings)
 	var quit := Button.new()
 	quit.text = tr("UI_MENU_QUIT")
 	quit.custom_minimum_size.y = 40
 	quit.pressed.connect(func() -> void: get_tree().quit())
 	column.add_child(quit)
+
+
+const MENU_SETTINGS_PATH := "user://ui_settings.cfg"
+
+func _load_menu_settings() -> void:
+	if OS.get_cmdline_user_args().has("--studio-validate"):
+		return
+	var config := ConfigFile.new()
+	if config.load(MENU_SETTINGS_PATH) != OK:
+		return
+	var locale := str(config.get_value("display", "locale", TranslationServer.get_locale()))
+	if locale in ["en", "pt_BR"]:
+		TranslationServer.set_locale(locale)
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if bool(config.get_value("display", "fullscreen", false)) else DisplayServer.WINDOW_MODE_WINDOWED)
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(0.001, float(config.get_value("audio", "volume", 1.0)))))
+	AudioServer.set_bus_mute(0, float(config.get_value("audio", "volume", 1.0)) <= 0.0)
+
+func _show_settings() -> void:
+	var overlay := ColorRect.new()
+	overlay.color = Color(0, 0, 0, 0.72)
+	_screen.add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.theme = preload("res://resources/ui/ashen_theme.tres")
+	var center := CenterContainer.new()
+	overlay.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var panel := PanelContainer.new()
+	panel.theme_type_variation = &"ModalPanel"
+	panel.custom_minimum_size.x = 480
+	center.add_child(panel)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color("#191b1d")
+	fill.border_color = Color("#796346")
+	fill.set_border_width_all(1)
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		fill.set_content_margin(side, 24)
+	panel.add_theme_stylebox_override("panel", fill)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 16)
+	panel.add_child(body)
+	var heading := Label.new()
+	heading.text = tr("UI_MENU_SETTINGS")
+	heading.add_theme_font_size_override("font_size", 24)
+	body.add_child(heading)
+	var language := OptionButton.new()
+	language.add_item("English")
+	language.add_item("Português (Brasil)")
+	language.select(1 if TranslationServer.get_locale().begins_with("pt") else 0)
+	var fullscreen := CheckButton.new()
+	fullscreen.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+	var volume := HSlider.new()
+	volume.min_value = 0
+	volume.max_value = 100
+	volume.step = 5
+	volume.value = 0 if AudioServer.is_bus_mute(0) else roundf(db_to_linear(AudioServer.get_bus_volume_db(0)) * 100)
+	for entry in [["UI_SETTINGS_LANGUAGE", language], ["UI_SETTINGS_FULLSCREEN", fullscreen], ["UI_SETTINGS_VOLUME", volume]]:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 16)
+		body.add_child(row)
+		var label := Label.new()
+		label.text = tr(entry[0])
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(label)
+		var control: Control = entry[1]
+		control.custom_minimum_size.x = 190
+		row.add_child(control)
+	var status := Label.new()
+	body.add_child(status)
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_END
+	actions.add_theme_constant_override("separation", 12)
+	body.add_child(actions)
+	var cancel := Button.new()
+	cancel.text = tr("UI_SETTINGS_CANCEL")
+	cancel.custom_minimum_size = Vector2(110, 36)
+	actions.add_child(cancel)
+	var apply := Button.new()
+	apply.text = tr("UI_SETTINGS_APPLY")
+	apply.theme_type_variation = &"PrimaryButton"
+	apply.custom_minimum_size = Vector2(110, 36)
+	actions.add_child(apply)
+	var previous_back := _back_action
+	var dismiss := func() -> void:
+		_back_action = previous_back
+		overlay.queue_free()
+	_back_action = dismiss
+	cancel.pressed.connect(dismiss)
+	apply.pressed.connect(func() -> void:
+		var config := ConfigFile.new()
+		var locale := "pt_BR" if language.selected == 1 else "en"
+		config.set_value("display", "locale", locale)
+		config.set_value("display", "fullscreen", fullscreen.button_pressed)
+		config.set_value("audio", "volume", volume.value / 100.0)
+		if config.save(MENU_SETTINGS_PATH) != OK:
+			status.text = tr("UI_SETTINGS_ERROR")
+			return
+		_load_menu_settings()
+		_show_main_menu())

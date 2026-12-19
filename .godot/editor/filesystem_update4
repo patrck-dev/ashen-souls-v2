@@ -23,3 +23,7 @@ res://scripts/cards/battle_card.gd
 res://scripts/cards/card_button.gd
 res://scripts/cards/collection_catalog.gd
 res://scripts/ui/collection_view.gd
+res://scripts/stages/hero_mastery.gd
+res://scripts/ui/hero_mastery_view.gd
+res://data/enemies/species_catalog.tres
+res://scripts/wave_sample.gd

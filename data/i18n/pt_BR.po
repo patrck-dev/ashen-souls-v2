@@ -122,3 +122,57 @@ msgstr "Lanceiro"
 
 msgid "HERO_NECROMANCER_NAME"
 msgstr "Necromante"
+
+msgid "SLICE_PREP"
+msgstr "Preparação da batalha"
+
+msgid "SLICE_STAGE"
+msgstr "Primeira fase · Cavaleiro"
+
+msgid "SLICE_RULES"
+msgstr "Sobreviva a três ondas. Escolha cartas entre ondas."
+
+msgid "SLICE_TOTALS"
+msgstr "Vitórias: %d · Eliminações no Bestiário: %d"
+
+msgid "SLICE_START"
+msgstr "Entrar na batalha"
+
+msgid "SLICE_VICTORY"
+msgstr "Vitória"
+
+msgid "SLICE_DEFEAT"
+msgstr "Derrota"
+
+msgid "SLICE_TIME"
+msgstr "Tempo de batalha: %02d:%02d"
+
+msgid "SLICE_WAVES"
+msgstr "Ondas concluídas: %d / %d"
+
+msgid "SLICE_KILLS"
+msgstr "Inimigos derrotados"
+
+msgid "SLICE_SOULS"
+msgstr "Hero Souls obtidas"
+
+msgid "SLICE_SAVED"
+msgstr "Progresso salvo"
+
+msgid "SLICE_BACK"
+msgstr "Voltar à preparação"
+
+msgid "SLICE_SAVE_ERROR"
+msgstr "Não foi possível salvar. Tente novamente antes de sair."
+
+msgid "SLICE_RETRY"
+msgstr "Tentar salvar novamente"
+
+msgid "SLICE_ENEMY_GOBLIN_ARCHER"
+msgstr "Goblin arqueiro"
+
+msgid "SLICE_ENEMY_GOBLIN_WARRIOR"
+msgstr "Goblin guerreiro"
+
+msgid "SLICE_ENEMY_SKELETON_WARRIOR"
+msgstr "Esqueleto guerreiro"

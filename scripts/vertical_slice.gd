@@ -15,6 +15,7 @@ const MasteryView := preload("res://scripts/ui/hero_mastery_view.gd")
 const MasteryStore := preload("res://scripts/stages/hero_mastery.gd")
 const Collection := preload("res://scripts/ui/collection_view.gd")
 const ThemeCards := preload("res://scripts/cards/collection_catalog.gd")
+const AppShell := preload("res://scenes/ui/shell/app_shell.tscn")
 const WorldMap := preload("res://scripts/stages/world_map.gd")
 var _selected_stage: StageDefinition
 var _selected_title: String
@@ -39,7 +40,11 @@ func _ready() -> void:
 		add_child.call_deferred(suite)
 
 func _show_map() -> void:
-	_panel("MAP_TITLE")
+	var use_shell := not OS.get_cmdline_user_args().has("--legacy-ui")
+	if use_shell:
+		_map_shell()
+	else:
+		_panel("MAP_TITLE")
 	var world := WorldMap.new()
 	world.permanent_max_energy = GlobalStore.snapshot()["energy"]
 	world.completed = Ledger.totals()["completed"]
@@ -52,6 +57,8 @@ func _show_map() -> void:
 	world.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.x = 300
+	if use_shell:
+		panel.theme_type_variation = &"DetailPanel"
 	layout.add_child(panel)
 	var details := VBoxContainer.new()
 	details.add_theme_constant_override("separation", 16)
@@ -68,6 +75,8 @@ func _show_map() -> void:
 	world.enter = Button.new()
 	world.enter.text = tr("MAP_PREPARE")
 	world.enter.custom_minimum_size.y = 48
+	if use_shell:
+		world.enter.theme_type_variation = &"PrimaryButton"
 	world.enter.disabled = true
 	world.enter.pressed.connect(world.confirm_selection)
 	details.add_child(world.enter)
@@ -77,6 +86,30 @@ func _show_map() -> void:
 	_content.add_child(legend)
 	_button("LAB_TITLE", _show_hero_lab)
 
+
+func _map_shell() -> void:
+	_back_action = Callable()
+	if is_instance_valid(_screen):
+		_screen.queue_free()
+	_screen = CanvasLayer.new()
+	_screen.layer = 20
+	add_child(_screen)
+	var shell := AppShell.instantiate()
+	_screen.add_child(shell)
+	_content = shell.get_node("%Content") as VBoxContainer
+	_footer = shell.get_node("%Footer") as HBoxContainer
+	var nav := shell.get_node("%Navigation") as HBoxContainer
+	var actions: Array[Callable] = [_show_map, _show_collection, _show_heroes, _show_global, _show_bestiary, _show_relics]
+	var group := ButtonGroup.new()
+	for i in nav.get_child_count():
+		var tab := nav.get_child(i) as Button
+		tab.button_group = group
+		tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		if i == 0:
+			tab.set_pressed_no_signal(true)
+			tab.pressed.connect(func() -> void: tab.set_pressed_no_signal(true))
+		else:
+			tab.pressed.connect(actions[i])
 
 func _show_hero_lab() -> void:
 	_screen.hide()

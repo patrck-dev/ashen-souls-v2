@@ -74,7 +74,7 @@ func _refresh() -> void:
 		var button := nodes[i]
 		var owned: bool = state["owned"].has(node["id"])
 		button.text = "✓" if owned else ("+" if Store.available(node,state) else "×")
-		button.tooltip_text = tr("GM_" + String(node["id"]).to_upper())
+		button.tooltip_text = _node_title(node)
 		for mode in ["normal","hover","pressed"]:
 			var fill := "#283d34" if owned else "#252525"
 			if mode != "normal":
@@ -84,7 +84,7 @@ func _refresh() -> void:
 			button.add_theme_stylebox_override(mode, style)
 		button.set_pressed_no_signal(i == selected)
 	var entry: Dictionary = Store.Nodes[selected]
-	detail.text = tr("GM_" + String(entry["id"]).to_upper()) + "\n\n" + tr("GM_COST") % entry["cost"]
+	detail.text = _node_title(entry) + "\n\n" + tr("GM_COST") % entry["cost"]
 	buy.disabled = not Store.available(entry,state) or int(state["balance"]) < int(entry["cost"])
 	_position_nodes()
 
@@ -93,3 +93,8 @@ func _purchase() -> void:
 	_refresh()
 	if err != OK:
 		detail.text += "\n" + tr("MASTERY_ERROR")
+
+func _node_title(node: Dictionary) -> String:
+	if String(node["id"]).begins_with("energy_"):
+		return tr("GM_ENERGY")
+	return tr("GM_" + String(node["id"]).to_upper())

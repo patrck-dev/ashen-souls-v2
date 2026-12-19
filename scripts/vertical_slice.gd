@@ -230,6 +230,9 @@ func _show_bestiary() -> void:
 	_back_action = _show_map
 
 func _show_relics() -> void:
+	if not OS.get_cmdline_user_args().has("--legacy-ui"):
+		_show_refined_relics()
+		return
 	_panel("RELIC_TITLE")
 	var slots := HBoxContainer.new()
 	_content.add_child(slots)
@@ -727,3 +730,102 @@ func _show_results() -> void:
 		_back_action = _show_map
 	else:
 		_button("SLICE_RETRY", _show_results)
+
+
+func _show_refined_relics() -> void:
+	_map_shell(5)
+	var unlocked := RelicStore.unlocked()
+	var equipped := not RelicStore.equipped().is_empty()
+	var layout := HBoxContainer.new()
+	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	layout.add_theme_constant_override("separation", 12)
+	_content.add_child(layout)
+	var collection := PanelContainer.new()
+	collection.theme_type_variation = &"DetailPanel"
+	collection.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	collection.size_flags_stretch_ratio = 1.6
+	layout.add_child(collection)
+	var left := VBoxContainer.new()
+	left.add_theme_constant_override("separation", 12)
+	collection.add_child(left)
+	var heading := Label.new()
+	heading.text = tr("RELIC_TITLE")
+	heading.add_theme_font_size_override("font_size", 20)
+	left.add_child(heading)
+	var filter := OptionButton.new()
+	filter.add_item(tr("RELIC_ALL"))
+	filter.add_item(tr("RELIC_ESSENCE"))
+	filter.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	left.add_child(filter)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	left.add_child(scroll)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	scroll.add_child(grid)
+	var tile := Button.new()
+	tile.theme_type_variation = &"RosterRow"
+	tile.custom_minimum_size = Vector2(150, 130)
+	tile.text = tr("RELIC_EMBER") if unlocked else "?"
+	tile.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tile.toggle_mode = true
+	tile.set_pressed_no_signal(true)
+	grid.add_child(tile)
+	tile.pressed.connect(func() -> void: tile.set_pressed_no_signal(true))
+	var detail := PanelContainer.new()
+	detail.theme_type_variation = &"DetailPanel"
+	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	layout.add_child(detail)
+	var right := VBoxContainer.new()
+	right.add_theme_constant_override("separation", 12)
+	detail.add_child(right)
+	var title := Label.new()
+	title.text = tr("RELIC_EMBER") if unlocked else "?"
+	title.add_theme_font_size_override("font_size", 20)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	right.add_child(title)
+	var preview := ColorRect.new()
+	preview.color = Color("#242729")
+	preview.custom_minimum_size = Vector2(0, 120)
+	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	right.add_child(preview)
+	var description := Label.new()
+	description.text = tr("RELIC_EFFECT") if unlocked else tr("RELIC_LOCKED")
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	right.add_child(description)
+	var equip := Button.new()
+	equip.text = tr("RELIC_UNEQUIP") if equipped else tr("RELIC_EQUIP")
+	equip.disabled = not unlocked
+	equip.custom_minimum_size.y = 36
+	right.add_child(equip)
+	equip.pressed.connect(func() -> void:
+		if RelicStore.set_equipped(RelicStore.equipped().is_empty()) == OK:
+			_show_refined_relics()
+		else:
+			description.text = tr("MASTERY_ERROR"))
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right.add_child(spacer)
+	var slot_heading := Label.new()
+	slot_heading.text = tr("RELIC_EQUIPPED_TITLE")
+	right.add_child(slot_heading)
+	var slots := HBoxContainer.new()
+	slots.add_theme_constant_override("separation", 8)
+	right.add_child(slots)
+	for i in 3:
+		var slot := PanelContainer.new()
+		slot.theme_type_variation = &"UpgradeRow"
+		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		slot.custom_minimum_size.y = 64
+		slots.add_child(slot)
+		var label := Label.new()
+		label.text = tr("RELIC_EMBER") if i == 0 and equipped else tr("RELIC_EMPTY")
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		label.add_theme_font_size_override("font_size", 13)
+		slot.add_child(label)
+	filter.item_selected.connect(func(_index: int) -> void: tile.show())

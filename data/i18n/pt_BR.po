@@ -1040,3 +1040,6 @@ msgstr "Disponível"
 
 msgid "GM_LOCKED"
 msgstr "Bloqueada"
+
+msgid "RELIC_EQUIPPED_TITLE"
+msgstr "Relíquias equipadas"

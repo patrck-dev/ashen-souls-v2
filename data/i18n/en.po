@@ -353,3 +353,45 @@ msgstr "Cost: %d Ashes"
 
 msgid "GM_REWARD"
 msgstr "Ashes reward: %d"
+
+msgid "BX_TITLE"
+msgstr "Bestiary"
+
+msgid "BX_SUMMARY"
+msgstr "Discovered: %d/%d   |   Mastered: %d   |   Kills: %d"
+
+msgid "BX_UNKNOWN"
+msgstr "Unknown creature"
+
+msgid "BX_DISCOVER_HINT"
+msgstr "Defeat this creature to discover it."
+
+msgid "BX_KILLS"
+msgstr "Kills: %d"
+
+msgid "BX_LEVEL"
+msgstr "Species level: %d"
+
+msgid "BX_MASTERY"
+msgstr "Mastery progression"
+
+msgid "BX_ATTACK"
+msgstr "Hero attack"
+
+msgid "BX_TOWER_ATTACK"
+msgstr "Tower attack"
+
+msgid "BX_TOWER_HP"
+msgstr "Tower HP"
+
+msgid "BX_STUDIED"
+msgstr "Studied"
+
+msgid "BX_HUNTED"
+msgstr "Hunted"
+
+msgid "BX_MASTERED"
+msgstr "Mastered"
+
+msgid "BX_BONUS"
+msgstr "Cumulative bonus: +%.1f%%"

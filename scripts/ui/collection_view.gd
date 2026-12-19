@@ -256,7 +256,7 @@ func _show_refined_detail(card: BattleCard) -> void:
 	popup.close_requested.connect(dismiss)
 	popup.window_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
-			dismiss())
+			dismiss.call())
 	body.add_child(close)
 	popup.size = Vector2i(560, 320)
 	panel.size = Vector2(popup.size)

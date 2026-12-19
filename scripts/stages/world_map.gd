@@ -4,6 +4,7 @@ const PrototypeTheme := preload("res://scripts/ui/prototype_theme.gd")
 
 signal stage_selected(stage: StageDefinition, title_key: String)
 
+const BossCatalog := preload("res://scripts/stages/boss_catalog.gd")
 const First := preload("res://data/stages/first_stage.tres")
 const PathA := preload("res://data/stages/knight_path_a.tres")
 const PathB := preload("res://data/stages/knight_path_b.tres")
@@ -11,7 +12,7 @@ const Nodes := [
 	{"id": "first_stage", "title": "MAP_FIRST", "point": Vector2(310, 270), "stage": First},
 	{"id": "knight_path_a", "title": "MAP_PATH_A", "point": Vector2(410, 190), "stage": PathA},
 	{"id": "knight_path_b", "title": "MAP_PATH_B", "point": Vector2(520, 120), "stage": PathB},
-	{"id": "boss_gate", "title": "MAP_BOSS", "point": Vector2(650, 65), "stage": null, "minimum_max_energy": 4}
+	{"id": "boss_gate", "title": "MAP_BOSS", "point": Vector2(650, 65), "stage": null, "boss_id": "varkhan"}
 ]
 const Edges := [Vector2i(0, 1), Vector2i(1, 2), Vector2i(2, 3)]
 var completed: Dictionary = {}
@@ -65,7 +66,7 @@ func _ready() -> void:
 		if entry["stage"] == null:
 			button.disabled = false
 			button.text = "×"
-			button.tooltip_text = tr("MAP_BOSS_GATE") % [entry["minimum_max_energy"], permanent_max_energy]
+			button.tooltip_text = "Varkhan · " + tr("MAP_BOSS_GATE") % [BossCatalog.definition(entry["boss_id"])["minimum_max_energy"], permanent_max_energy]
 		button.pressed.connect(_inspect.bind(index))
 		add_child(button)
 		node_buttons[index] = button
@@ -91,7 +92,7 @@ func _inspect(index: int) -> void:
 	if detail != null:
 		detail.text = tr(entry["title"]) + "\n\n"
 		if entry["stage"] == null:
-			detail.text += tr("MAP_BOSS_GATE") % [entry["minimum_max_energy"], permanent_max_energy]
+			detail.text += "Varkhan\n" + tr("MAP_BOSS_GATE") % [BossCatalog.definition(entry["boss_id"])["minimum_max_energy"], permanent_max_energy]
 		else:
 			detail.text += tr("HERO_KNIGHT_NAME") + "\n" + tr("SLICE_RULES")
 			if completed.has(entry["id"]):

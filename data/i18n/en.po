@@ -176,3 +176,30 @@ msgstr "Goblin Warrior"
 
 msgid "SLICE_ENEMY_SKELETON_WARRIOR"
 msgstr "Skeleton Warrior"
+
+msgid "MAP_TITLE"
+msgstr "World Map"
+
+msgid "MAP_FIRST"
+msgstr "First stage"
+
+msgid "MAP_PATH_A"
+msgstr "Knight path A"
+
+msgid "MAP_PATH_B"
+msgstr "Knight path B"
+
+msgid "MAP_BOSS"
+msgstr "Boss gate"
+
+msgid "MAP_COMPLETE"
+msgstr "Completed"
+
+msgid "MAP_LOCKED"
+msgstr "Locked"
+
+msgid "MAP_BOSS_GATE"
+msgstr "Requires permanent energy capacity %d (current %d). Boss combat pending."
+
+msgid "MAP_BACK"
+msgstr "Return to World Map"

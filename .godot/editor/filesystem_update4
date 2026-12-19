@@ -65,3 +65,7 @@ res://scripts/ui/card_pixel_art.gdshader
 res://scripts/ui/hero_combat_bars.gd
 res://scripts/ui/soul_card_style.gd
 res://scripts/stages/run_ledger.gd
+res://scripts/vertical_slice.gd
+res://scripts/stages/world_map.gd
+res://scripts/vertical_slice_battle.gd
+res://scripts/ui/collection_view.gd

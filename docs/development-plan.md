@@ -73,4 +73,4 @@ Após cada etapa, registrar em `docs/reports/v2-XX.md`: escopo executado, arquiv
 
 Manter o [registro de desenvolvimento](development-log.md) atualizado com a etapa corrente, as entregas, os testes e as pendências.
 
-**Próximo gate:** completar e validar V2-07 antes de V2-08. [Relatório](reports/v2-07.md).
+**Próximo gate:** validar subset V2-08 antes de V2-09. [Relatório](reports/v2-08.md).

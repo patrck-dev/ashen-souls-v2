@@ -1,0 +1,38 @@
+extends RefCounted
+## Isolated vertical-slice ledger. Each completed run is an immutable transaction.
+const Directory := "user://v2_vertical_slice_runs"
+
+static func commit_run(id: String, result: Dictionary) -> Error:
+	var err := DirAccess.make_dir_recursive_absolute(Directory)
+	if err != OK:
+		return err
+	var path := Directory.path_join(id + ".cfg")
+	if FileAccess.file_exists(path):
+		var existing := ConfigFile.new()
+		if existing.load(path) != OK or existing.get_value("run", "result", {}) != result:
+			return ERR_INVALID_DATA
+		return OK
+	var config := ConfigFile.new()
+	config.set_value("run", "result", result)
+	var temporary := path + ".tmp"
+	err = config.save(temporary)
+	if err != OK:
+		return err
+	return DirAccess.rename_absolute(temporary, path)
+
+static func totals() -> Dictionary:
+	var output := {"kills": {}, "souls": {}, "victories": 0}
+	for filename in DirAccess.get_files_at(Directory):
+		if not filename.ends_with(".cfg"):
+			continue
+		var config := ConfigFile.new()
+		if config.load(Directory.path_join(filename)) != OK:
+			continue
+		var result: Dictionary = config.get_value("run", "result", {})
+		for category in ["kills", "souls"]:
+			var counts: Dictionary = result.get(category, {})
+			for key in counts:
+				output[category][key] = int(output[category].get(key, 0)) + int(counts[key])
+		if result.get("won", false):
+			output["victories"] += 1
+	return output

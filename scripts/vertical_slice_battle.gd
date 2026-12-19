@@ -1,0 +1,40 @@
+extends "res://scripts/composition_sample.gd"
+
+signal completed(result: Dictionary)
+
+var _run_seconds := 0.0
+var _kills: Dictionary = {}
+var _reported := false
+
+func _ready() -> void:
+	super()
+	enemies.enemy_defeated.connect(_record_kill)
+	spawn_button.hide()
+
+func _physics_process(delta: float) -> void:
+	if not _finished and not _selection_holds_combat():
+		_run_seconds += delta
+	super(delta)
+
+func _record_kill(enemy: Enemy) -> void:
+	if not _finished and enemy.species.bestiary_eligible:
+		var key := String(enemy.species.id)
+		_kills[key] = int(_kills.get(key, 0)) + 1
+
+func _end_battle() -> void:
+	super()
+	if _reported:
+		return
+	_reported = true
+	var souls := {}
+	if _round_won:
+		for key in roster:
+			souls[String(key)] = 1
+	var waves_completed := director.wave_index
+	if director.phase == WaveDirector.Phase.INTERMISSION or director.phase == WaveDirector.Phase.CLEANUP or _round_won:
+		waves_completed += 1
+	var result := {"stage": String(stage.id), "won": _round_won,
+		"seconds": int(_run_seconds), "waves": waves_completed,
+		"wave_total": stage.waves.size(), "kills": _kills.duplicate(),
+		"souls": souls}
+	completed.emit.call_deferred(result)

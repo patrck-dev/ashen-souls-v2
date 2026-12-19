@@ -3,6 +3,7 @@ extends Node
 const Battle := preload("res://scenes/vertical_slice_battle.tscn")
 const Ledger := preload("res://scripts/stages/run_ledger.gd")
 
+const PrototypeTheme := preload("res://scripts/ui/prototype_theme.gd")
 const WorldMap := preload("res://scripts/stages/world_map.gd")
 var _selected_stage: StageDefinition
 var _selected_title: String
@@ -12,6 +13,8 @@ var _screen: CanvasLayer
 var _content: VBoxContainer
 var _run_id: String
 var _result: Dictionary
+var _back_action: Callable
+var _footer: HBoxContainer
 
 func _ready() -> void:
 	_show_map()
@@ -21,7 +24,34 @@ func _show_map() -> void:
 	var world := WorldMap.new()
 	world.completed = Ledger.totals()["completed"]
 	world.stage_selected.connect(_select_stage)
-	_content.add_child(world)
+	var layout := HBoxContainer.new()
+	layout.add_theme_constant_override("separation", 20)
+	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_content.add_child(layout)
+	layout.add_child(world)
+	world.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size.x = 300
+	layout.add_child(panel)
+	var details := VBoxContainer.new()
+	details.add_theme_constant_override("separation", 16)
+	panel.add_child(details)
+	var heading := Label.new()
+	heading.text = tr("MAP_DETAILS")
+	heading.add_theme_font_size_override("font_size", 24)
+	details.add_child(heading)
+	world.detail = Label.new()
+	world.detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	world.detail.text = tr("MAP_SELECT_HINT")
+	world.detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	details.add_child(world.detail)
+	world.enter = Button.new()
+	world.enter.text = tr("MAP_PREPARE")
+	world.enter.custom_minimum_size.y = 48
+	world.enter.disabled = true
+	world.enter.pressed.connect(world.confirm_selection)
+	details.add_child(world.enter)
+	world._inspect(0)
 
 func _select_stage(definition: StageDefinition, title_key: String) -> void:
 	_selected_stage = definition
@@ -29,6 +59,7 @@ func _select_stage(definition: StageDefinition, title_key: String) -> void:
 	_show_preparation()
 
 func _panel(title_key: String) -> void:
+	_back_action = Callable()
 	if is_instance_valid(_screen):
 		_screen.queue_free()
 	_screen = CanvasLayer.new()
@@ -38,14 +69,33 @@ func _panel(title_key: String) -> void:
 	background.color = Color("#141b26")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_screen.add_child(background)
-	var center := CenterContainer.new()
-	background.add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var margins := MarginContainer.new()
+	background.add_child(margins)
+	margins.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margins.theme = PrototypeTheme.build()
+	for side in ["left", "right", "top", "bottom"]:
+		margins.add_theme_constant_override("margin_" + side, 32)
+	var shell := VBoxContainer.new()
+	shell.add_theme_constant_override("separation", 18)
+	margins.add_child(shell)
+	var brand := Label.new()
+	brand.text = "ASHEN SOULS"
+	brand.modulate = Color("#c7a76b")
+	shell.add_child(brand)
+	var title := Label.new()
+	title.text = tr(title_key)
+	title.add_theme_font_size_override("font_size", 32)
+	shell.add_child(title)
+	shell.add_child(HSeparator.new())
+	var panel := PanelContainer.new()
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	shell.add_child(panel)
 	_content = VBoxContainer.new()
-	_content.custom_minimum_size.x = 420
-	_content.add_theme_constant_override("separation", 12)
-	center.add_child(_content)
-	_label(tr(title_key), 32)
+	_content.add_theme_constant_override("separation", 14)
+	panel.add_child(_content)
+	_footer = HBoxContainer.new()
+	_footer.alignment = BoxContainer.ALIGNMENT_END
+	shell.add_child(_footer)
 
 func _label(value: String, size := 20) -> void:
 	var label := Label.new()
@@ -59,7 +109,8 @@ func _button(key: String, action: Callable) -> void:
 	button.text = tr(key)
 	button.custom_minimum_size.y = 44
 	button.pressed.connect(action)
-	_content.add_child(button)
+	_footer.add_child(button)
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 func _show_preparation() -> void:
 	_panel("SLICE_PREP")
@@ -74,8 +125,15 @@ func _show_preparation() -> void:
 		_label("%s: %d" % [tr(HeroConfig.name_key(StringName(key))), totals["souls"][key]])
 	_button("SLICE_START", _start)
 	_button("MAP_BACK", _show_map)
+	_back_action = _show_map
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and is_instance_valid(_screen) and _back_action.is_valid():
+		get_viewport().set_input_as_handled()
+		_back_action.call()
 
 func _start() -> void:
+	_back_action = Callable()
 	_screen.queue_free()
 	_screen = null
 	_run_id = Crypto.new().generate_random_bytes(16).hex_encode()

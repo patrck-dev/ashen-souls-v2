@@ -73,15 +73,15 @@ Após cada etapa, registrar em `docs/reports/v2-XX.md`: escopo executado, arquiv
 
 Manter o [registro de desenvolvimento](development-log.md) atualizado com a etapa corrente, as entregas, os testes e as pendências.
 
-O próximo aceite é a avaliação da V2-12.2 pelo F5. A V2-12.3 aguarda autorização.
+V2-12.2 aprovada. V2-12.3A publicada para validação F5; Ultimate permanece pendente.
 
 ## V2-12 — Subdivisão operacional
 
 | Subetapa | Entrega | Status |
 | --- | --- | --- |
 | **V2-12.1 — Hero Combat** | Completar o combate das 14 classes, Basic e Primary, com Hero Lab usando a lógica da partida. | **Aprovada pelo desenvolvedor.** [Relatório e matriz](reports/v2-12-1.md). |
-| **V2-12.2 — Cartas temáticas** | Implementar as 70 cartas temáticas. | **Implementada, com aceite pendente.** [Relatório e cobertura](reports/v2-12-2.md). |
-| **V2-12.3 — Hero Mastery e Ultimate** | Completar Hero Mastery e as habilidades Ultimate. | Planejada. |
+| **V2-12.2 — Cartas temáticas** | Implementar as 70 cartas temáticas. | **Aprovada pelo desenvolvedor.** [Relatório e cobertura](reports/v2-12-2.md). |
+| **V2-12.3 — Hero Mastery e Ultimate** | Completar Hero Mastery e as habilidades Ultimate. | Mastery ampliada; validação e Ultimate pendentes. |
 | **V2-12.4 — Inimigos e Bestiary** | Expandir os inimigos e o Bestiary. | Planejada. |
 | **V2-12.5 — World Map** | Implementar as 70 fases convencionais. | Planejada. |
 | **V2-12.6 — Chefes** | Implementar os oito chefes restantes. | Planejada. |

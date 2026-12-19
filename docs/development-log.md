@@ -132,3 +132,6 @@ Implementação de referência publicada: Varkhan com barra de HP e intervalo de
 
 ### Correção de resultados V2-11
 Teste manual do desenvolvedor confirmou tela de vitória com Ember Crown e equipamento visível; detectou overflow vertical ocultando saída. Resultados reorganizados em três colunas, conteúdo rolável, status de persistência e retorno/retry no rodapé externo; Esc retorna somente após save bem-sucedido. EN/PT adicionados. Commits 04cfc17, 5d2cc42, aea2d9a. Revalidar F5 em vitória/derrota e resolução menor. Sem alteração de economia, saves ou combate. V2-12 não iniciada.
+
+## V2-12.3A — Hero Mastery
+V2-12.2 aprovada pelo desenvolvedor. Seis categorias, gates Adept, ranks até Ascended, UI rolável e modificadores no resolver publicados. Skill Power escala dano Primary e magnitude de suporte, sem duração; efeito de invocação Necromancer ainda pendente de definição. Attack Range apenas básico; Skill Recovery apenas Primary. Ultimate não implementada. Sem execução Godot nesta rodada; validar F5 e efeitos antes do aceite.

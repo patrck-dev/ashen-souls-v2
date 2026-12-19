@@ -740,3 +740,24 @@ msgstr "Inimigos gerados: %d."
 
 msgid "LAB_STATS"
 msgstr "HP %.1f / %.1f · ATK %.2f\nMov. %.1f · Detecção %.0f\nRegeneração %.2f HP/s\nBásico: %.0f px · %.2f / %.2f s\nPrimary: %.0f px · %.2f / %.2f s"
+
+msgid "MASTERY_ATTACK_SPEED"
+msgstr "Velocidade de ataque"
+
+msgid "MASTERY_SKILL_RECOVERY"
+msgstr "Recarga de habilidade"
+
+msgid "MASTERY_ATTACK_RANGE"
+msgstr "Alcance de ataque"
+
+msgid "MASTERY_SKILL_POWER"
+msgstr "Poder de habilidade"
+
+msgid "MASTERY_ELITE"
+msgstr "Elite"
+
+msgid "MASTERY_ASCENDED"
+msgstr "Ascendido"
+
+msgid "MASTERY_REQUIRES_ADEPT"
+msgstr "Requer Adepto"

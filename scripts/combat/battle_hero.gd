@@ -102,7 +102,7 @@ func setup(definition: HeroConfig, rank: int, regeneration: float, group: Group,
 	add_child(health)
 	health.depleted.connect(_die)
 	bars = HeroCombatBars.new()
-	bars.setup(config, health, _skill.cooldown if _skill else 0.0)
+	bars.setup(config, health, effective_primary_interval())
 	add_child(bars)
 	ally_target = LightweightEnemyTarget.new(global_position, BodyRadius, ceili(health.maximum), false)
 	ally_target.receiver = health
@@ -115,6 +115,9 @@ func _resolve_level(rank: int) -> float:
 		&"ATTRIBUTE.max_hp": _base_hp, &"ATTRIBUTE.attack_damage": _base_power,
 		&"ATTRIBUTE.move_speed": _speed, &"ATTRIBUTE.hp_regeneration": _regeneration,
 		&"ATTRIBUTE.attack_interval": config.attack_interval,
+		&"SKILL.cooldown": _skill.cooldown if _skill != null else 0.0,
+		&"SKILL.power": 1.0,
+		&"BASIC.range_multiplier": 1.0,
 		&"ATTRIBUTE.attack_reach": config.combat_reach_override if config.combat_reach_override > 0.0 else config.attack_reach,
 	}
 	var modifiers: Array[AttributeResolver.Modifier] = [
@@ -129,6 +132,14 @@ func _resolve_level(rank: int) -> float:
 		&"attack_damage", AttributeResolver.Operation.MULTIPLY, 1.0 + 0.02 * int(mastery_levels.get("attack", 0))))
 	modifiers.append(AttributeResolver.Modifier.new(&"bestiary_attack", AttributeResolver.Scope.ATTRIBUTE,
 		&"attack_damage", AttributeResolver.Operation.MULTIPLY, 1.0 + bestiary_attack_bonus))
+	modifiers.append(AttributeResolver.Modifier.new(&"mastery_speed", AttributeResolver.Scope.ATTRIBUTE,
+		&"attack_interval", AttributeResolver.Operation.FREQUENCY, 0.02 * int(mastery_levels.get("attack_speed", 0))))
+	modifiers.append(AttributeResolver.Modifier.new(&"mastery_recovery", AttributeResolver.Scope.SKILL,
+		&"cooldown", AttributeResolver.Operation.MULTIPLY, 1.0 - 0.02 * int(mastery_levels.get("skill_recovery", 0))))
+	modifiers.append(AttributeResolver.Modifier.new(&"mastery_range", AttributeResolver.Scope.BASIC,
+		&"range_multiplier", AttributeResolver.Operation.MULTIPLY, 1.0 + 0.01 * int(mastery_levels.get("attack_range", 0))))
+	modifiers.append(AttributeResolver.Modifier.new(&"mastery_skill_power", AttributeResolver.Scope.SKILL,
+		&"power", AttributeResolver.Operation.MULTIPLY, 1.0 + 0.03 * int(mastery_levels.get("skill_power", 0))))
 	_resolved = AttributeResolver.resolve(AttributeResolver.Reference.new(values), modifiers)
 	power = _resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"attack_damage")
 	_regeneration = _resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"hp_regeneration")
@@ -225,7 +236,7 @@ func _try_action(action: HeroSkill) -> bool:
 		if offset.length_squared() > _reach(action) ** 2:
 			return false
 	if primary:
-		skill_left = action.cooldown
+		skill_left = effective_primary_interval()
 		bars.set_remaining(skill_left)
 	else:
 		basic_left = effective_basic_interval()
@@ -238,6 +249,12 @@ func effective_basic_interval() -> float:
 	return _resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"attack_interval") / frequency
 
 
+func effective_primary_interval() -> float:
+	return _resolved.value(AttributeResolver.Scope.SKILL, &"cooldown")
+
+func _skill_scale(action: HeroSkill) -> float:
+	return _resolved.value(AttributeResolver.Scope.SKILL, &"power") if action == _skill else 1.0
+
 func effective_power() -> float:
 	return power * (1.0 + (_blessing.magnitude if _blessing != null else 0.0))
 
@@ -247,12 +264,13 @@ func effective_stats() -> Dictionary:
 		"speed": _speed, "detection": config.detection_radius, "regen": _regeneration,
 		"basic_reach": _reach(_basic), "basic_interval": effective_basic_interval(),
 		"primary_reach": _reach(_skill) if _skill != null else 0.0,
-		"primary_interval": _skill.cooldown if _skill != null else 0.0}
+		"primary_interval": effective_primary_interval()}
 
 
 func _reach(action: HeroSkill) -> float:
-	return config.detection_radius if action.action == HeroSkill.Action.SUMMON else action.attack_reach_for(
+	var reach := config.detection_radius if action.action == HeroSkill.Action.SUMMON else action.attack_reach_for(
 		_resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"attack_reach"), config.attack_reach)
+	return reach * (_resolved.value(AttributeResolver.Scope.BASIC, &"range_multiplier") if action == _basic else 1.0)
 
 
 func _move(destination: Vector2, delta: float) -> void:
@@ -332,7 +350,7 @@ func _resolve_hit() -> void:
 		if action.action != HeroSkill.Action.JUDGMENT:
 			return
 	if action.damage_reduction > 0.0:
-		health.guardian_reduction = action.damage_reduction
+		health.guardian_reduction = minf(1.0, action.damage_reduction * _skill_scale(action))
 		_guard_left = action.duration
 	_apply_damage_area(action, area, effective_power(), first)
 
@@ -342,6 +360,12 @@ func _make_area(action: HeroSkill, point: Vector2, direction := Vector2.ZERO) ->
 		HeroSkill.Action.FLASK, HeroSkill.Action.MISSILE] else global_position
 	var area := HeroActionArea.from_skill(action, center, _direction if direction.is_zero_approx() else direction,
 		_reach(action))
+	if action == _basic:
+		var factor := _resolved.value(AttributeResolver.Scope.BASIC, &"range_multiplier")
+		if action.radius > 0.0 and action.action in [HeroSkill.Action.CIRCLE, HeroSkill.Action.CONE]:
+			area.radius *= factor
+		if action.action == HeroSkill.Action.LINE and action.area_size.x > 0.0:
+			area.size.x *= factor
 	area.radius += action.area_radius_bonus
 	if area.shape == HeroSkill.Action.LINE:
 		area.size.y += action.area_width_bonus
@@ -415,7 +439,7 @@ func _impact(target: CombatTarget, point: Vector2, action: HeroSkill, cast_power
 		return
 	if not is_instance_valid(target) or not target.is_targetable():
 		return
-	target.receive_damage(action.flat_damage + cast_power * action.damage)
+	target.receive_damage((action.flat_damage + cast_power * action.damage) * _skill_scale(action))
 	_count_hits(action, 1)
 	if action.radius > 0.0 and action.secondary > 0.0:
 		var nearby := area.targets(_group.live_targets(), 0)
@@ -423,7 +447,7 @@ func _impact(target: CombatTarget, point: Vector2, action: HeroSkill, cast_power
 		if action.limit > 0 and nearby.size() > action.limit:
 			nearby.resize(action.limit)
 		for enemy in nearby:
-			enemy.receive_damage(action.flat_damage + cast_power * action.secondary)
+			enemy.receive_damage((action.flat_damage + cast_power * action.secondary) * _skill_scale(action))
 		_count_hits(action, nearby.size())
 	_show_area(area)
 
@@ -471,7 +495,7 @@ func _damage_targets(action: HeroSkill, area: HeroActionArea, cast_power: float,
 		if not pulsing and index > 0 and action.action == HeroSkill.Action.LINE \
 				and not action.leaves_damage_area() and action.secondary > 0.0:
 			amount = action.secondary
-		var damage := maxf(0.0, (action.flat_damage + cast_power * amount) * scale_value)
+		var damage := maxf(0.0, (action.flat_damage + cast_power * amount) * scale_value * _skill_scale(action))
 		if damage > 0.0:
 			targets[index].receive_damage(damage)
 			landed += 1
@@ -524,12 +548,12 @@ func _apply_support(action: HeroSkill, area: HeroActionArea) -> void:
 			continue
 		match action.action:
 			HeroSkill.Action.HEAL:
-				ally.health.heal(ally.health.maximum * action.magnitude)
-				ally._blessing = SkillStatus.new(action.duration, 0, action.blessing_power)
+				ally.health.heal(ally.health.maximum * action.magnitude * _skill_scale(action))
+				ally._blessing = SkillStatus.new(action.duration, 0, action.blessing_power * _skill_scale(action))
 			HeroSkill.Action.ANTHEM:
-				ally._anthem = SkillStatus.new(action.duration, 0, action.magnitude)
+				ally._anthem = SkillStatus.new(action.duration, 0, action.magnitude * _skill_scale(action))
 			HeroSkill.Action.JUDGMENT:
-				ally.health.shield = maxf(ally.health.shield, ally.health.maximum * action.magnitude)
+				ally.health.shield = maxf(ally.health.shield, ally.health.maximum * action.magnitude * _skill_scale(action))
 				ally._shield_left = action.duration
 		_emit_effects(action, HeroActionEffect.Event.ALLY, point, point, ally)
 	_show_area(area)

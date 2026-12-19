@@ -740,3 +740,24 @@ msgstr "Enemies spawned: %d."
 
 msgid "LAB_STATS"
 msgstr "HP %.1f / %.1f · ATK %.2f\nSpeed %.1f · Detection %.0f\nRegeneration %.2f HP/s\nBasic: %.0f px · %.2f / %.2f s\nPrimary: %.0f px · %.2f / %.2f s"
+
+msgid "MASTERY_ATTACK_SPEED"
+msgstr "Attack Speed"
+
+msgid "MASTERY_SKILL_RECOVERY"
+msgstr "Skill Recovery"
+
+msgid "MASTERY_ATTACK_RANGE"
+msgstr "Attack Range"
+
+msgid "MASTERY_SKILL_POWER"
+msgstr "Skill Power"
+
+msgid "MASTERY_ELITE"
+msgstr "Elite"
+
+msgid "MASTERY_ASCENDED"
+msgstr "Ascended"
+
+msgid "MASTERY_REQUIRES_ADEPT"
+msgstr "Requires Adept"

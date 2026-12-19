@@ -38,7 +38,11 @@ func _ready() -> void:
 	add_child(panel)
 	details = VBoxContainer.new()
 	details.add_theme_constant_override("separation", 14)
-	panel.add_child(details)
+	var detail_scroll := ScrollContainer.new()
+	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	panel.add_child(detail_scroll)
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	detail_scroll.add_child(details)
 	_refresh()
 
 func _select(hero_id: String) -> void:
@@ -64,7 +68,7 @@ func _refresh() -> void:
 	var state := Store.snapshot()
 	var levels: Dictionary = state["levels"].get(selected, {})
 	var balance := int(state["balances"].get(selected, 0))
-	var points := int(levels.get("attack", 0)) + int(levels.get("vitality", 0))
+	var points := Store.points(levels)
 	var name_label := Label.new()
 	name_label.text = tr(HeroConfig.name_key(StringName(selected)))
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -75,7 +79,7 @@ func _refresh() -> void:
 	portrait.custom_minimum_size.y = 140
 	profile.add_child(portrait)
 	var rank_label := Label.new()
-	rank_label.text = tr("MASTERY_RANK") % [tr("MASTERY_VETERAN" if points >= 8 else ("MASTERY_ADEPT" if points >= 3 else "MASTERY_AWAKENED")), points]
+	rank_label.text = tr("MASTERY_RANK") % [tr("MASTERY_ASCENDED" if points >= 30 else ("MASTERY_ELITE" if points >= 15 else ("MASTERY_VETERAN" if points >= 8 else ("MASTERY_ADEPT" if points >= 3 else "MASTERY_AWAKENED")))), points]
 	rank_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	profile.add_child(rank_label)
 	var progress := ProgressBar.new()
@@ -85,17 +89,14 @@ func _refresh() -> void:
 	_label(tr("MASTERY_BALANCE") % balance, 24)
 	for category in Store.Categories:
 		var level := int(levels.get(category, 0))
-		_label(tr("MASTERY_" + category.to_upper()) + " · %d / 5 · +%d%%" % [level, roundi(level * Store.Rates[category] * 100)])
+		_label(tr("MASTERY_" + category.to_upper()) + " · %d / 5 · %s%d%%" % [level, "-" if category == "skill_recovery" else "+", roundi(level * Store.Rates[category] * 100)])
 		var button := Button.new()
 		button.text = tr("MASTERY_MAX") if level >= 5 else tr("MASTERY_BUY") % Store.Costs[level]
-		button.disabled = level >= 5 or balance < Store.Costs[mini(level, 4)]
+		button.disabled = not Store.available(category, levels) or level >= 5 or balance < Store.Costs[mini(level, 4)]
+		if not Store.available(category, levels):
+			button.text = tr("MASTERY_REQUIRES_ADEPT")
 		button.pressed.connect(_purchase.bind(category))
 		details.add_child(button)
-	for key in ["UI_SPEED", "UI_RANGE", "UI_RECOVERY", "UI_POWER"]:
-		var pending := Button.new()
-		pending.text = tr(key) + " · " + tr("UI_PENDING")
-		pending.disabled = true
-		details.add_child(pending)
 	if not status.is_empty():
 		_label(tr(status))
 

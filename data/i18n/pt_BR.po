@@ -1025,3 +1025,6 @@ msgstr "%d energia"
 
 msgid "COL_CLOSE"
 msgstr "Fechar"
+
+msgid "MASTERY_BUY_SHORT"
+msgstr "Melhorar · %d"

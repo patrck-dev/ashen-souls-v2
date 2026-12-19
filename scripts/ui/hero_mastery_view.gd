@@ -64,7 +64,7 @@ func _ready() -> void:
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(panel)
 	details = VBoxContainer.new()
-	details.add_theme_constant_override("separation", 6 if refined_visual else 14)
+	details.add_theme_constant_override("separation", 10 if refined_visual else 14)
 	var detail_scroll := ScrollContainer.new()
 	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	panel.add_child(detail_scroll)
@@ -135,15 +135,22 @@ func _refresh() -> void:
 			section.theme_type_variation = &"UpgradeRow"
 			details.add_child(section)
 			var row := HBoxContainer.new()
+			row.add_theme_constant_override("separation", 16)
 			section.add_child(row)
 			var info := VBoxContainer.new()
+			info.add_theme_constant_override("separation", 5)
 			info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(info)
 			var label := Label.new()
-			label.text = summary
+			label.text = tr("MASTERY_" + category.to_upper())
 			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			label.add_theme_font_size_override("font_size", 14)
 			info.add_child(label)
+			var stats := Label.new()
+			stats.text = "%d / 5   ·   %s%d%%" % [level, "-" if category == "skill_recovery" and level > 0 else "+", roundi(level * Store.Rates[category] * 100)]
+			stats.add_theme_font_size_override("font_size", 12)
+			stats.add_theme_color_override("font_color", Color("#b8b4ab"))
+			info.add_child(stats)
 			var bar := ProgressBar.new()
 			bar.max_value = 5
 			bar.value = level
@@ -161,11 +168,12 @@ func _refresh() -> void:
 			button.text = tr("MASTERY_REQUIRES_ADEPT")
 		button.pressed.connect(_purchase.bind(category))
 		if refined_visual:
-			button.add_theme_font_size_override("font_size", 13)
-			button.custom_minimum_size = Vector2(160, 32)
+			button.add_theme_font_size_override("font_size", 14)
+			if level < 5 and Store.available(category, levels):
+				button.text = tr("MASTERY_BUY_SHORT") % Store.Costs[level]
+			button.custom_minimum_size = Vector2(150, 36)
 			button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			button.tooltip_text = button.text
+			button.tooltip_text = tr("MASTERY_BUY") % Store.Costs[level] if level < 5 and Store.available(category, levels) else button.text
 		target.add_child(button)
 	if not status.is_empty():
 		_label(tr(status))

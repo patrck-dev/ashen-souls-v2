@@ -1025,3 +1025,6 @@ msgstr "%d energy"
 
 msgid "COL_CLOSE"
 msgstr "Close"
+
+msgid "MASTERY_BUY_SHORT"
+msgstr "Upgrade · %d"

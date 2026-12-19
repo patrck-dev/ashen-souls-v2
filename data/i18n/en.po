@@ -323,3 +323,33 @@ msgstr "Pending"
 
 msgid "UI_MAP_LEGEND"
 msgstr "○ Available    ✓ Completed    × Boss gate"
+
+msgid "GM_TITLE"
+msgstr "Mastery"
+
+msgid "GM_BUY"
+msgstr "Unlock mastery"
+
+msgid "GM_SUMMARY"
+msgstr "Ashes: %d   |   Hand: %d   |   Energy: %d   |   Essence / Energy: %d"
+
+msgid "GM_HAND"
+msgstr "Hand capacity +1"
+
+msgid "GM_ENERGY"
+msgstr "Energy capacity +1"
+
+msgid "GM_ESSENCE"
+msgstr "Essence requirement −1"
+
+msgid "GM_TOWER_HP"
+msgstr "Tower HP +5%"
+
+msgid "GM_TOWER_ATTACK"
+msgstr "Tower attack +5%"
+
+msgid "GM_COST"
+msgstr "Cost: %d Ashes"
+
+msgid "GM_REWARD"
+msgstr "Ashes reward: %d"

@@ -1,0 +1,91 @@
+extends VBoxContainer
+
+const Store := preload("res://scripts/stages/bestiary.gd")
+var state: Dictionary
+var selected := 0
+var profile: VBoxContainer
+var progression: VBoxContainer
+var roster: Array[Button] = []
+
+func _ready() -> void:
+	state = Store.snapshot()
+	var summary := Label.new()
+	var discovered := 0
+	var mastered := 0
+	var total := 0
+	for species in Store.Species.lightweight_pool:
+		var count := int(state["kills"].get(String(species.id), 0))
+		discovered += int(count > 0)
+		mastered += int(Store.rank(count) == 3)
+		total += count
+	summary.text = tr("BX_SUMMARY") % [discovered, Store.Species.lightweight_pool.size(), mastered, total]
+	add_child(summary)
+	var layout := HBoxContainer.new()
+	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	layout.add_theme_constant_override("separation", 12)
+	add_child(layout)
+	var list := VBoxContainer.new()
+	list.custom_minimum_size.x = 220
+	layout.add_child(list)
+	for i in Store.Species.lightweight_pool.size():
+		var species: EnemySpecies = Store.Species.lightweight_pool[i]
+		var count := int(state["kills"].get(String(species.id), 0))
+		var button := Button.new()
+		button.text = tr("SLICE_ENEMY_" + String(species.id).to_upper()) if count > 0 else "?"
+		button.toggle_mode = true
+		button.pressed.connect(_select.bind(i))
+		list.add_child(button)
+		roster.append(button)
+	for i in 2:
+		var panel := PanelContainer.new()
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		layout.add_child(panel)
+		var column := VBoxContainer.new()
+		column.add_theme_constant_override("separation", 12)
+		panel.add_child(column)
+		if i == 0:
+			profile = column
+		else:
+			progression = column
+	_select(0)
+
+func _label(parent: VBoxContainer, value: String, font_size := 18) -> void:
+	var label := Label.new()
+	label.text = value
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", font_size)
+	parent.add_child(label)
+
+func _select(index: int) -> void:
+	selected = index
+	for i in roster.size():
+		roster[i].set_pressed_no_signal(i == index)
+	for column in [profile, progression]:
+		for child in column.get_children():
+			column.remove_child(child)
+			child.queue_free()
+	var species: EnemySpecies = Store.Species.lightweight_pool[index]
+	var id := String(species.id)
+	var count := int(state["kills"].get(id, 0))
+	var rank := Store.rank(count)
+	_label(profile, tr("SLICE_ENEMY_" + id.to_upper()) if count > 0 else tr("BX_UNKNOWN"), 26)
+	var portrait := ColorRect.new()
+	portrait.color = Color("#292722")
+	portrait.custom_minimum_size.y = 160
+	profile.add_child(portrait)
+	if count == 0:
+		_label(profile, tr("BX_DISCOVER_HINT"))
+		return
+	_label(profile, tr("BX_KILLS") % count)
+	_label(profile, tr("BX_LEVEL") % species.catalog_level)
+	_label(progression, tr("BX_MASTERY"), 24)
+	_label(progression, tr("BX_" + String(Store.Attributes[id]).to_upper()))
+	for i in Store.Thresholds.size():
+		var threshold: int = Store.Thresholds[i]
+		var heading := ["BX_STUDIED", "BX_HUNTED", "BX_MASTERED"]
+		_label(progression, ("✓ " if rank > i else "○ ") + tr(heading[i]) + " · %d / %d" % [mini(count, threshold), threshold])
+		var progress := ProgressBar.new()
+		progress.max_value = threshold
+		progress.value = mini(count, threshold)
+		progression.add_child(progress)
+		_label(progression, tr("BX_BONUS") % (Store.Bonuses[i + 1] * 100.0))

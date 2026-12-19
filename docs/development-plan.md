@@ -73,4 +73,4 @@ Após cada etapa, registrar em `docs/reports/v2-XX.md`: escopo executado, arquiv
 
 Manter o [registro de desenvolvimento](development-log.md) atualizado com a etapa corrente, as entregas, os testes e as pendências.
 
-**Próximo gate:** avaliar a V2-04 pelo F5. A V2-05 aguarda aprovação explícita.
+**Próximo gate:** testar manualmente a implementação inicial da V2-05 pelo F5 e obter aceite explícito antes da V2-06. [Relatório](reports/v2-05.md).

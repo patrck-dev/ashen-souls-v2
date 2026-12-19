@@ -419,15 +419,46 @@ func _show_preparation() -> void:
 
 
 func _show_refined_preparation() -> void:
-	_map_shell()
-	var shell := _screen.get_child(0)
-	shell.get_node("%Navigation").hide()
-	var outer := _content.get_parent() as PanelContainer
-	outer.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	_back_action = _show_map
+	var previous_content := _content
+	var previous_footer := _footer
+	var previous_back := _back_action
+	var shell := _screen.get_child(0) as Control
+	var focus_owner := get_viewport().gui_get_focus_owner()
+	if focus_owner != null:
+		focus_owner.release_focus()
+	var focus_modes: Dictionary = {}
+	for node in shell.find_children("*", "Control", true, false):
+		if node.focus_mode != Control.FOCUS_NONE:
+			focus_modes[node] = node.focus_mode
+			node.focus_mode = Control.FOCUS_NONE
+	var overlay := ColorRect.new()
+	overlay.color = Color(0, 0, 0, 0.72)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shell.add_child(overlay)
+	var modal := PanelContainer.new()
+	modal.theme_type_variation = &"DetailPanel"
+	overlay.add_child(modal)
+	modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	modal.offset_left = 100
+	modal.offset_right = -100
+	modal.offset_top = 72
+	modal.offset_bottom = -72
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 10)
+	modal.add_child(body)
+	_content = body
+	var close_modal := func() -> void:
+		overlay.queue_free()
+		_content = previous_content
+		_footer = previous_footer
+		_back_action = previous_back
+		for node in focus_modes:
+			if is_instance_valid(node):
+				node.focus_mode = focus_modes[node]
+	_back_action = close_modal
 	var title := Label.new()
 	title.text = tr("SLICE_PREP") + " — " + tr(_selected_title)
-	title.add_theme_font_size_override("font_size", 24)
+	title.add_theme_font_size_override("font_size", 20)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_content.add_child(title)
 	var columns := HBoxContainer.new()
@@ -438,7 +469,7 @@ func _show_refined_preparation() -> void:
 	var portrait := ColorRect.new()
 	portrait.name = "HeroArtwork"
 	portrait.color = Color("#242729")
-	portrait.custom_minimum_size.y = 150
+	portrait.custom_minimum_size.y = 96
 	portrait.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hero.add_child(portrait)
@@ -501,7 +532,9 @@ func _show_refined_preparation() -> void:
 		effect.text = tr("RELIC_EFFECT")
 		effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		relic_info.add_child(effect)
-	_button("MAP_BACK", _show_map)
+	_footer = HBoxContainer.new()
+	body.add_child(_footer)
+	_button("MAP_BACK", close_modal)
 	var back := _footer.get_child(_footer.get_child_count() - 1) as Button
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -509,8 +542,12 @@ func _show_refined_preparation() -> void:
 	_button("SLICE_START", _start)
 	var start := _footer.get_child(_footer.get_child_count() - 1) as Button
 	start.theme_type_variation = &"PrimaryButton"
-	start.custom_minimum_size.x = 220
-	back.grab_focus.call_deferred()
+	start.custom_minimum_size = Vector2(180, 40)
+	back.custom_minimum_size.y = 36
+	for node in modal.find_children("*", "Control", true, false):
+		if node is Label or node is Button:
+			if not node.has_theme_font_size_override("font_size"):
+				node.add_theme_font_size_override("font_size", 14)
 
 func _prep_column(parent: HBoxContainer, key: String, ratio: float) -> VBoxContainer:
 	var panel := PanelContainer.new()
@@ -523,7 +560,7 @@ func _prep_column(parent: HBoxContainer, key: String, ratio: float) -> VBoxConta
 	panel.add_child(column)
 	var heading := Label.new()
 	heading.text = tr(key)
-	heading.add_theme_font_size_override("font_size", 18)
+	heading.add_theme_font_size_override("font_size", 16)
 	column.add_child(heading)
 	return column
 
@@ -536,29 +573,29 @@ func _fill_prep_cards(grid: GridContainer) -> void:
 	for card in ThemeCards.eligible(hero_id, temporary, Ledger.totals()["completed"], 10):
 		var panel := PanelContainer.new()
 		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		panel.custom_minimum_size = Vector2(104, 160)
+		panel.custom_minimum_size = Vector2(88, 132)
 		grid.add_child(panel)
 		var content := VBoxContainer.new()
 		panel.add_child(content)
 		var artwork := ColorRect.new()
 		artwork.color = Color("#242729")
-		artwork.custom_minimum_size.y = 72
+		artwork.custom_minimum_size.y = 48
 		artwork.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		artwork.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		content.add_child(artwork)
 		var label := Label.new()
 		label.text = card.display_title()
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.custom_minimum_size.y = 42
+		label.custom_minimum_size.y = 34
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.custom_minimum_size.x = 76
-		label.add_theme_font_size_override("font_size", 14)
+		label.custom_minimum_size.x = 62
+		label.add_theme_font_size_override("font_size", 12)
 		content.add_child(label)
 		content.move_child(label, 0)
 		var cost := Label.new()
 		cost.text = tr("PREP_ENERGY") % card.cost
 		cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		cost.add_theme_font_size_override("font_size", 13)
+		cost.add_theme_font_size_override("font_size", 12)
 		content.add_child(cost)
 
 func _preview_arsenal(label: Label) -> void:

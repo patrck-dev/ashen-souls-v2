@@ -1,5 +1,7 @@
 extends Control
 
+const PrototypeTheme := preload("res://scripts/ui/prototype_theme.gd")
+
 signal stage_selected(stage: StageDefinition, title_key: String)
 
 const First := preload("res://data/stages/first_stage.tres")
@@ -34,16 +36,34 @@ func _ready() -> void:
 		var entry: Dictionary = Nodes[index]
 		var button := Button.new()
 		var point: Vector2 = entry["point"]
-		button.position = point - Vector2(76, 34)
-		button.size = Vector2(152, 68)
+		button.position = point - Vector2(28, 28)
+		button.custom_minimum_size = Vector2(56, 56)
+		button.size = Vector2(56, 56)
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		button.toggle_mode = true
 		button.add_theme_font_size_override("font_size", 15)
-		button.text = tr(entry["title"])
+		button.tooltip_text = tr(entry["title"])
+		button.accessibility_name = tr(entry["title"])
+		button.text = str(index + 1)
+		var done := completed.has(entry["id"])
+		for state in ["normal", "hover", "pressed", "focus"]:
+			var fill := "#283d34" if done else "#292a30"
+			var edge_color := "#83ad8b" if done else "#a68b58"
+			if state == "hover" or state == "pressed":
+				fill = "#51432e"
+				edge_color = "#f4d18b"
+			if state == "focus":
+				fill = "#00000000"
+			var style := PrototypeTheme.surface(fill, edge_color, 28)
+			style.set_content_margin_all(0)
+			style.set_border_width_all(2)
+			button.add_theme_stylebox_override(state, style)
 		if completed.has(entry["id"]):
-			button.text += "\n" + tr("MAP_COMPLETE")
+			button.text = "✓"
+			button.tooltip_text += " · " + tr("MAP_COMPLETE")
 		if entry["stage"] == null:
 			button.disabled = false
-			button.text += "\n" + tr("MAP_LOCKED")
+			button.text = "×"
 			button.tooltip_text = tr("MAP_BOSS_GATE") % [entry["minimum_max_energy"], permanent_max_energy]
 		button.pressed.connect(_inspect.bind(index))
 		add_child(button)
@@ -63,6 +83,8 @@ func _inspect(index: int) -> void:
 			detail.text += tr("MAP_BOSS_GATE") % [entry["minimum_max_energy"], permanent_max_energy]
 		else:
 			detail.text += tr("HERO_KNIGHT_NAME") + "\n" + tr("SLICE_RULES")
+			if completed.has(entry["id"]):
+				detail.text += "\n\n" + tr("MAP_COMPLETE")
 	if enter != null:
 		enter.disabled = entry["stage"] == null
 

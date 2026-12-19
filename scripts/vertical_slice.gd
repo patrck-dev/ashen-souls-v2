@@ -15,6 +15,7 @@ var _run_id: String
 var _result: Dictionary
 var _back_action: Callable
 var _footer: HBoxContainer
+var _page_transition: Tween
 
 func _ready() -> void:
 	_show_map()
@@ -78,10 +79,24 @@ func _panel(title_key: String) -> void:
 	var shell := VBoxContainer.new()
 	shell.add_theme_constant_override("separation", 18)
 	margins.add_child(shell)
+	var header := PanelContainer.new()
+	shell.add_child(header)
+	var nav := HBoxContainer.new()
+	nav.add_theme_constant_override("separation", 8)
+	header.add_child(nav)
 	var brand := Label.new()
 	brand.text = "ASHEN SOULS"
 	brand.modulate = Color("#c7a76b")
-	shell.add_child(brand)
+	brand.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nav.add_child(brand)
+	var map_tab := Button.new()
+	map_tab.text = tr("MAP_TITLE")
+	map_tab.toggle_mode = true
+	map_tab.button_pressed = title_key == "MAP_TITLE"
+	map_tab.disabled = title_key != "MAP_TITLE"
+	map_tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	map_tab.pressed.connect(func() -> void: map_tab.set_pressed_no_signal(true))
+	nav.add_child(map_tab)
 	var title := Label.new()
 	title.text = tr(title_key)
 	title.add_theme_font_size_override("font_size", 32)
@@ -96,6 +111,11 @@ func _panel(title_key: String) -> void:
 	_footer = HBoxContainer.new()
 	_footer.alignment = BoxContainer.ALIGNMENT_END
 	shell.add_child(_footer)
+	if _page_transition != null and _page_transition.is_valid():
+		_page_transition.kill()
+	panel.modulate.a = 0.0
+	_page_transition = panel.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_page_transition.tween_property(panel, "modulate:a", 1.0, 0.24)
 
 func _label(value: String, size := 20) -> void:
 	var label := Label.new()

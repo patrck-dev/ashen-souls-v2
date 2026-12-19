@@ -218,8 +218,13 @@ func _show_global() -> void:
 	_back_action = _show_map
 
 func _show_bestiary() -> void:
-	_panel("BX_TITLE")
+	var refined := not OS.get_cmdline_user_args().has("--legacy-ui")
+	if refined:
+		_map_shell(4)
+	else:
+		_panel("BX_TITLE")
 	var view := BestiaryView.new()
+	view.refined_visual = refined
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(view)
 	_back_action = _show_map

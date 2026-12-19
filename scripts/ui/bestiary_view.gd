@@ -1,6 +1,7 @@
 extends VBoxContainer
 
 const Store := preload("res://scripts/stages/bestiary.gd")
+var refined_visual := false
 var state: Dictionary
 var selected := 0
 var profile: VBoxContainer
@@ -20,6 +21,9 @@ func _ready() -> void:
 		total += count
 	summary.text = tr("BX_SUMMARY") % [discovered, Store.Species.lightweight_pool.size(), mastered, total]
 	add_child(summary)
+	if refined_visual:
+		add_theme_constant_override("separation", 12)
+		summary.add_theme_font_size_override("font_size", 16)
 	var layout := HBoxContainer.new()
 	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	layout.add_theme_constant_override("separation", 12)
@@ -29,7 +33,14 @@ func _ready() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size.x = 240
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	layout.add_child(scroll)
+	if refined_visual:
+		var list_panel := PanelContainer.new()
+		list_panel.theme_type_variation = &"ListingPanel"
+		layout.add_child(list_panel)
+		list_panel.add_child(scroll)
+		list.add_theme_constant_override("separation", 4)
+	else:
+		layout.add_child(scroll)
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
 	for i in Store.Species.lightweight_pool.size():
@@ -38,16 +49,30 @@ func _ready() -> void:
 		var button := Button.new()
 		button.text = tr("SLICE_ENEMY_" + String(species.id).to_upper()) if count > 0 else "?"
 		button.toggle_mode = true
+		if refined_visual:
+			button.theme_type_variation = &"Button"
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.custom_minimum_size.y = 32
 		button.pressed.connect(_select.bind(i))
 		list.add_child(button)
 		roster.append(button)
 	for i in 2:
 		var panel := PanelContainer.new()
 		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if refined_visual:
+			panel.theme_type_variation = &"DetailPanel"
+			panel.size_flags_stretch_ratio = 1.0 if i == 0 else 1.2
 		layout.add_child(panel)
 		var column := VBoxContainer.new()
 		column.add_theme_constant_override("separation", 12)
-		panel.add_child(column)
+		if refined_visual:
+			var content_scroll := ScrollContainer.new()
+			content_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+			panel.add_child(content_scroll)
+			column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			content_scroll.add_child(column)
+		else:
+			panel.add_child(column)
 		if i == 0:
 			profile = column
 		else:
@@ -75,7 +100,7 @@ func _select(index: int) -> void:
 	var rank := Store.rank(count)
 	_label(profile, tr("SLICE_ENEMY_" + id.to_upper()) if count > 0 else tr("BX_UNKNOWN"), 26)
 	var portrait := TextureRect.new()
-	portrait.custom_minimum_size.y = 160
+	portrait.custom_minimum_size.y = 240 if refined_visual else 160
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -98,6 +123,10 @@ func _select(index: int) -> void:
 		var stage_kills := Store.stage_progress(count, i)
 		_label(progression, ("✓ " if rank > i else ("○ " if rank == i else "× ")) + tr(heading[i]) + " · %d / %d" % [stage_kills, threshold])
 		var progress := ProgressBar.new()
+		if refined_visual:
+			progress.theme_type_variation = &"UpgradeProgress"
+			progress.custom_minimum_size.y = 8
+			progress.show_percentage = false
 		progress.max_value = threshold
 		progress.value = stage_kills
 		progression.add_child(progress)

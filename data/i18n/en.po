@@ -425,3 +425,9 @@ msgstr "Unequip"
 
 msgid "RELIC_REWARD"
 msgstr "Relic unlocked: %s"
+
+msgid "RELIC_FREE_READY"
+msgstr "First card free"
+
+msgid "RELIC_ALL"
+msgstr "All relics"

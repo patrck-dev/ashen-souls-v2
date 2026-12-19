@@ -9,6 +9,9 @@ var _failures: int
 
 
 func _ready() -> void:
+	if "--capture-windowed" in OS.get_cmdline_user_args():
+		get_window().mode = Window.MODE_WINDOWED
+		get_window().size = Vector2i(1024, 768)
 	var scene := get_parent()
 	var group: Group = scene.get_node("Actors/Enemies")
 	var effects: DeathEffects = scene.get_node("Actors/DeathEffects")

@@ -6,11 +6,11 @@ Novo projeto independente na Godot. O projeto anterior permanece preservado e é
 
 **Central de documentação V2:** https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/V2 — [GDD visual](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/gdd.html), [Design técnico](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md), [Plano](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/development-plan.md), [Telas](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html) e [Guided Experience](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/guided-experience.html).
 
-**Plano de desenvolvimento e gates:** [docs/development-plan.md](docs/development-plan.md)
+**Acompanhamento:** [Registro de desenvolvimento](docs/development-log.md) · [Plano de desenvolvimento e gates](docs/development-plan.md)
 
-**Etapa atual:** V2-00 — Foundation & Selective Migration (**implementada e testada**, com aceite pendente). [Relatório da etapa](docs/reports/v2-00.md) · [Proveniência dos recursos](docs/asset-provenance.md).
+**Etapa atual:** V2-01 — Combat Core (**implementada e testada**, com aceite pendente). [Relatório da etapa](docs/reports/v2-01.md) · [Proveniência dos recursos](docs/asset-provenance.md).
 
-Abra este projeto no Godot 4.7.2 e pressione **F5**. A cena de fundação inicia com 24 inimigos. Use **Gerar grupo** e **Eliminar grupo** para conferir a população e o Ashen Fade.
+Abra este projeto no Godot 4.7.2 e pressione **F5**. O combate de amostra abre em janela de 1600 × 900. Arraste o Knight para um ponto livre para reposicioná-lo. Use **Reiniciar** para remontar a amostra.
 
 ## Referências
 

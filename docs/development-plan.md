@@ -31,7 +31,7 @@
 | Etapa | Objetivo e entrega verificável | Gate de aceite |
 | --- | --- | --- |
 | **V2-00 Foundation & Selective Migration** | Preparar a V2 existente, portar E11/E08.1 com seu grafo mínimo de dependências, migrar configurações, animações e ações das 14 classes e selecionar os demais assets por uso. Validar a integração em cena F5 com UI nativa. Classificar o reaproveitamento e encaminhar sistemas acoplados por etapa. | **Implementada e testada.** V1 intacta, V2 autônoma, F5, manifesto, smoke e playtest. [Relatório](reports/v2-00.md). Aguardar aceite explícito. |
-| **V2-01 Combat Core** | Torre, herói, inimigo, targeting, movimento/reposition livre, recovery 0,5s, ataques básicos multi-alvo com hitbox/VFX coerentes, habilidade especial em cooldown independente, dano/morte com VFX mínimo e central attribute resolver. Poucas classes/espécies de teste. | Combate funcional F5; dano e timing corretos, ausência de hits duplicados, sem regressão de movimento; métricas iniciais. **Parar.** |
+| **V2-01 Combat Core** | Torre, Knight e três espécies em amostra F5. Targeting, movimento, reposicionamento, recovery de 0,5 s, básico multi-alvo, habilidade em cooldown independente, dano, morte e resolver central. | **Implementada e testada.** [Relatório](reports/v2-01.md). Aguardar aceite explícito. |
 | **V2-02 Wave Director** | Definição de fase e 3 ondas para primeiro exemplo; spawn apenas topo e laterais, nunca inferior; barra HUD segmentada topo; pausas/intermission, HP Regeneration contínua lenta, encerramento de ondas; parametrizar duração/contagem. | Três segmentos/divisórias corretos, intervalos reais, nenhuma geração inferior, recuperação limitada por HP máximo, fluxo determinístico. **Parar.** |
 | **V2-03 Energy & Cards** | Entregar infraestrutura funcional orientada a dados com apresentação, seleção, mão, alvo, drag/drop, validação, execução, consumo/remoção e cancelamento. Essence por eliminação → Energy; capacidade e mão configuráveis; três opções e uma escolha em cada transição entre ondas. Usar definições mínimas de teste independentes do catálogo legado. | Drop inválido ou cancelado preserva energia e mão. Drop válido executa o efeito e consome energia e carta. A próxima onda inicia após a escolha; a espera não concede cura ilimitada. **Parar.** |
 | **V2-04 Hero Composition** | Até 3 classes únicas incluindo protagonista; Recruit/Upgrade (nível 1–5)/Revive, vaga reservada após morte; cartas e ofertas contextuais coerentes; somente Necromancer pode invocar auxiliares. | Nunca duplicar classe, nunca exceder três; estado de morto/upgrades persistente durante run; cadências e targeting preservados. **Parar.** |
@@ -49,6 +49,7 @@
 
 ## 4. Decisões que devem constar no runtime
 
+- Configuração de tela para avaliação: janela de 1600 × 900, referência de 1280 × 720, `canvas_items` com `expand` e escala fracionária, mínimo em janela de 960 × 540 limitado à área útil e filtro linear nos atores da arena.
 - A primeira fase de referência possui **três ondas** e uma barra superior central com **duas divisórias**; após cada onda intermediária, parar novas entradas, intervalo + seleção de uma entre três cartas, depois próxima onda. Após a última, estatísticas e recompensas; **sem coleta/indicador de Ashes durante o combate**.
 - Recuperação passiva de HP lenta, contínua, sem ressuscitar heróis e sem ultrapassar HP máximo; intervalos não podem ser explorados para cura infinita. Clarear regra de inimigos restantes, temporização do intervalo, mão cheia e duração contabilizada na estatística antes da lógica definitiva.
 - Basic attacks podem atingir **múltiplos inimigos**, geometria coerente com classe e VFX; no máximo um hit por alvo por execução salvo exceção explicitada. ATK SPD afeta só básico; Skill CDR só habilidade especial.
@@ -69,4 +70,6 @@
 
 Após cada etapa, registrar em `docs/reports/v2-XX.md`: escopo executado, arquivos principais, comandos e testes, evidências observáveis, desempenho quando pertinente, divergências/risco e próximo gate. Atualizar esta tabela com status **planejado / implementado / testado / aprovado**; status inicial de todas as etapas: **planejado**.
 
-**Próximo gate:** avaliar a V2-00 pelo F5. A V2-01 aguarda aprovação explícita.
+Manter o [registro de desenvolvimento](development-log.md) atualizado com a etapa corrente, as entregas, os testes e as pendências.
+
+**Próximo gate:** avaliar a V2-01 pelo F5. A V2-02 aguarda aprovação explícita.

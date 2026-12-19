@@ -21,6 +21,11 @@ var _displayed_hits := -1
 
 
 func _ready() -> void:
+	var window := get_window()
+	if not window.is_embedded() and DisplayServer.get_name() != "headless":
+		var usable_area := DisplayServer.screen_get_usable_rect(window.current_screen)
+		if usable_area.has_area():
+			window.min_size = Vector2i(960, 540).min(usable_area.size)
 	var shape: RectangleShape2D = $Actors/Tower/Footprint.shape
 	var footprint := Rect2(tower.position - shape.size * 0.5, shape.size)
 	_tower_target = LightweightEnemyTarget.new(tower.position, 0.0, 100, true)
@@ -38,9 +43,13 @@ func _ready() -> void:
 	if "--studio-validate" not in OS.get_cmdline_user_args():
 		spawn_group()
 	else:
-		var suite: Node = load("res://tests/foundation_smoke.gd").new()
-		add_child.call_deferred(suite)
+		_start_studio_validation()
 	_update_hud()
+
+
+func _start_studio_validation() -> void:
+	var suite: Node = load("res://tests/foundation_smoke.gd").new()
+	add_child.call_deferred(suite)
 
 
 func _physics_process(delta: float) -> void:

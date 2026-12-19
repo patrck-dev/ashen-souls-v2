@@ -16,6 +16,7 @@ def main() -> int:
         env = {**os.environ, "APPDATA": isolated, "LOCALAPPDATA": isolated}
         for name, args in (
             ("import", ["--editor", "--import"]),
+            ("foundation", ["res://scenes/foundation.tscn", "--", "--studio-validate"]),
             ("main scene", ["--", "--studio-validate"]),
         ):
             result = subprocess.run(

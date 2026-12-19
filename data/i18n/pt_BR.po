@@ -14,3 +14,18 @@ msgstr "Eliminar grupo"
 
 msgid "FOUNDATION_COUNTS"
 msgstr "Ativos: %d   Derrotados: %d   Acertos na torre: %d"
+
+msgid "COMBAT_TITLE"
+msgstr "Ashen Souls V2 · Combate"
+
+msgid "COMBAT_RESTART"
+msgstr "Reiniciar"
+
+msgid "COMBAT_STATUS"
+msgstr "Knight: %d HP   Torre: %d HP   Derrotados: %d"
+
+msgid "COMBAT_DEFEAT"
+msgstr "Torre destruída"
+
+msgid "COMBAT_VICTORY"
+msgstr "Grupo derrotado"

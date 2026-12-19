@@ -431,3 +431,12 @@ msgstr "First card free"
 
 msgid "RELIC_ALL"
 msgstr "All relics"
+
+msgid "RESULT_PERFORMANCE"
+msgstr "Performance"
+
+msgid "RESULT_TOTAL_KILLS"
+msgstr "Total: %d"
+
+msgid "RESULT_REWARDS"
+msgstr "Rewards"

@@ -1001,3 +1001,18 @@ msgstr "Prévia de texto longo: os requisitos de progressão permanente e de equ
 
 msgid "UI_LAB_FOOTER"
 msgstr "Apenas demonstração — sem alterações no combate ou nos saves."
+
+msgid "PREP_PROTAGONIST"
+msgstr "Protagonista"
+
+msgid "PREP_ARSENAL"
+msgstr "Cartas disponíveis"
+
+msgid "PREP_DETAILS"
+msgstr "Detalhes da batalha"
+
+msgid "PREP_RELICS"
+msgstr "Relíquias equipadas"
+
+msgid "PREP_NO_RELIC"
+msgstr "Nenhuma relíquia equipada"

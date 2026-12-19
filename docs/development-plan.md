@@ -162,3 +162,6 @@ R02.1: tooltip aprovado visualmente pelo desenvolvedor. App Shell usa filtro Lin
 
 ## R02.1 — Cursor e aceite
 R02.1: desenvolvedor aceitou a revisão de navegação e solicitou manter cursor padrão na área livre do mapa. Removida troca para CURSOR_DRAG; arraste, zoom e seleção preservados. Cursor dos nós interativos permanece inalterado. Próxima etapa autorizada: R02.2 Preparation; validação local da correção de cursor pendente.
+
+## R02.2 — Preparation
+R02.2 primeira revisão estrutural: preparação com Theme/App Shell, três colunas (protagonista, pool real de cartas em grid rolável, regras e relíquia), slots de arte provisórios, ações voltar/iniciar no rodapé. Navegação global oculta durante preparação, seleção de protagonista em chefes preservada, pool atualizado ao selecionar, estatísticas e saldos removidos apenas da apresentação nova. Fallback legado preservado. EN/PT-BR adicionados. Validação local pendente nas três resoluções, seleção, pool, retorno, início e fallback. Não avançar R02.3 antes do aceite.

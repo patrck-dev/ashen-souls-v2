@@ -382,6 +382,9 @@ func _button(key: String, action: Callable) -> void:
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 func _show_preparation() -> void:
+	if not OS.get_cmdline_user_args().has("--legacy-ui"):
+		_show_refined_preparation()
+		return
 	_panel("SLICE_PREP")
 	_label(tr(_selected_title))
 	var arsenal := Label.new()
@@ -414,6 +417,116 @@ func _show_preparation() -> void:
 	_button("MAP_BACK", _show_map)
 	_back_action = _show_map
 
+
+func _show_refined_preparation() -> void:
+	_map_shell()
+	var shell := _screen.get_child(0)
+	shell.get_node("%Navigation").hide()
+	_back_action = _show_map
+	var title := Label.new()
+	title.text = tr("SLICE_PREP") + " — " + tr(_selected_title)
+	title.add_theme_font_size_override("font_size", 24)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_content.add_child(title)
+	var columns := HBoxContainer.new()
+	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	columns.add_theme_constant_override("separation", 12)
+	_content.add_child(columns)
+	var hero := _prep_column(columns, "PREP_PROTAGONIST", 1.0)
+	var portrait := ColorRect.new()
+	portrait.name = "HeroArtwork"
+	portrait.color = Color("#242729")
+	portrait.custom_minimum_size.y = 150
+	portrait.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hero.add_child(portrait)
+	var arsenal := _prep_column(columns, "PREP_ARSENAL", 1.65)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	arsenal.add_child(scroll)
+	var cards := GridContainer.new()
+	cards.columns = 2
+	cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cards.add_theme_constant_override("h_separation", 8)
+	cards.add_theme_constant_override("v_separation", 8)
+	scroll.add_child(cards)
+	if not _selected_stage.boss_id.is_empty():
+		var choice := OptionButton.new()
+		for definition in HeroChoices:
+			choice.add_item(tr(HeroConfig.name_key(definition.id)))
+		choice.select(HeroChoices.find(_protagonist))
+		choice.item_selected.connect(func(index: int) -> void:
+			_protagonist = HeroChoices[index]
+			_fill_prep_cards(cards))
+		hero.add_child(choice)
+	else:
+		var name_label := Label.new()
+		name_label.text = tr("HERO_KNIGHT_NAME")
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hero.add_child(name_label)
+	_fill_prep_cards(cards)
+	var details := _prep_column(columns, "PREP_DETAILS", 1.15)
+	var rules := Label.new()
+	rules.text = tr("SLICE_RULES")
+	rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	details.add_child(rules)
+	details.add_child(HSeparator.new())
+	var relic_title := Label.new()
+	relic_title.text = tr("PREP_RELICS")
+	details.add_child(relic_title)
+	var relic := Label.new()
+	relic.text = tr("PREP_NO_RELIC") if RelicStore.equipped().is_empty() else tr("RELIC_EMBER")
+	relic.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	details.add_child(relic)
+	_button("MAP_BACK", _show_map)
+	var back := _footer.get_child(_footer.get_child_count() - 1) as Button
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_footer.add_child(spacer)
+	_button("SLICE_START", _start)
+	var start := _footer.get_child(_footer.get_child_count() - 1) as Button
+	start.theme_type_variation = &"PrimaryButton"
+	start.custom_minimum_size.x = 220
+	back.grab_focus.call_deferred()
+
+func _prep_column(parent: HBoxContainer, key: String, ratio: float) -> VBoxContainer:
+	var panel := PanelContainer.new()
+	panel.theme_type_variation = &"DetailPanel"
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.size_flags_stretch_ratio = ratio
+	parent.add_child(panel)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 12)
+	panel.add_child(column)
+	var heading := Label.new()
+	heading.text = tr(key)
+	heading.add_theme_font_size_override("font_size", 18)
+	column.add_child(heading)
+	return column
+
+func _fill_prep_cards(grid: GridContainer) -> void:
+	for child in grid.get_children():
+		grid.remove_child(child)
+		child.queue_free()
+	var hero_id := String(_protagonist.id)
+	var temporary := hero_id if _selected_stage.boss_id.is_empty() else ""
+	for card in ThemeCards.eligible(hero_id, temporary, Ledger.totals()["completed"], 10):
+		var panel := PanelContainer.new()
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(panel)
+		var content := VBoxContainer.new()
+		panel.add_child(content)
+		var artwork := ColorRect.new()
+		artwork.color = Color("#242729")
+		artwork.custom_minimum_size.y = 48
+		artwork.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		content.add_child(artwork)
+		var label := Label.new()
+		label.text = tr("CARD_COST") % [card.display_title(), card.cost]
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.custom_minimum_size.x = 100
+		content.add_child(label)
 
 func _preview_arsenal(label: Label) -> void:
 	var hero_id := String(_protagonist.id)

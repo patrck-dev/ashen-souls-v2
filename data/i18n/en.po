@@ -1001,3 +1001,18 @@ msgstr "Long text preview: permanent progression and equipment requirements must
 
 msgid "UI_LAB_FOOTER"
 msgstr "Preview only — no gameplay or save changes."
+
+msgid "PREP_PROTAGONIST"
+msgstr "Protagonist"
+
+msgid "PREP_ARSENAL"
+msgstr "Available card pool"
+
+msgid "PREP_DETAILS"
+msgstr "Battle details"
+
+msgid "PREP_RELICS"
+msgstr "Equipped relics"
+
+msgid "PREP_NO_RELIC"
+msgstr "No relic equipped"

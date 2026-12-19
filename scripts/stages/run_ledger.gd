@@ -21,7 +21,7 @@ static func commit_run(id: String, result: Dictionary) -> Error:
 	return DirAccess.rename_absolute(temporary, path)
 
 static func totals() -> Dictionary:
-	var output := {"kills": {}, "souls": {}, "victories": 0, "completed": {}, "mastery": {}}
+	var output := {"kills": {}, "souls": {}, "victories": 0, "completed": {}, "mastery": {}, "global_mastery": {}, "ashes": 0}
 	if not DirAccess.dir_exists_absolute(Directory):
 		return output
 	for filename in DirAccess.get_files_at(Directory):
@@ -31,6 +31,9 @@ static func totals() -> Dictionary:
 		if config.load(Directory.path_join(filename)) != OK:
 			continue
 		var result: Dictionary = config.get_value("run", "result", {})
+		if result.has("global_node"):
+			output["global_mastery"][String(result["global_node"])] = true
+			continue
 		if result.has("mastery_hero"):
 			var hero_id := String(result["mastery_hero"])
 			var category_id := String(result.get("mastery_category", ""))
@@ -47,6 +50,7 @@ static func totals() -> Dictionary:
 				output[category][key] = int(output[category].get(key, 0)) + int(counts[key])
 		if result.get("won", false):
 			output["victories"] += 1
+			output["ashes"] += int(result.get("ashes", 0))
 			var stage_id := String(result.get("stage", ""))
 			if not stage_id.is_empty():
 				output["completed"][stage_id] = true

@@ -203,3 +203,12 @@ msgstr "Requires permanent energy capacity %d (current %d). Boss combat pending.
 
 msgid "MAP_BACK"
 msgstr "Return to World Map"
+
+msgid "MAP_DETAILS"
+msgstr "Stage details"
+
+msgid "MAP_SELECT_HINT"
+msgstr "Select a discovered stage."
+
+msgid "MAP_PREPARE"
+msgstr "Prepare battle"

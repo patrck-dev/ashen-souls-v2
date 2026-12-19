@@ -9,6 +9,7 @@ const BodyRadius := 7.0
 const KnightReach := 52.0
 const Group := preload("res://scripts/combat/lightweight_enemy_group.gd")
 
+var mastery_levels: Dictionary = {}
 var config: HeroConfig
 var level: int
 var visual: HeroAnimationPlayer
@@ -95,6 +96,10 @@ func _resolve_level(rank: int) -> float:
 		AttributeResolver.Modifier.new(&"run_level_attack", AttributeResolver.Scope.ATTRIBUTE,
 			&"attack_damage", AttributeResolver.Operation.MULTIPLY, 1.0 + 0.15 * (rank - 1)),
 	]
+	modifiers.append(AttributeResolver.Modifier.new(&"mastery_hp", AttributeResolver.Scope.ATTRIBUTE,
+		&"max_hp", AttributeResolver.Operation.MULTIPLY, 1.0 + 0.04 * int(mastery_levels.get("vitality", 0))))
+	modifiers.append(AttributeResolver.Modifier.new(&"mastery_attack", AttributeResolver.Scope.ATTRIBUTE,
+		&"attack_damage", AttributeResolver.Operation.MULTIPLY, 1.0 + 0.02 * int(mastery_levels.get("attack", 0))))
 	var resolved := AttributeResolver.resolve(AttributeResolver.Reference.new(values), modifiers)
 	power = resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"attack_damage")
 	_regeneration = resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"hp_regeneration")

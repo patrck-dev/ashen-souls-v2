@@ -18,3 +18,7 @@ R01.1 aprovada. Quatro backgrounds originais importados com igualdade de Git blo
 - assets/runtime/ui/backgrounds/bestiary-background.png: 1672×941, PNG color type 2, blob c73b5ddce88e612c907552a8433136ca779dab6f
 - assets/runtime/ui/backgrounds/mastery-tree-background.png: 1672×941, PNG color type 2, blob d6f1f4e00d10df2bd53a1b0544e130a559320368
 - assets/runtime/ui/backgrounds/relics-background.png: 1672×941, PNG color type 2, blob d87e7b7a00f6423a6a3d5bef505612ca615cae2a
+
+
+## UI-R01.3 — Tipografia internacional aprovada
+Noto Sans substitui Cinzel e Alegreya no tema compartilhado, com pesos 400/500/600/700 e hierarquia por tamanho. Fonte variável original de google/fonts, ofl/notosans/NotoSans[wdth,wght].ttf, blob 75575046c015ff623a848096a15779867ba71453, armazenada em assets/runtime/ui/fonts/NotoSans.ttf com NotoSans-OFL.txt. Licença OFL. Fontes legadas preservadas enquanto telas antigas ainda dependem delas. Cobertura base latina, grega e cirílica; famílias Noto complementares por idioma serão adicionadas sob demanda via fallback explícito, ainda não configurado. Não antecipar localização CJK/RTL. Validar importação, pesos, acentos, layout e F6 na Godot; sem execução local. Commits dfdc24f e e32de6c. Sem alterações no gameplay ou saves.

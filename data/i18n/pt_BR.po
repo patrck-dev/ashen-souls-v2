@@ -176,3 +176,30 @@ msgstr "Goblin guerreiro"
 
 msgid "SLICE_ENEMY_SKELETON_WARRIOR"
 msgstr "Esqueleto guerreiro"
+
+msgid "MAP_TITLE"
+msgstr "Mapa do mundo"
+
+msgid "MAP_FIRST"
+msgstr "Primeira fase"
+
+msgid "MAP_PATH_A"
+msgstr "Caminho do Cavaleiro A"
+
+msgid "MAP_PATH_B"
+msgstr "Caminho do Cavaleiro B"
+
+msgid "MAP_BOSS"
+msgstr "Portal do chefe"
+
+msgid "MAP_COMPLETE"
+msgstr "Concluída"
+
+msgid "MAP_LOCKED"
+msgstr "Bloqueado"
+
+msgid "MAP_BOSS_GATE"
+msgstr "Requer capacidade permanente de energia %d (atual %d). Combate pendente."
+
+msgid "MAP_BACK"
+msgstr "Voltar ao mapa"

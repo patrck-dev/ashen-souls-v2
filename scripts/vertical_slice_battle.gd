@@ -37,4 +37,7 @@ func _end_battle() -> void:
 		"seconds": int(_run_seconds), "waves": waves_completed,
 		"wave_total": stage.waves.size(), "kills": _kills.duplicate(),
 		"souls": souls}
-	completed.emit.call_deferred(result)
+	call_deferred("_emit_completed", result)
+
+func _emit_completed(result: Dictionary) -> void:
+	completed.emit(result)

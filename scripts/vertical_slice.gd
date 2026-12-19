@@ -1,5 +1,8 @@
 extends Node
 
+const RelicStore := preload("res://scripts/stages/relic_store.gd")
+const HeroChoices: Array[HeroConfig] = [preload("res://data/heroes/alchemist.tres"), preload("res://data/heroes/archer.tres"), preload("res://data/heroes/assassin.tres"), preload("res://data/heroes/barbarian.tres"), preload("res://data/heroes/bard.tres"), preload("res://data/heroes/cleric.tres"), preload("res://data/heroes/druid.tres"), preload("res://data/heroes/firemage.tres"), preload("res://data/heroes/guardian.tres"), preload("res://data/heroes/knight.tres"), preload("res://data/heroes/lancer.tres"), preload("res://data/heroes/mage.tres"), preload("res://data/heroes/necromancer.tres"), preload("res://data/heroes/paladin.tres")]
+var _protagonist: HeroConfig = HeroChoices[9]
 const Battle := preload("res://scenes/vertical_slice_battle.tscn")
 const Ledger := preload("res://scripts/stages/run_ledger.gd")
 
@@ -13,6 +16,7 @@ const Collection := preload("res://scripts/ui/collection_view.gd")
 const WorldMap := preload("res://scripts/stages/world_map.gd")
 var _selected_stage: StageDefinition
 var _selected_title: String
+var _new_relic := false
 
 var _battle: Node
 var _screen: CanvasLayer
@@ -92,8 +96,46 @@ func _show_bestiary() -> void:
 	_content.add_child(view)
 	_back_action = _show_map
 
+func _show_relics() -> void:
+	_panel("RELIC_TITLE")
+	var slots := HBoxContainer.new()
+	_content.add_child(slots)
+	var equipped := RelicStore.equipped()
+	for i in 3:
+		var slot := Button.new()
+		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		slot.custom_minimum_size.y = 90
+		slot.text = tr("RELIC_EMBER") if i == 0 and not equipped.is_empty() else tr("RELIC_EMPTY")
+		slot.disabled = true
+		slots.add_child(slot)
+	var filter := OptionButton.new()
+	filter.add_item(tr("COL_ALL"))
+	filter.add_item(tr("RELIC_ESSENCE"))
+	_content.add_child(filter)
+	var tile := Button.new()
+	tile.custom_minimum_size = Vector2(220,120)
+	tile.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	tile.text = tr("RELIC_EMBER") if RelicStore.unlocked() else "?"
+	tile.disabled = not RelicStore.unlocked()
+	_content.add_child(tile)
+	var description := Label.new()
+	description.text = tr("RELIC_EFFECT") if RelicStore.unlocked() else tr("RELIC_LOCKED")
+	_content.add_child(description)
+	var equip := Button.new()
+	equip.text = tr("RELIC_UNEQUIP") if not equipped.is_empty() else tr("RELIC_EQUIP")
+	equip.disabled = not RelicStore.unlocked()
+	equip.pressed.connect(func() -> void:
+		if RelicStore.set_equipped(RelicStore.equipped().is_empty()) == OK:
+			_show_relics()
+		else:
+			description.text = tr("MASTERY_ERROR"))
+	_content.add_child(equip)
+	tile.pressed.connect(func() -> void: description.text = tr("RELIC_EFFECT"))
+	_back_action = _show_map
+
 func _select_stage(definition: StageDefinition, title_key: String) -> void:
 	_selected_stage = definition
+	_protagonist = HeroChoices[9]
 	_selected_title = title_key
 	_show_preparation()
 
@@ -131,7 +173,7 @@ func _panel(title_key: String) -> void:
 	map_tab.text = tr("MAP_TITLE")
 	map_tab.toggle_mode = true
 	map_tab.button_pressed = title_key == "MAP_TITLE"
-	map_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE"]
+	map_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE", "RELIC_TITLE"]
 	map_tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	map_tab.pressed.connect(func() -> void:
 		if title_key != "MAP_TITLE":
@@ -143,7 +185,7 @@ func _panel(title_key: String) -> void:
 	collection_tab.text = tr("COL_TITLE")
 	collection_tab.toggle_mode = true
 	collection_tab.button_pressed = title_key == "COL_TITLE"
-	collection_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE"]
+	collection_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE", "RELIC_TITLE"]
 	collection_tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	collection_tab.pressed.connect(func() -> void:
 		if title_key != "COL_TITLE":
@@ -155,7 +197,7 @@ func _panel(title_key: String) -> void:
 	heroes_tab.text = tr("MASTERY_TITLE")
 	heroes_tab.toggle_mode = true
 	heroes_tab.button_pressed = title_key == "MASTERY_TITLE"
-	heroes_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE"]
+	heroes_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE", "RELIC_TITLE"]
 	heroes_tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	heroes_tab.pressed.connect(func() -> void:
 		if title_key != "MASTERY_TITLE":
@@ -167,7 +209,7 @@ func _panel(title_key: String) -> void:
 	global_tab.text = tr("GM_TITLE")
 	global_tab.toggle_mode = true
 	global_tab.button_pressed = title_key == "GM_TITLE"
-	global_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE"]
+	global_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE", "RELIC_TITLE"]
 	global_tab.pressed.connect(func() -> void:
 		if title_key != "GM_TITLE":
 			_show_global()
@@ -178,13 +220,18 @@ func _panel(title_key: String) -> void:
 	bestiary_tab.text = tr("BX_TITLE")
 	bestiary_tab.toggle_mode = true
 	bestiary_tab.button_pressed = title_key == "BX_TITLE"
-	bestiary_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE"]
+	bestiary_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE", "RELIC_TITLE"]
 	bestiary_tab.pressed.connect(func() -> void:
 		if title_key != "BX_TITLE":
 			_show_bestiary()
 		else:
 			bestiary_tab.set_pressed_no_signal(true))
 	nav.add_child(bestiary_tab)
+	var relic_tab := Button.new()
+	relic_tab.text = tr("RELIC_TITLE")
+	relic_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE", "RELIC_TITLE"]
+	relic_tab.pressed.connect(_show_relics)
+	nav.add_child(relic_tab)
 	var title := Label.new()
 	title.text = tr(title_key)
 	title.add_theme_font_size_override("font_size", 26)
@@ -222,7 +269,18 @@ func _button(key: String, action: Callable) -> void:
 
 func _show_preparation() -> void:
 	_panel("SLICE_PREP")
-	_label(tr(_selected_title) + " · " + tr("HERO_KNIGHT_NAME"))
+	_label(tr(_selected_title))
+	if not _selected_stage.boss_id.is_empty():
+		var choice := OptionButton.new()
+		for definition in HeroChoices:
+			choice.add_item(tr(HeroConfig.name_key(definition.id)))
+		choice.select(9)
+		choice.item_selected.connect(func(index: int) -> void: _protagonist = HeroChoices[index])
+		_content.add_child(choice)
+	else:
+		_label(tr("HERO_KNIGHT_NAME"))
+	if not RelicStore.equipped().is_empty():
+		_label(tr("RELIC_EMBER"))
 	_label(tr("SLICE_RULES"))
 	var totals := Ledger.totals()
 	var kill_total := 0
@@ -248,10 +306,12 @@ func _start() -> void:
 	_run_id = Crypto.new().generate_random_bytes(16).hex_encode()
 	_battle = Battle.instantiate()
 	_battle.set("stage", _selected_stage)
+	_battle.set("protagonist", _protagonist)
 	_battle.connect("completed", _finish)
 	add_child(_battle)
 
 func _finish(result: Dictionary) -> void:
+	_new_relic = result.get("won", false) and result.get("stage", "") == "boss_varkhan" and not RelicStore.unlocked()
 	_result = result
 	_battle.queue_free()
 	_battle = null
@@ -273,6 +333,8 @@ func _show_results() -> void:
 		for key in _result["souls"]:
 			_label("%s: +%d" % [tr(HeroConfig.name_key(StringName(key))), _result["souls"][key]])
 	if saved:
+		if _new_relic:
+			_label(tr("RELIC_REWARD") % tr("RELIC_EMBER"))
 		_label(tr("SLICE_SAVED"))
 		_button("MAP_BACK", _show_map)
 	else:

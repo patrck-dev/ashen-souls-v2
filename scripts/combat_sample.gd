@@ -3,6 +3,7 @@ extends "res://scripts/foundation.gd"
 const BattleBounds := Rect2(100, 120, 1080, 550)
 const Skeleton: HeroConfig = preload("res://data/summons/necro_skeleton.tres")
 
+var protagonist: HeroConfig = Knight
 var _hero: BattleHero
 var _actors: Array[BattleHero] = []
 var bestiary_hero_attack_bonus := 0.0
@@ -25,7 +26,7 @@ func _ready() -> void:
 	defeat_button.hide()
 	var starting_point := hero.position
 	hero.queue_free()
-	_hero = _create_actor(Knight, 1, starting_point)
+	_hero = _create_actor(protagonist, 1, starting_point)
 	hero = _hero.visual
 	_tower_health = CombatHealth.new()
 	_tower_health.maximum = 100.0 * global_tower_hp_multiplier

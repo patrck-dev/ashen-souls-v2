@@ -395,3 +395,33 @@ msgstr "Dominado"
 
 msgid "BX_BONUS"
 msgstr "Bônus acumulado: +%.1f%%"
+
+msgid "BOSS_PREVIEW"
+msgstr "Disponível na expansão de conteúdo"
+
+msgid "RELIC_TITLE"
+msgstr "Relíquias"
+
+msgid "RELIC_EMBER"
+msgstr "Coroa de Brasas"
+
+msgid "RELIC_EMPTY"
+msgstr "Slot vazio"
+
+msgid "RELIC_ESSENCE"
+msgstr "Essência"
+
+msgid "RELIC_EFFECT"
+msgstr "A primeira carta utilizada com sucesso não consome energia."
+
+msgid "RELIC_LOCKED"
+msgstr "Derrote Varkhan para desbloquear."
+
+msgid "RELIC_EQUIP"
+msgstr "Equipar"
+
+msgid "RELIC_UNEQUIP"
+msgstr "Desequipar"
+
+msgid "RELIC_REWARD"
+msgstr "Relíquia desbloqueada: %s"

@@ -395,3 +395,33 @@ msgstr "Mastered"
 
 msgid "BX_BONUS"
 msgstr "Cumulative bonus: +%.1f%%"
+
+msgid "BOSS_PREVIEW"
+msgstr "Coming in content expansion"
+
+msgid "RELIC_TITLE"
+msgstr "Relics"
+
+msgid "RELIC_EMBER"
+msgstr "Ember Crown"
+
+msgid "RELIC_EMPTY"
+msgstr "Empty slot"
+
+msgid "RELIC_ESSENCE"
+msgstr "Essence"
+
+msgid "RELIC_EFFECT"
+msgstr "First successful card play costs no energy."
+
+msgid "RELIC_LOCKED"
+msgstr "Defeat Varkhan to unlock."
+
+msgid "RELIC_EQUIP"
+msgstr "Equip"
+
+msgid "RELIC_UNEQUIP"
+msgstr "Unequip"
+
+msgid "RELIC_REWARD"
+msgstr "Relic unlocked: %s"

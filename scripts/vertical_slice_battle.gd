@@ -2,6 +2,7 @@ extends "res://scripts/composition_sample.gd"
 
 signal completed(result: Dictionary)
 
+const RelicStore := preload("res://scripts/stages/relic_store.gd")
 const CollectionCatalog := preload("res://scripts/cards/collection_catalog.gd")
 const Ledger := preload("res://scripts/stages/run_ledger.gd")
 
@@ -18,6 +19,8 @@ var _boss: Enemy
 var _boss_spawned := false
 var _boss_clock := 9.0
 var _boss_warning := 0.0
+var _boss_recovery := 0.0
+var _boss_bar: ProgressBar
 var _boss_origin := Vector2.ZERO
 var _boss_direction := Vector2.DOWN
 
@@ -34,9 +37,13 @@ func _ready() -> void:
 	bestiary_hero_attack_bonus = float(bestiary_bonuses["attack"])
 	global_tower_hp_multiplier *= 1.0 + float(bestiary_bonuses["tower_hp"])
 	global_tower_attack_multiplier *= 1.0 + float(bestiary_bonuses["tower_attack"])
-	loadout.pool = CollectionCatalog.eligible("knight", "knight", Ledger.totals()["completed"], loadout.energy_limit)
+	var completed_stages: Dictionary = Ledger.totals()["completed"]
+	var temporary_protagonist := String(protagonist.id) if stage.boss_id.is_empty() else ""
+	loadout.pool = CollectionCatalog.eligible(String(protagonist.id), temporary_protagonist, completed_stages, loadout.energy_limit)
 	loadout.initial_hand = loadout.pool.slice(0, 2)
 	super()
+	cards.first_card_free = RelicStore.equipped().has(RelicStore.Id)
+	_refresh_cards()
 	enemies.enemy_defeated.connect(_record_kill)
 	spawn_button.hide()
 
@@ -72,9 +79,18 @@ func _spawn_reference_boss() -> void:
 		_boss = enemies.spawn(species, enemies.to_local(point), 3, stats)
 		if _boss != null:
 			_boss_spawned = true
+			_boss_bar = ProgressBar.new()
+			_boss_bar.max_value = stats.max_hp
+			_boss_bar.value = stats.max_hp
+			_boss_bar.custom_minimum_size.y = 14
+			wave_hud.add_child(_boss_bar)
 			return
 
 func _advance_boss_special(delta: float) -> void:
+	if is_instance_valid(_boss) and _boss_bar != null:
+		_boss_bar.value = _boss.current_hp()
+	elif _boss_bar != null:
+		_boss_bar.value = 0
 	if not is_instance_valid(_boss) or not _boss.is_targetable():
 		if _boss_warning > 0.0:
 			_boss_warning = 0.0
@@ -87,7 +103,11 @@ func _advance_boss_special(delta: float) -> void:
 				if is_instance_valid(actor) and _inside_boss_cleave(actor.global_position):
 					actor.health.take_damage(2.0, -_boss.spawn_id)
 			_boss_clock = 9.0
+			_boss_recovery = 0.75
 			queue_redraw()
+		return
+	if _boss_recovery > 0.0:
+		_boss_recovery = maxf(0.0, _boss_recovery - delta)
 		return
 	_boss_clock -= delta
 	if _boss_clock <= 0.0:

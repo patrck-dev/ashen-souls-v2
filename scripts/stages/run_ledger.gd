@@ -25,7 +25,7 @@ static func totals() -> Dictionary:
 	if not DirAccess.dir_exists_absolute(Directory):
 		return output
 	for filename in DirAccess.get_files_at(Directory):
-		if not filename.ends_with(".cfg"):
+		if not filename.ends_with(".cfg") or filename == "relic_equipment.cfg":
 			continue
 		var config := ConfigFile.new()
 		if config.load(Directory.path_join(filename)) != OK:

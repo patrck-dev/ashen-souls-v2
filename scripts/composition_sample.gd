@@ -28,7 +28,7 @@ var roster: Dictionary[StringName, Slot] = {}
 
 func _ready() -> void:
 	super()
-	roster[Knight.id] = Slot.new(Knight, _hero)
+	roster[protagonist.id] = Slot.new(protagonist, _hero)
 	_update_hud()
 
 
@@ -136,7 +136,7 @@ func _apply_card(card: BattleCard, point: Vector2) -> void:
 			var previous := slot.actor
 			slot.actor = _create_actor(slot.definition, slot.rank, point)
 			slot.actor.health.take_damage(slot.actor.health.maximum * 0.50)
-			if slot.definition == Knight:
+			if slot.definition == protagonist:
 				_hero = slot.actor
 				hero = _hero.visual
 			previous.queue_free()

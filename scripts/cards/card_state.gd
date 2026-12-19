@@ -8,6 +8,7 @@ var energy: int
 var essence: int
 var hand: Array[BattleCard]
 var _playing := false
+var first_card_free := false
 
 
 func _init(loadout: CardLoadout) -> void:
@@ -28,14 +29,17 @@ func gain_essence() -> void:
 
 
 func can_pay(slot: int, card: BattleCard) -> bool:
-	return slot >= 0 and slot < hand.size() and card != null and hand[slot] == card and energy >= card.cost
+	return slot >= 0 and slot < hand.size() and card != null and hand[slot] == card and (first_card_free or energy >= card.cost)
 
 
 func play(slot: int, card: BattleCard, validate: Callable, apply: Callable) -> bool:
 	if _playing or not can_pay(slot, card) or not validate.call(card):
 		return false
 	_playing = true
-	energy -= card.cost
+	if first_card_free:
+		first_card_free = false
+	else:
+		energy -= card.cost
 	hand.remove_at(slot)
 	apply.call(card)
 	_playing = false

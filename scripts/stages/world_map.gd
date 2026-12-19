@@ -12,9 +12,17 @@ const Nodes := [
 	{"id": "first_stage", "title": "MAP_FIRST", "point": Vector2(310, 270), "stage": First},
 	{"id": "knight_path_a", "title": "MAP_PATH_A", "point": Vector2(410, 190), "stage": PathA},
 	{"id": "knight_path_b", "title": "MAP_PATH_B", "point": Vector2(520, 120), "stage": PathB},
-	{"id": "boss_gate", "title": "MAP_BOSS", "point": Vector2(650, 65), "stage": null, "boss_id": "varkhan"}
+	{"id": "boss_varkhan", "title": "MAP_BOSS", "point": Vector2(620, 65), "stage": null, "boss_id": "varkhan"},
+	{"id":"boss_ghorvak", "title":"Ghorvak", "point":Vector2(500,65), "stage":null, "boss_id":"ghorvak"},
+	{"id":"boss_morghast", "title":"Morghast", "point":Vector2(380,65), "stage":null, "boss_id":"morghast"},
+	{"id":"boss_zyrax", "title":"Zyrax", "point":Vector2(260,65), "stage":null, "boss_id":"zyrax"},
+	{"id":"boss_dolmorr", "title":"Dolmorr", "point":Vector2(140,65), "stage":null, "boss_id":"dolmorr"},
+	{"id":"boss_nethrion", "title":"Nethrion", "point":Vector2(80,170), "stage":null, "boss_id":"nethrion"},
+	{"id":"boss_aureth", "title":"Aureth", "point":Vector2(80,290), "stage":null, "boss_id":"aureth"},
+	{"id":"boss_thal_zerath", "title":"Thal'Zerath", "point":Vector2(200,350), "stage":null, "boss_id":"thal_zerath"},
+	{"id":"boss_demon_lord", "title":"Demon Lord", "point":Vector2(320,350), "stage":null, "boss_id":"demon_lord"}
 ]
-const Edges := [Vector2i(0, 1), Vector2i(1, 2), Vector2i(2, 3)]
+const Edges := [Vector2i(0, 1), Vector2i(1, 2), Vector2i(2, 3), Vector2i(3, 4), Vector2i(4, 5), Vector2i(5, 6), Vector2i(6, 7), Vector2i(7, 8), Vector2i(8, 9), Vector2i(9, 10), Vector2i(10, 11)]
 var completed: Dictionary = {}
 var visible_nodes: Dictionary = {}
 var permanent_max_energy := 3
@@ -27,6 +35,9 @@ func _ready() -> void:
 	custom_minimum_size = Vector2(650, 340)
 	resized.connect(_layout_nodes)
 	visible_nodes[0] = true
+	for i in Nodes.size():
+		if completed.has(Nodes[i]["id"]):
+			visible_nodes[i] = true
 	for edge in Edges:
 		if completed.has(Nodes[edge.x]["id"]):
 			visible_nodes[edge.y] = true
@@ -65,8 +76,8 @@ func _ready() -> void:
 			button.tooltip_text += " · " + tr("MAP_COMPLETE")
 		if entry.has("boss_id"):
 			button.disabled = false
-			button.text = "×"
-			button.tooltip_text = "Varkhan · " + tr("MAP_BOSS_GATE") % [BossCatalog.definition(entry["boss_id"])["minimum_max_energy"], permanent_max_energy]
+			button.text = "✓" if done else ("+" if _can_enter(entry) else "×")
+			button.tooltip_text = tr(entry["title"]) + " · " + tr("MAP_BOSS_GATE") % [BossCatalog.definition(entry["boss_id"])["minimum_max_energy"], permanent_max_energy]
 		button.pressed.connect(_inspect.bind(index))
 		add_child(button)
 		node_buttons[index] = button
@@ -92,11 +103,13 @@ func _inspect(index: int) -> void:
 	if detail != null:
 		detail.text = tr(entry["title"]) + "\n\n"
 		if entry.has("boss_id"):
-			detail.text += "Varkhan\n" + tr("MAP_BOSS_GATE") % [BossCatalog.definition(entry["boss_id"])["minimum_max_energy"], permanent_max_energy]
+			detail.text += tr("MAP_BOSS_GATE") % [BossCatalog.definition(entry["boss_id"])["minimum_max_energy"], permanent_max_energy]
 		else:
 			detail.text += tr("HERO_KNIGHT_NAME") + "\n" + tr("SLICE_RULES")
 			if completed.has(entry["id"]):
 				detail.text += "\n\n" + tr("MAP_COMPLETE")
+	if detail != null and entry.has("boss_id") and entry["boss_id"] != "varkhan":
+		detail.text += "\n\n" + tr("BOSS_PREVIEW")
 	if enter != null:
 		enter.disabled = not _can_enter(entry)
 
@@ -119,7 +132,7 @@ func _select(index: int) -> void:
 
 func _can_enter(entry: Dictionary) -> bool:
 	if entry.has("boss_id"):
-		return permanent_max_energy >= int(BossCatalog.definition(entry["boss_id"])["minimum_max_energy"])
+		return entry["boss_id"] == "varkhan" and permanent_max_energy >= int(BossCatalog.definition(entry["boss_id"])["minimum_max_energy"])
 	return entry["stage"] != null
 
 func _draw() -> void:

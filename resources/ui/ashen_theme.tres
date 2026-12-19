@@ -219,7 +219,7 @@ texture_margin_right = 14.0
 content_margin_right = 14.0
 texture_margin_bottom = 14.0
 content_margin_bottom = 12.0
-draw_center = false
+draw_center = true
 
 [sub_resource type="StyleBoxFlat" id="popup_solid"]
 bg_color = Color(0.098039, 0.105882, 0.113725, 1)
@@ -386,3 +386,6 @@ PopupMenu/icons/radio_unchecked = ExtResource("radio_unselected")
 NavTab/styles/normal = SubResource("tab_normal")
 NavTab/styles/hover = SubResource("tab_hover")
 NavTab/styles/disabled = SubResource("tab_disabled")
+
+ModalPanel/base_type = &"PanelContainer"
+ModalPanel/styles/panel = SubResource("modal")

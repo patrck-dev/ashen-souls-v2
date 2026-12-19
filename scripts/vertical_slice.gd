@@ -436,7 +436,7 @@ func _show_refined_preparation() -> void:
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shell.add_child(overlay)
 	var modal := PanelContainer.new()
-	modal.theme_type_variation = &"DetailPanel"
+	modal.theme_type_variation = &"ModalPanel"
 	overlay.add_child(modal)
 	modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	modal.offset_left = 100

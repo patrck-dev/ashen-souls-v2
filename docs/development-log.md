@@ -98,3 +98,8 @@ O desenvolvedor determinou preservar os nove chefes V1 e sua ordem de poder, em 
 
 ### V2-11 — Gates e capacidade de energia
 Distribuição aprovada: I Varkhan (4), II Ghorvak/Morghast (5), III Zyrax/Dolmorr (6), IV Nethrion/Aureth (7), V Thal'Zerath/Demon Lord (8). Catálogo registra profundidade e requisito. Global Mastery possui cinco compras sequenciais +1 energia, 20 Ashes cada (custo provisório estendido do nó inicial), total 100 Ashes; ID original preservado. Gate existente consulta Varkhan no catálogo, permanece não jogável. Demais nós de chefes, runtime, especiais, assets e relíquias pendentes. Sem execução Godot. Validar compras e layout antes de continuar. Commits 94ca999, fd7e4d7, 106e6be, 4135ada.
+
+
+# V2-11 — Varkhan reference
+
+First provisional playable boss route published. Existing gate uses permanent energy >=4, clones PathB waves with distinct boss_varkhan stage ID, admits Varkhan before cleanup victory, retries blocked spawn. Uses existing target-compatible enemy actor with boss species and V1 base stats; no changes to common enemy loop. Provisional rectangular cleave warning 1.5s, damage 2, length 100 width 80, 9s cooldown; targets heroes, not tower, no dedicated recovery or movement lock yet. Not full V1 boss behavior. Existing Varkhan asset reused; frame alignment unverified. Boss excluded from Bestiary by default. Knight-only reference remains; other eight bosses, dedicated boss runtime, full special fidelity, free protagonist and relics pending. F5 manual validation required; no local execution. Test gate at 3/4 energy, complete waves, boss spawns before victory, dodge warning, kill boss, result persists. No relic reward yet. No claim of full V2-11 completion.

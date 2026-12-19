@@ -22,6 +22,8 @@ static func commit_run(id: String, result: Dictionary) -> Error:
 
 static func totals() -> Dictionary:
 	var output := {"kills": {}, "souls": {}, "victories": 0}
+	if not DirAccess.dir_exists_absolute(Directory):
+		return output
 	for filename in DirAccess.get_files_at(Directory):
 		if not filename.ends_with(".cfg"):
 			continue

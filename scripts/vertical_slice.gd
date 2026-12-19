@@ -50,7 +50,12 @@ func _show_preparation() -> void:
 	_label(tr("SLICE_STAGE"))
 	_label(tr("SLICE_RULES"))
 	var totals := Ledger.totals()
-	_label(tr("SLICE_TOTALS") % [totals["victories"], totals["kills"].values().reduce(func(a, b): return a + b, 0)])
+	var kill_total := 0
+	for count in totals["kills"].values():
+		kill_total += int(count)
+	_label(tr("SLICE_TOTALS") % [totals["victories"], kill_total])
+	for key in totals["souls"]:
+		_label("%s: %d" % [tr(HeroConfig.name_key(StringName(key))), totals["souls"][key]])
 	_button("SLICE_START", _start)
 
 func _start() -> void:
@@ -69,12 +74,12 @@ func _finish(result: Dictionary) -> void:
 
 func _show_results() -> void:
 	var saved := Ledger.commit_run(_run_id, _result) == OK
-	_panel("COMBAT_VICTORY" if _result["won"] else "COMBAT_DEFEAT")
-	_label(tr("SLICE_TIME") % [int(_result["seconds"]) / 60, int(_result["seconds"]) % 60])
+	_panel("SLICE_VICTORY" if _result["won"] else "SLICE_DEFEAT")
+	_label(tr("SLICE_TIME") % [floori(float(_result["seconds"]) / 60.0), int(_result["seconds"]) % 60])
 	_label(tr("SLICE_WAVES") % [_result["waves"], _result["wave_total"]])
 	_label(tr("SLICE_KILLS"))
 	for key in _result["kills"]:
-		_label("%s: %d" % [String(key).replace("_", " ").capitalize(), _result["kills"][key]])
+		_label("%s: %d" % [tr("SLICE_ENEMY_" + String(key).to_upper()), _result["kills"][key]])
 	_label(tr("SLICE_SOULS"))
 	if _result["souls"].is_empty():
 		_label("0")

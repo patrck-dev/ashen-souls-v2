@@ -4,6 +4,7 @@ const Battle := preload("res://scenes/vertical_slice_battle.tscn")
 const Ledger := preload("res://scripts/stages/run_ledger.gd")
 
 const PrototypeTheme := preload("res://scripts/ui/prototype_theme.gd")
+const Collection := preload("res://scripts/ui/collection_view.gd")
 const WorldMap := preload("res://scripts/stages/world_map.gd")
 var _selected_stage: StageDefinition
 var _selected_title: String
@@ -54,6 +55,13 @@ func _show_map() -> void:
 	details.add_child(world.enter)
 	world._inspect(0)
 
+func _show_collection() -> void:
+	_panel("COL_TITLE")
+	var view := Collection.new()
+	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_content.add_child(view)
+	_back_action = _show_map
+
 func _select_stage(definition: StageDefinition, title_key: String) -> void:
 	_selected_stage = definition
 	_selected_title = title_key
@@ -93,10 +101,26 @@ func _panel(title_key: String) -> void:
 	map_tab.text = tr("MAP_TITLE")
 	map_tab.toggle_mode = true
 	map_tab.button_pressed = title_key == "MAP_TITLE"
-	map_tab.disabled = title_key != "MAP_TITLE"
+	map_tab.disabled = title_key != "MAP_TITLE" and title_key != "COL_TITLE"
 	map_tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	map_tab.pressed.connect(func() -> void: map_tab.set_pressed_no_signal(true))
+	map_tab.pressed.connect(func() -> void:
+		if title_key == "COL_TITLE":
+			_show_map()
+		else:
+			map_tab.set_pressed_no_signal(true))
 	nav.add_child(map_tab)
+	var collection_tab := Button.new()
+	collection_tab.text = tr("COL_TITLE")
+	collection_tab.toggle_mode = true
+	collection_tab.button_pressed = title_key == "COL_TITLE"
+	collection_tab.disabled = title_key != "MAP_TITLE" and title_key != "COL_TITLE"
+	collection_tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	collection_tab.pressed.connect(func() -> void:
+		if title_key == "MAP_TITLE":
+			_show_collection()
+		else:
+			collection_tab.set_pressed_no_signal(true))
+	nav.add_child(collection_tab)
 	var title := Label.new()
 	title.text = tr(title_key)
 	title.add_theme_font_size_override("font_size", 32)

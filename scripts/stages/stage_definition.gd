@@ -5,3 +5,5 @@ extends Resource
 @export var waves: Array[WaveDefinition]
 @export_range(0.5, 30.0, 0.1) var intermission_seconds := 4.0
 @export_range(0.0, 5.0, 0.05) var hero_hp_per_second := 0.35
+
+@export var boss_id: StringName

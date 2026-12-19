@@ -1016,3 +1016,9 @@ msgstr "Equipped relics"
 
 msgid "PREP_NO_RELIC"
 msgstr "No relic equipped"
+
+msgid "PREP_OBJECTIVE"
+msgstr "Objective"
+
+msgid "PREP_ENERGY"
+msgstr "%d energy"

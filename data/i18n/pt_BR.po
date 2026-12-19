@@ -1016,3 +1016,9 @@ msgstr "Relíquias equipadas"
 
 msgid "PREP_NO_RELIC"
 msgstr "Nenhuma relíquia equipada"
+
+msgid "PREP_OBJECTIVE"
+msgstr "Objetivo"
+
+msgid "PREP_ENERGY"
+msgstr "%d energia"

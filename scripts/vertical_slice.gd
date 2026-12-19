@@ -422,6 +422,8 @@ func _show_refined_preparation() -> void:
 	_map_shell()
 	var shell := _screen.get_child(0)
 	shell.get_node("%Navigation").hide()
+	var outer := _content.get_parent() as PanelContainer
+	outer.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_back_action = _show_map
 	var title := Label.new()
 	title.text = tr("SLICE_PREP") + " — " + tr(_selected_title)
@@ -440,13 +442,13 @@ func _show_refined_preparation() -> void:
 	portrait.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hero.add_child(portrait)
-	var arsenal := _prep_column(columns, "PREP_ARSENAL", 1.65)
+	var arsenal := _prep_column(columns, "PREP_ARSENAL", 1.92)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	arsenal.add_child(scroll)
 	var cards := GridContainer.new()
-	cards.columns = 2
+	cards.columns = 3
 	cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cards.add_theme_constant_override("h_separation", 8)
 	cards.add_theme_constant_override("v_separation", 8)
@@ -465,8 +467,12 @@ func _show_refined_preparation() -> void:
 		name_label.text = tr("HERO_KNIGHT_NAME")
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		hero.add_child(name_label)
+	hero.move_child(portrait, 2)
 	_fill_prep_cards(cards)
-	var details := _prep_column(columns, "PREP_DETAILS", 1.15)
+	var details := _prep_column(columns, "PREP_DETAILS", 1.17)
+	var objective := Label.new()
+	objective.text = tr("PREP_OBJECTIVE")
+	details.add_child(objective)
 	var rules := Label.new()
 	rules.text = tr("SLICE_RULES")
 	rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -478,7 +484,23 @@ func _show_refined_preparation() -> void:
 	var relic := Label.new()
 	relic.text = tr("PREP_NO_RELIC") if RelicStore.equipped().is_empty() else tr("RELIC_EMBER")
 	relic.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	details.add_child(relic)
+	if RelicStore.equipped().is_empty():
+		details.add_child(relic)
+	else:
+		var relic_row := HBoxContainer.new()
+		details.add_child(relic_row)
+		var relic_icon := ColorRect.new()
+		relic_icon.color = Color("#242729")
+		relic_icon.custom_minimum_size = Vector2(48, 48)
+		relic_row.add_child(relic_icon)
+		var relic_info := VBoxContainer.new()
+		relic_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		relic_row.add_child(relic_info)
+		relic_info.add_child(relic)
+		var effect := Label.new()
+		effect.text = tr("RELIC_EFFECT")
+		effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		relic_info.add_child(effect)
 	_button("MAP_BACK", _show_map)
 	var back := _footer.get_child(_footer.get_child_count() - 1) as Button
 	var spacer := Control.new()
@@ -514,19 +536,30 @@ func _fill_prep_cards(grid: GridContainer) -> void:
 	for card in ThemeCards.eligible(hero_id, temporary, Ledger.totals()["completed"], 10):
 		var panel := PanelContainer.new()
 		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		panel.custom_minimum_size = Vector2(104, 160)
 		grid.add_child(panel)
 		var content := VBoxContainer.new()
 		panel.add_child(content)
 		var artwork := ColorRect.new()
 		artwork.color = Color("#242729")
-		artwork.custom_minimum_size.y = 48
+		artwork.custom_minimum_size.y = 72
+		artwork.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		artwork.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		content.add_child(artwork)
 		var label := Label.new()
-		label.text = tr("CARD_COST") % [card.display_title(), card.cost]
+		label.text = card.display_title()
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.custom_minimum_size.y = 42
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.custom_minimum_size.x = 100
+		label.custom_minimum_size.x = 76
+		label.add_theme_font_size_override("font_size", 14)
 		content.add_child(label)
+		content.move_child(label, 0)
+		var cost := Label.new()
+		cost.text = tr("PREP_ENERGY") % card.cost
+		cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cost.add_theme_font_size_override("font_size", 13)
+		content.add_child(cost)
 
 func _preview_arsenal(label: Label) -> void:
 	var hero_id := String(_protagonist.id)

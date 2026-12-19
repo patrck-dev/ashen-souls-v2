@@ -168,3 +168,6 @@ Publicado https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/developm
 
 ## 2026-12-19 — Hub transferido para o repositório V2
 Entrada canônica: https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/development-hub.html (f63ee71). Links operacionais atualizados; página central anterior passa a apontar para a nova localização. Sem alterações no runtime ou gate de desenvolvimento. Renderização via GitHub Pages não verificada.
+
+## 2026-12-19 — Eliminação de duplicatas documentais
+Removidos `ashen-souls/V2/development-plan.md` e `development-hub.html` do codex-game-studio (commits 5853d5f e 218d610). README, design.md e gdd.html apontam para o plano canônico em `ashen-souls-v2/docs/`. Documentos exclusivos preservados. Não manter espelhos operacionais. Sem alterações no runtime.

@@ -1,0 +1,70 @@
+# Ashen Souls V2 — Plano de Desenvolvimento
+
+**Status:** aprovado para planejamento; implementação ainda não iniciada neste documento. **Responsável pela execução local:** Codex. **Regra:** uma etapa por vez, com aceite explícito antes da próxima.
+
+## 1. Ambientes e fontes de verdade
+
+- **Projeto V2:** o desenvolvedor já criou uma pasta local independente, acessível ao Codex. **Usar a pasta existente, sem criar outra, sem presumir seu caminho e sem recriar `project.godot`.**
+- **Repositório V2:** https://github.com/patrck-dev/ashen-souls-v2 — destino exclusivo do código e assets da nova versão. Já contém `project.godot` inicial; verificar estado local/remoto antes de modificar ou sincronizar. A ligação Git local/remota deve ser conferida, não presumida.
+- **Projeto V1:** pasta local antiga também acessível ao Codex; fonte de consulta e cópia seletiva **somente leitura**. Repositório: https://github.com/patrck-dev/ashen-souls .
+- **Especificação técnica principal (normativa):** https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/card-world-expansion/design.md
+- **Referência visual/estrutural (não normativa):** https://patrck-dev.github.io/codex-game-studio/ashen-souls/card-world-expansion/index.html
+- **Fluxo guiado ilustrativo (não é runtime):** https://patrck-dev.github.io/codex-game-studio/ashen-souls/playable-experience/index.html
+- **Biblioteca oficial de assets:** https://codex-game-studio.vercel.app/ashen-souls/visual-assets/
+
+**Precedência:** decisões recentes do desenvolvedor > documento técnico atualizado > este plano (execução) > HTMLs ilustrativos > legado V1. Resolver e registrar divergências antes de codificar; não replicar simplificações ou inconsistências dos protótipos. O repositório de documentação permanece separado do repositório runtime V2.
+
+## 2. Princípios técnicos e escopo
+
+1. **Novo runtime independente:** não migrar cenas, autoloads, salvamentos, telas e sistemas antigos indiscriminadamente; não alterar V1 nem seus saves. Copiar, nunca mover, recursos da V1 para a V2.
+2. **Arquitetura enxuta:** definições de dados separadas do estado de run e do perfil permanente; componentes reutilizáveis, eventos pontuais em vez de polling; resolver central de atributos e dano; IDs estáveis e configuração externa ao código.
+3. **Desempenho desde a fundação:** preservar conceitos comprovados do Lightweight Enemy System E11/E08.1 sem transplantar código incompatível cegamente; evitar `_process` por inimigo, nós/colliders/VFX efêmeros em massa e alocação por hit; consultas espaciais e processamento em lotes quando viável. Meta de **500 inimigos comuns a 60 FPS em combate completo**, sujeita a benchmark quantitativo em gate apropriado, não promessa antecipada.
+4. **UI funcional primeiro:** controles e Containers nativos, `Theme`/`StyleBoxFlat`, texto EN/PT-BR com fallback inglês, barra de ondas, energia e mão. Sem fundos/molduras decorativas, geração de artes ou efeitos de interface complexos. Usar ícones existentes e placeholders evidentes quando faltar arte. Priorizar hierarquia, diagramação e tamanhos responsivos. Sprites e fundos de gameplay permitidos.
+5. **Assets:** importar seletivamente PNG/spritesheets de heróis, inimigos, torre, chefes conforme etapa, bioma de combate, VFX básicos e skills, ícones de habilidades/cartas/relíquias apenas usados. Manter PNG original; inventariar origem, licença se aplicável, dimensões, frames e dependências. Não trazer catálogo inteiro, interfaces antigas, Hero Lab, saves ou caches `.godot`.
+6. **Escopo progressivo:** primeira arena/fase, poucos inimigos/heróis/cartas reais e constelação de poucas fases de exemplo; expandir após validação. Não implementar Hero Lab novo nesta versão inicial. Collection e demais telas aceitam conteúdo demonstrativo claramente marcado, sem premiar itens fictícios.
+7. **Processo:** trabalhos pequenos, Godot F5 real + testes dirigidos (idealmente <=30s cada), perfis de teste isolados, evidências curtas, commits rastreáveis, aceite por etapa. Compilação/headless isolados não substituem validação visual/funcional.
+
+## 3. Plano sequencial e gates
+
+| Etapa | Objetivo e entrega verificável | Gate de aceite |
+| --- | --- | --- |
+| **V2-00 Foundation** | Auditar a pasta V2 já existente; verificar `project.godot`, versão Godot, Git/`.gitignore`; estrutura mínima; importar apenas assets necessários ao primeiro combate, com manifesto; cena inicial funcional via F5 e placeholder UI nativo; registrar estratégia de reaproveitamento E11/E08.1 sem incorporar combate nesta etapa. | V1 intacta; V2 abre no F5, recursos sem dependências externas, diretórios/manifesto corretos, sem importação massiva. **Parar.** |
+| **V2-01 Combat Core** | Torre, herói, inimigo, targeting, movimento/reposition livre, recovery 0,5s, ataques básicos multi-alvo com hitbox/VFX coerentes, habilidade especial em cooldown independente, dano/morte com VFX mínimo e central attribute resolver. Poucas classes/espécies de teste. | Combate funcional F5; dano e timing corretos, ausência de hits duplicados, sem regressão de movimento; métricas iniciais. **Parar.** |
+| **V2-02 Wave Director** | Definição de fase e 3 ondas para primeiro exemplo; spawn apenas topo e laterais, nunca inferior; barra HUD segmentada topo; pausas/intermission, HP Regeneration contínua lenta, encerramento de ondas; parametrizar duração/contagem. | Três segmentos/divisórias corretos, intervalos reais, nenhuma geração inferior, recuperação limitada por HP máximo, fluxo determinístico. **Parar.** |
+| **V2-03 Energy & Cards** | Essence por eliminação → Energy; mão inicial/capacidade configuráveis; Card Selection **nas duas transições entre três ondas**, três opções, uma escolhida entra na mão; play/target válido consome energia, inválido não consome; pool provisório mínimo, placeholders. | Sem seleção periódica legada; segunda onda só inicia depois da escolha; energia/mão/targets corretos; sem escolha ilimitada para curar. **Parar.** |
+| **V2-04 Hero Composition** | Até 3 classes únicas incluindo protagonista; Recruit/Upgrade (nível 1–5)/Revive, vaga reservada após morte; cartas e ofertas contextuais coerentes; somente Necromancer pode invocar auxiliares. | Nunca duplicar classe, nunca exceder três; estado de morto/upgrades persistente durante run; cadências e targeting preservados. **Parar.** |
+| **V2-05 Vertical Slice** | Primeira fase jogável completa: preparação mínima, arena, 3 ondas, seleção, decisões, vitória/derrota, tempo, kills por espécie, recompensas reais, persistência mínima isolada/IDs de run. | F5, resultados reproduzíveis; Bestiary recebe contagens idempotentes de kills válidas; recompensas não duplicadas; primeiro teste de diversão/balanceamento aprovado antes de conteúdo amplo. **Parar.** |
+| **V2-06 World & Stage Progression** | Constelação inicial nativa `CanvasItem`, poucos nós representativos e conexões sem cruzamentos; descoberta progressiva somente vizinhos diretos, bloqueios e gates de boss modelados; dados expansíveis. | Acesso/revelação coerentes e sem nós secretos clicáveis; não criar 70 fases nesta etapa. **Parar.** |
+| **V2-07 Collection** | Lista EN/PT-BR por 14 classes com cinco slots previstos por classe; descoberta permanente e cartas temporárias de protagonista; apenas algumas cartas com efeito real e placeholders explícitos para ausentes. | Contagens, filtros, desbloqueios e uso de cartas implementadas consistentes. **Parar.** |
+| **V2-08 Hero Mastery** | Hero Souls por participação elegível, upgrades individuais e ranks orientados a dados, iniciar com subset validável. | Efeitos reais, cálculo único, salvamento idempotente e sem alterar save de testes. **Parar.** |
+| **V2-09 Global Mastery** | Melhorias globais somente sistêmicas/tower; grafo de upgrades sem cruzamentos; conectar efeitos reais à mão, energia, torre conforme especificação. | Custos, gates, efeitos e persistência testados. **Parar.** |
+| **V2-10 Bestiary** | Descoberta por espécie, kills elegíveis inclusive derrota, thresholds de domínio e bônus passivos; consolidar sem duplicidade por ID de run. | Avanço real e bônus resolvidos sem polling por inimigo. **Parar.** |
+| **V2-11 Bosses & Relics** | Primeiro boss e primeira recompensa de relíquia, equipar antes da partida, 3 slots, efeitos orientados a eventos; ampliar catálogo depois. | Gate, primeira vitória e efeito validado; sem recursão. **Parar.** |
+| **V2-12 Content Expansion** | Expandir classes, cartas, bosses, trials e fases conforme aprovação caso a caso; substituir placeholders mediante assets fornecidos. | Cada conteúdo com testes funcionais e de balanceamento, sem gerar massa de conteúdo não validado. **Parar.** |
+| **V2-13 Polish & Performance** | Acabamento visual gradual, profiling CPU/GPU/memória/GC e escala de horda, otimizações mensuradas, ajustes de UX, localização e save. | Benchmarks com hardware/condições/fps explicitados; regressões e qualidade aprovadas. |
+
+**Dependências:** V2-00 → Combat Core → Wave Director → Energy/Cards → Hero Composition → Vertical Slice. Metaprogressão e conteúdo extensivo somente após aprovação do slice. Etapas podem ser subdivididas internamente quando reduzirem risco, sem execução automática além do gate autorizado.
+
+## 4. Decisões que devem constar no runtime
+
+- A primeira fase de referência possui **três ondas** e uma barra superior central com **duas divisórias**; após cada onda intermediária, parar novas entradas, intervalo + seleção de uma entre três cartas, depois próxima onda. Após a última, estatísticas e recompensas; **sem coleta/indicador de Ashes durante o combate**.
+- Recuperação passiva de HP lenta, contínua, sem ressuscitar heróis e sem ultrapassar HP máximo; intervalos não podem ser explorados para cura infinita. Clarear regra de inimigos restantes, temporização do intervalo, mão cheia e duração contabilizada na estatística antes da lógica definitiva.
+- Basic attacks podem atingir **múltiplos inimigos**, geometria coerente com classe e VFX; no máximo um hit por alvo por execução salvo exceção explicitada. ATK SPD afeta só básico; Skill CDR só habilidade especial.
+- Heróis não se repetem na composição da partida; máximo três classes (protagonista incluído), recrutamento contextual e sem territórios fixos.
+- HP, spawn, cartas, economy e progressão são configuráveis. Diferenciar **aprovado** de **proposto** no documento técnico; não transformar parâmetros ilustrativos dos HTMLs em constantes de produção.
+- `Bestiary` contabiliza kills elegíveis por espécie inclusive derrota, com consolidação idempotente no encerramento. Tela de resultados mostra tempo, ondas, kills por espécie e recompensas reais.
+- A constelação final prevê 70 fases de heróis, mas **V2-06 começa com poucas fases reais**; não criar layout final completo antecipadamente.
+
+## 5. Importação seletiva: método obrigatório
+
+1. Inspecionar diretórios V1 e V2 e listar dependências somente do conjunto mínimo de V2-01; identificar versão de Godot do projeto antigo, export/import settings, spritesheets, animações, frames, VFX e dados auxiliares necessários.
+2. Preparar manifesto `docs/asset-provenance.md` com **recurso V2, caminho fonte V1, uso, transformação (se houver), dependências, etapa**. Evitar importar recursos sem uso imediato; manter índice de candidatos futuros em vez de copiá-los.
+3. **Copiar sem mover**, não editar V1. Portar lógica apenas quando compatível e justificada (especialmente E11/E08.1). Priorizar reconstrução de interface e estado da V2; proibir dependências de `res://` apontando para fora da V2.
+4. `.gitignore` Godot apropriado; evitar `.godot/`, caches/importados gerados, logs, testes locais e arquivos temporários. Não apagar itens já versionados sem diagnóstico e autorização.
+5. Registrar limitações, parâmetros provisórios e decisões pendentes em relatório do gate, sem inventar sistemas definitivos.
+
+## 6. Relatórios
+
+Após cada etapa, registrar em `docs/reports/v2-XX.md`: escopo executado, arquivos principais, comandos e testes, evidências observáveis, desempenho quando pertinente, divergências/risco e próximo gate. Atualizar esta tabela com status **planejado / implementado / testado / aprovado**; status inicial de todas as etapas: **planejado**.
+
+**Próxima ação autorizada pelo plano:** executar somente V2-00 na pasta V2 existente, sob Codex; entregar evidências e encerrar para aceite.

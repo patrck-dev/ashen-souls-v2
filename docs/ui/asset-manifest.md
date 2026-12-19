@@ -22,3 +22,6 @@ R01.1 aprovada. Quatro backgrounds originais importados com igualdade de Git blo
 
 ## UI-R01.3 — Tipografia internacional aprovada
 Noto Sans substitui Cinzel e Alegreya no tema compartilhado, com pesos 400/500/600/700 e hierarquia por tamanho. Fonte variável original de google/fonts, ofl/notosans/NotoSans[wdth,wght].ttf, blob 75575046c015ff623a848096a15779867ba71453, armazenada em assets/runtime/ui/fonts/NotoSans.ttf com NotoSans-OFL.txt. Licença OFL. Fontes legadas preservadas enquanto telas antigas ainda dependem delas. Cobertura base latina, grega e cirílica; famílias Noto complementares por idioma serão adicionadas sob demanda via fallback explícito, ainda não configurado. Não antecipar localização CJK/RTL. Validar importação, pesos, acentos, layout e F6 na Godot; sem execução local. Commits dfdc24f e e32de6c. Sem alterações no gameplay ou saves.
+
+## 2026-12-19 — R01.3: refinamento de controles
+SVGs geométricos originais do projeto em assets/runtime/ui/frames/: tab_normal.svg, tab_hover.svg, tab_active.svg, tab_disabled.svg (64×44; nine-slice 12/12/12/4 px: esquerda/direita/topo/base). Importação Godot pendente. Não utilizar imagens geradas com fundos incorporados nas molduras.

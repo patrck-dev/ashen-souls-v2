@@ -18,3 +18,6 @@ Noto Sans substitui Cinzel e Alegreya no tema compartilhado, com pesos 400/500/6
 
 ## Geometric frame refinement — V2-UI-R01.3
 Approved direction: simple SVG source textures, no AI-generated textures. Native StyleBoxTexture nine-slice, 12 px button margins and 14 px panel margins. Panel centers transparent; backgrounds independent. Selected and locked variations separate from momentary pressed and disabled. Noto Sans unchanged. Runtime import and F6 visual acceptance pending; no App Shell advancement.
+
+## 2026-12-19 — R01.3: refinamento de controles
+Refinamento de componentes: popup do select com fundo sólido opaco; destaque de item sutil, sem reutilizar a moldura externa do select; indicador de seleção dedicado. Abas NavTab com SVGs próprios, chanfros superiores, base reta, destaque dourado superior no estado ativo e altura alvo de 44 px. Commit das abas: 1d66bfea. A conexão com o painel de conteúdo fica para o App Shell. Validação visual da última revisão e aceite integral de R01.3 pendentes; não avançar R01.4.

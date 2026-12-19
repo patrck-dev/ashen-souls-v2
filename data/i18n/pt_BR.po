@@ -353,3 +353,45 @@ msgstr "Custo: %d Ashes"
 
 msgid "GM_REWARD"
 msgstr "Recompensa em Ashes: %d"
+
+msgid "BX_TITLE"
+msgstr "Bestiário"
+
+msgid "BX_SUMMARY"
+msgstr "Descobertos: %d/%d   |   Dominados: %d   |   Abates: %d"
+
+msgid "BX_UNKNOWN"
+msgstr "Criatura desconhecida"
+
+msgid "BX_DISCOVER_HINT"
+msgstr "Derrote esta criatura para descobri-la."
+
+msgid "BX_KILLS"
+msgstr "Abates: %d"
+
+msgid "BX_LEVEL"
+msgstr "Nível da espécie: %d"
+
+msgid "BX_MASTERY"
+msgstr "Progressão de domínio"
+
+msgid "BX_ATTACK"
+msgstr "Ataque dos heróis"
+
+msgid "BX_TOWER_ATTACK"
+msgstr "Ataque da torre"
+
+msgid "BX_TOWER_HP"
+msgstr "HP da torre"
+
+msgid "BX_STUDIED"
+msgstr "Estudado"
+
+msgid "BX_HUNTED"
+msgstr "Caçado"
+
+msgid "BX_MASTERED"
+msgstr "Dominado"
+
+msgid "BX_BONUS"
+msgstr "Bônus acumulado: +%.1f%%"

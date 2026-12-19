@@ -944,3 +944,60 @@ msgstr "Werewolf"
 
 msgid "BX_PENDING"
 msgstr "Permanent bonus pending"
+
+msgid "UI_LAB_TITLE"
+msgstr "Design System"
+
+msgid "UI_LAB_INTRO"
+msgstr "Native components • isolated preview"
+
+msgid "UI_LAB_CONTINUE"
+msgstr "Continue"
+
+msgid "UI_LAB_SECONDARY"
+msgstr "Back"
+
+msgid "UI_LAB_SELECTED"
+msgstr "Selected"
+
+msgid "UI_LAB_LOCKED"
+msgstr "Locked"
+
+msgid "UI_LAB_TOOLTIP"
+msgstr "Interaction preview"
+
+msgid "UI_LAB_WORLD"
+msgstr "World"
+
+msgid "UI_LAB_HEROES"
+msgstr "Heroes"
+
+msgid "UI_LAB_MASTERY"
+msgstr "Mastery"
+
+msgid "UI_LAB_RELICS"
+msgstr "Relics"
+
+msgid "UI_LAB_RANK"
+msgstr "Mastery Rank — 8 / 15"
+
+msgid "UI_LAB_ATTACK"
+msgstr "Attack Power"
+
+msgid "UI_LAB_ATTACK_BODY"
+msgstr "Current bonus: +6%"
+
+msgid "UI_LAB_REQUIREMENTS"
+msgstr "Requirements"
+
+msgid "UI_LAB_REQUIREMENTS_BODY"
+msgstr "Rank required: Elite"
+
+msgid "UI_LAB_ALL"
+msgstr "All"
+
+msgid "UI_LAB_LONG"
+msgstr "Long text preview: permanent progression and equipment requirements must remain readable at the smallest supported resolution."
+
+msgid "UI_LAB_FOOTER"
+msgstr "Preview only — no gameplay or save changes."

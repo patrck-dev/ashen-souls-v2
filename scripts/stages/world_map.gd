@@ -63,7 +63,7 @@ func _ready() -> void:
 		if completed.has(entry["id"]):
 			button.text = "✓"
 			button.tooltip_text += " · " + tr("MAP_COMPLETE")
-		if entry["stage"] == null:
+		if entry.has("boss_id"):
 			button.disabled = false
 			button.text = "×"
 			button.tooltip_text = "Varkhan · " + tr("MAP_BOSS_GATE") % [BossCatalog.definition(entry["boss_id"])["minimum_max_energy"], permanent_max_energy]
@@ -91,14 +91,14 @@ func _inspect(index: int) -> void:
 	var entry: Dictionary = Nodes[index]
 	if detail != null:
 		detail.text = tr(entry["title"]) + "\n\n"
-		if entry["stage"] == null:
+		if entry.has("boss_id"):
 			detail.text += "Varkhan\n" + tr("MAP_BOSS_GATE") % [BossCatalog.definition(entry["boss_id"])["minimum_max_energy"], permanent_max_energy]
 		else:
 			detail.text += tr("HERO_KNIGHT_NAME") + "\n" + tr("SLICE_RULES")
 			if completed.has(entry["id"]):
 				detail.text += "\n\n" + tr("MAP_COMPLETE")
 	if enter != null:
-		enter.disabled = entry["stage"] == null
+		enter.disabled = not _can_enter(entry)
 
 func confirm_selection() -> void:
 	_select(selected_index)
@@ -107,8 +107,20 @@ func _select(index: int) -> void:
 	if not visible_nodes.has(index):
 		return
 	var entry: Dictionary = Nodes[index]
-	if entry["stage"] != null:
+	if not _can_enter(entry):
+		return
+	if entry.has("boss_id"):
+		var boss_stage := PathB.duplicate() as StageDefinition
+		boss_stage.id = &"boss_varkhan"
+		boss_stage.boss_id = &"varkhan"
+		stage_selected.emit(boss_stage, "Varkhan")
+	else:
 		stage_selected.emit(entry["stage"], entry["title"])
+
+func _can_enter(entry: Dictionary) -> bool:
+	if entry.has("boss_id"):
+		return permanent_max_energy >= int(BossCatalog.definition(entry["boss_id"])["minimum_max_energy"])
+	return entry["stage"] != null
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#101214"))

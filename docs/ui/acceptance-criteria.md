@@ -59,3 +59,6 @@ R03.2 revisão: Cavaleiro inicial no topo, demais classes ordenadas pelo nome lo
 
 ## Collection — Modal compacto
 R03.1 correção pontual: detalhe de carta usa Window sem decoração, exclusiva, com wrap_controls desativado, painel ModalPanel opaco, overlay escuro em CanvasLayer, largura base 560 e altura calculada pelo conteúdo (mínimo 260), fechamento por botão ou Esc. R03.2 permanece em revisão. Validação visual local pendente.
+
+## Collection — Modal interno
+Collection: substituído Window por CanvasLayer + CenterContainer e ModalPanel com altura natural, largura mínima 560, overlay 72%, foco restrito ao botão Fechar e restauração ao fechar. Corrige abordagem anterior que produziu janela cortada. Validação visual pendente.

@@ -13,6 +13,8 @@ var _class_buttons: Array[Button] = []
 var _class_index := -1
 var _grid: GridContainer
 var _detail: AcceptDialog
+var _card_modal: CanvasLayer
+var _previous_focus: Control
 var _discovery_filter: OptionButton
 var _cost_filter: OptionButton
 var _type_filter: OptionButton
@@ -200,33 +202,36 @@ func _show_detail(card: BattleCard) -> void:
 	_detail.popup_centered(Vector2i(480, 260))
 
 func _show_refined_detail(card: BattleCard) -> void:
-	var popup := Window.new()
-	popup.borderless = true
-	popup.unresizable = true
-	popup.transient = true
-	popup.exclusive = true
-	popup.wrap_controls = false
-	popup.theme = preload("res://resources/ui/ashen_theme.tres")
-	var layer := CanvasLayer.new()
-	layer.layer = 90
-	add_child(layer)
+	if is_instance_valid(_card_modal):
+		return
+	_previous_focus = get_viewport().gui_get_focus_owner()
+	_card_modal = CanvasLayer.new()
+	_card_modal.layer = 90
+	add_child(_card_modal)
 	var shade := ColorRect.new()
 	shade.color = Color(0, 0, 0, 0.72)
-	layer.add_child(shade)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	_card_modal.add_child(shade)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(popup)
+	var center := CenterContainer.new()
+	shade.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var panel := PanelContainer.new()
+	panel.theme = preload("res://resources/ui/ashen_theme.tres")
 	panel.theme_type_variation = &"ModalPanel"
-	popup.add_child(panel)
-	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	panel.custom_minimum_size.x = 560
+	center.add_child(panel)
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 12)
+	body.add_theme_constant_override("separation", 16)
 	panel.add_child(body)
 	var title := Label.new()
 	title.text = card.display_title()
 	title.add_theme_font_size_override("font_size", 20)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(title)
 	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
 	body.add_child(row)
 	var preview := View.new()
 	row.add_child(preview)
@@ -234,11 +239,14 @@ func _show_refined_detail(card: BattleCard) -> void:
 	preview.set_card(card)
 	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	preview.focus_mode = Control.FOCUS_NONE
+	preview.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	var info := VBoxContainer.new()
+	info.custom_minimum_size.x = 300
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.add_theme_constant_override("separation", 10)
 	row.add_child(info)
 	var details := Label.new()
-	details.text = "%s · %s\n%s\n\n%s" % [tr(HeroConfig.name_key(card.hero_id)), tr("THEME_RANK") % Ranks[card.rank - 1], tr("CARD_ENERGY_COST") % card.cost, tr("THEME_OFFENSE") if card.is_offensive() else tr("THEME_SUPPORT")]
+	details.text = "%s · %s\n%s\n%s" % [tr(HeroConfig.name_key(card.hero_id)), tr("THEME_RANK") % Ranks[card.rank - 1], tr("CARD_ENERGY_COST") % card.cost, tr("THEME_OFFENSE") if card.is_offensive() else tr("THEME_SUPPORT")]
 	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_child(details)
 	var description := Label.new()
@@ -248,16 +256,28 @@ func _show_refined_detail(card: BattleCard) -> void:
 	var close := Button.new()
 	close.text = tr("COL_CLOSE")
 	close.size_flags_horizontal = Control.SIZE_SHRINK_END
-	var dismiss := func() -> void:
-		popup.hide()
-		layer.queue_free()
-		popup.queue_free()
-	close.pressed.connect(dismiss)
-	popup.close_requested.connect(dismiss)
-	popup.window_input.connect(func(event: InputEvent) -> void:
-		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
-			dismiss.call())
+	close.pressed.connect(_close_card_modal)
 	body.add_child(close)
-	popup.size = Vector2i(560, 320)
-	panel.size = Vector2(popup.size)
-	popup.popup_centered(Vector2i(560, maxi(260, ceili(panel.get_combined_minimum_size().y))))
+	close.focus_neighbor_left = NodePath(".")
+	close.focus_neighbor_right = NodePath(".")
+	close.focus_neighbor_top = NodePath(".")
+	close.focus_neighbor_bottom = NodePath(".")
+	close.focus_next = NodePath(".")
+	close.focus_previous = NodePath(".")
+	close.grab_focus()
+
+
+func _input(event: InputEvent) -> void:
+	if is_instance_valid(_card_modal) and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		_close_card_modal()
+
+
+func _close_card_modal() -> void:
+	if not is_instance_valid(_card_modal):
+		return
+	_card_modal.queue_free()
+	_card_modal = null
+	if is_instance_valid(_previous_focus):
+		_previous_focus.grab_focus()
+	_previous_focus = null

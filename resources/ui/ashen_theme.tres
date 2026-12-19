@@ -1,6 +1,18 @@
-[gd_resource type="Theme" load_steps=14 format=3]
+[gd_resource type="Theme" load_steps=30 format=3]
 
 [ext_resource type="FontFile" path="res://assets/runtime/ui/fonts/NotoSans.ttf" id="1"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/normal.svg" id="frame_normal"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/hover.svg" id="frame_hover"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/pressed.svg" id="frame_pressed"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/selected.svg" id="frame_selected"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/disabled.svg" id="frame_disabled"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/locked.svg" id="frame_locked"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/primary.svg" id="frame_primary"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/panel.svg" id="frame_panel"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/detail.svg" id="frame_detail"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/listing.svg" id="frame_listing"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/modal.svg" id="frame_modal"]
+
 [sub_resource type="FontVariation" id="Medium"]
 base_font = ExtResource("1")
 variation_opentype = {2003265652: 500}
@@ -13,69 +25,49 @@ variation_opentype = {2003265652: 600}
 base_font = ExtResource("1")
 variation_opentype = {2003265652: 700}
 
-[sub_resource type="StyleBoxFlat" id="normal"]
-bg_color = Color(0.09804, 0.10588, 0.11373, 1)
-border_color = Color(0.47451, 0.38824, 0.27451, 1)
-border_width_left = 1
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("frame_normal")
+texture_margin_left = 12.0
 content_margin_left = 12.0
-border_width_top = 1
+texture_margin_top = 12.0
 content_margin_top = 6.0
-border_width_right = 1
+texture_margin_right = 12.0
 content_margin_right = 12.0
-border_width_bottom = 1
+texture_margin_bottom = 12.0
 content_margin_bottom = 6.0
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_left = 3
-corner_radius_bottom_right = 3
 
-[sub_resource type="StyleBoxFlat" id="hover"]
-bg_color = Color(0.18824, 0.16078, 0.12157, 1)
-border_color = Color(0.84314, 0.71765, 0.47843, 1)
-border_width_left = 1
+[sub_resource type="StyleBoxTexture" id="hover"]
+texture = ExtResource("frame_hover")
+texture_margin_left = 12.0
 content_margin_left = 12.0
-border_width_top = 1
+texture_margin_top = 12.0
 content_margin_top = 6.0
-border_width_right = 1
+texture_margin_right = 12.0
 content_margin_right = 12.0
-border_width_bottom = 1
+texture_margin_bottom = 12.0
 content_margin_bottom = 6.0
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_left = 3
-corner_radius_bottom_right = 3
 
-[sub_resource type="StyleBoxFlat" id="pressed"]
-bg_color = Color(0.26667, 0.21569, 0.14510, 1)
-border_color = Color(0.84314, 0.71765, 0.47843, 1)
-border_width_left = 1
+[sub_resource type="StyleBoxTexture" id="pressed"]
+texture = ExtResource("frame_pressed")
+texture_margin_left = 12.0
 content_margin_left = 12.0
-border_width_top = 1
+texture_margin_top = 12.0
 content_margin_top = 6.0
-border_width_right = 1
+texture_margin_right = 12.0
 content_margin_right = 12.0
-border_width_bottom = 1
+texture_margin_bottom = 12.0
 content_margin_bottom = 6.0
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_left = 3
-corner_radius_bottom_right = 3
 
-[sub_resource type="StyleBoxFlat" id="disabled"]
-bg_color = Color(0.07843, 0.08627, 0.09412, 1)
-border_color = Color(0.23529, 0.22353, 0.20392, 1)
-border_width_left = 1
+[sub_resource type="StyleBoxTexture" id="disabled"]
+texture = ExtResource("frame_disabled")
+texture_margin_left = 12.0
 content_margin_left = 12.0
-border_width_top = 1
+texture_margin_top = 12.0
 content_margin_top = 6.0
-border_width_right = 1
+texture_margin_right = 12.0
 content_margin_right = 12.0
-border_width_bottom = 1
+texture_margin_bottom = 12.0
 content_margin_bottom = 6.0
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_left = 3
-corner_radius_bottom_right = 3
 
 [sub_resource type="StyleBoxFlat" id="focus"]
 bg_color = Color(0.09804, 0.10588, 0.11373, 1)
@@ -94,21 +86,17 @@ corner_radius_bottom_left = 3
 corner_radius_bottom_right = 3
 draw_center = false
 
-[sub_resource type="StyleBoxFlat" id="panel"]
-bg_color = Color(0.07843, 0.08627, 0.09412, 1)
-border_color = Color(0.47451, 0.38824, 0.27451, 1)
-border_width_left = 1
-content_margin_left = 12.0
-border_width_top = 1
-content_margin_top = 6.0
-border_width_right = 1
-content_margin_right = 12.0
-border_width_bottom = 1
-content_margin_bottom = 6.0
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_left = 3
-corner_radius_bottom_right = 3
+[sub_resource type="StyleBoxTexture" id="panel"]
+texture = ExtResource("frame_panel")
+texture_margin_left = 14.0
+content_margin_left = 14.0
+texture_margin_top = 14.0
+content_margin_top = 12.0
+texture_margin_right = 14.0
+content_margin_right = 14.0
+texture_margin_bottom = 14.0
+content_margin_bottom = 12.0
+draw_center = false
 
 [sub_resource type="StyleBoxFlat" id="track"]
 bg_color = Color(0.06667, 0.07451, 0.08235, 1)
@@ -142,21 +130,74 @@ corner_radius_top_right = 3
 corner_radius_bottom_left = 3
 corner_radius_bottom_right = 3
 
-[sub_resource type="StyleBoxFlat" id="primary"]
-bg_color = Color(0.26667, 0.21569, 0.14510, 1)
-border_color = Color(0.54902, 0.44314, 0.27059, 1)
-border_width_left = 1
+[sub_resource type="StyleBoxTexture" id="primary"]
+texture = ExtResource("frame_primary")
+texture_margin_left = 12.0
 content_margin_left = 12.0
-border_width_top = 1
+texture_margin_top = 12.0
 content_margin_top = 6.0
-border_width_right = 1
+texture_margin_right = 12.0
 content_margin_right = 12.0
-border_width_bottom = 1
+texture_margin_bottom = 12.0
 content_margin_bottom = 6.0
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_left = 3
-corner_radius_bottom_right = 3
+
+[sub_resource type="StyleBoxTexture" id="selected"]
+texture = ExtResource("frame_selected")
+texture_margin_left = 12.0
+content_margin_left = 12.0
+texture_margin_top = 12.0
+content_margin_top = 6.0
+texture_margin_right = 12.0
+content_margin_right = 12.0
+texture_margin_bottom = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="locked"]
+texture = ExtResource("frame_locked")
+texture_margin_left = 12.0
+content_margin_left = 12.0
+texture_margin_top = 12.0
+content_margin_top = 6.0
+texture_margin_right = 12.0
+content_margin_right = 12.0
+texture_margin_bottom = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="detail"]
+texture = ExtResource("frame_detail")
+texture_margin_left = 14.0
+content_margin_left = 14.0
+texture_margin_top = 14.0
+content_margin_top = 12.0
+texture_margin_right = 14.0
+content_margin_right = 14.0
+texture_margin_bottom = 14.0
+content_margin_bottom = 12.0
+draw_center = false
+
+[sub_resource type="StyleBoxTexture" id="listing"]
+texture = ExtResource("frame_listing")
+texture_margin_left = 14.0
+content_margin_left = 14.0
+texture_margin_top = 14.0
+content_margin_top = 12.0
+texture_margin_right = 14.0
+content_margin_right = 14.0
+texture_margin_bottom = 14.0
+content_margin_bottom = 12.0
+draw_center = false
+
+[sub_resource type="StyleBoxTexture" id="modal"]
+texture = ExtResource("frame_modal")
+texture_margin_left = 14.0
+content_margin_left = 14.0
+texture_margin_top = 14.0
+content_margin_top = 12.0
+texture_margin_right = 14.0
+content_margin_right = 14.0
+texture_margin_bottom = 14.0
+content_margin_bottom = 12.0
+draw_center = false
 
 [resource]
 default_font = ExtResource("1")
@@ -213,13 +254,13 @@ Label/colors/font_color = Color(0.93333, 0.91373, 0.87451, 1)
 RichTextLabel/colors/default_color = Color(0.93333, 0.91373, 0.87451, 1)
 PanelContainer/styles/panel = SubResource("panel")
 SectionPanel/styles/panel = SubResource("panel")
-DetailPanel/styles/panel = SubResource("panel")
-PopupPanel/styles/panel = SubResource("panel")
-AcceptDialog/styles/panel = SubResource("panel")
+DetailPanel/styles/panel = SubResource("detail")
+PopupPanel/styles/panel = SubResource("modal")
+AcceptDialog/styles/panel = SubResource("modal")
 TooltipPanel/styles/panel = SubResource("panel")
 PopupMenu/styles/panel = SubResource("panel")
 PrimaryButton/styles/normal = SubResource("primary")
-NavTab/styles/pressed = SubResource("pressed")
+NavTab/styles/pressed = SubResource("selected")
 ProgressBar/styles/background = SubResource("track")
 ProgressBar/styles/fill = SubResource("fill")
 HScrollBar/styles/scroll = SubResource("track")
@@ -241,3 +282,12 @@ GridContainer/constants/v_separation = 12
 Button/fonts/font = SubResource("SemiBold")
 NavTab/fonts/font = SubResource("Medium")
 ResourceValue/fonts/font = SubResource("Bold")
+
+LockedButton/base_type = &"Button"
+LockedButton/styles/disabled = SubResource("locked")
+SelectedButton/base_type = &"Button"
+SelectedButton/styles/pressed = SubResource("selected")
+SelectedButton/styles/hover_pressed = SubResource("selected")
+NavTab/styles/hover_pressed = SubResource("selected")
+ListingPanel/base_type = &"PanelContainer"
+ListingPanel/styles/panel = SubResource("listing")

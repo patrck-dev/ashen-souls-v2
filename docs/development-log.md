@@ -171,3 +171,7 @@ Entrada canônica: https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/d
 
 ## 2026-12-19 — Eliminação de duplicatas documentais
 Removidos `ashen-souls/V2/development-plan.md` e `development-hub.html` do codex-game-studio (commits 5853d5f e 218d610). README, design.md e gdd.html apontam para o plano canônico em `ashen-souls-v2/docs/`. Documentos exclusivos preservados. Não manter espelhos operacionais. Sem alterações no runtime.
+
+
+### 2026-12-19 — V2-UI-R01.3 geometric frames
+SVG frame sources and native theme styles prepared; isolated lab updated for selected, locked and secondary panel. Runtime validation pending (F6). No gameplay or save changes.

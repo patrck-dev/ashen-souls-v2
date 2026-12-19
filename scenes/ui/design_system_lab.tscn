@@ -75,7 +75,7 @@ tooltip_text = "UI_LAB_TOOLTIP"
 
 [node name="Selected" type="Button" parent="Margin/Scroll/Content/Buttons"]
 layout_mode = 2
-theme_type_variation = &"SecondaryButton"
+theme_type_variation = &"SelectedButton"
 custom_minimum_size = Vector2(0, 44)
 size_flags_horizontal = 3
 text = "UI_LAB_SELECTED"
@@ -85,7 +85,7 @@ button_pressed = true
 
 [node name="Locked" type="Button" parent="Margin/Scroll/Content/Buttons"]
 layout_mode = 2
-theme_type_variation = &"SecondaryButton"
+theme_type_variation = &"LockedButton"
 custom_minimum_size = Vector2(0, 44)
 size_flags_horizontal = 3
 text = "UI_LAB_LOCKED"
@@ -167,6 +167,7 @@ autowrap_mode = 3
 
 [node name="Requirements" parent="Margin/Scroll/Content/Panels" instance=ExtResource("2")]
 layout_mode = 2
+theme_type_variation = &"DetailPanel"
 
 [node name="Content" parent="Margin/Scroll/Content/Panels/Requirements" index="0"]
 layout_mode = 2

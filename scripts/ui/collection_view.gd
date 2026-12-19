@@ -6,10 +6,9 @@ const Catalog := preload("res://scripts/cards/collection_catalog.gd")
 const Ledger := preload("res://scripts/stages/run_ledger.gd")
 var _completed: Dictionary = {}
 var _class_buttons: Array[Button] = []
-var _class_index := 9
-var _rank := 0
+var _class_index := -1
 var _grid: GridContainer
-var _detail: Label
+var _detail: AcceptDialog
 var _filter: OptionButton
 
 func _ready() -> void:
@@ -26,9 +25,9 @@ func _ready() -> void:
 	var heading := Label.new()
 	heading.text = tr("COL_CLASSES")
 	left.add_child(heading)
-	for i in Classes.size():
+	for i in range(-1, Classes.size()):
 		var button := Button.new()
-		button.text = tr(HeroConfig.name_key(StringName(Classes[i])))
+		button.text = tr("COL_ALL") if i == -1 else "%s   %d/5" % [tr(HeroConfig.name_key(StringName(Classes[i]))), Catalog.unlocked_rank(Classes[i], _completed)]
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.toggle_mode = true
 		_class_buttons.append(button)
@@ -50,22 +49,21 @@ func _ready() -> void:
 	count.text = tr("COL_COUNT") % [total, 70]
 	center.add_child(count)
 	_grid = GridContainer.new()
-	_grid.columns = 3
+	_grid.columns = 5
 	_grid.add_theme_constant_override("h_separation", 12)
 	_grid.add_theme_constant_override("v_separation", 12)
-	center.add_child(_grid)
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size.x = 280
-	add_child(panel)
-	_detail = Label.new()
-	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_detail.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	panel.add_child(_detail)
+	var gallery := ScrollContainer.new()
+	gallery.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gallery.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	center.add_child(gallery)
+	gallery.add_child(_grid)
+	_detail = AcceptDialog.new()
+	_detail.title = tr("COL_TITLE")
+	add_child(_detail)
 	_refresh()
 
 func _select_class(index: int) -> void:
 	_class_index = index
-	_rank = 0
 	_refresh()
 
 func _filter_changed(_index: int) -> void:
@@ -75,35 +73,37 @@ func _refresh() -> void:
 	for child in _grid.get_children():
 		_grid.remove_child(child)
 		child.queue_free()
-	var limit := Catalog.unlocked_rank(Classes[_class_index], _completed)
 	for i in _class_buttons.size():
-		_class_buttons[i].set_pressed_no_signal(i == _class_index)
-	if _filter.selected == 1 and _rank >= limit:
-		_rank = 0
-	elif _filter.selected == 2 and _rank < limit:
-		_rank = limit
-	for i in Ranks.size():
-		if (_filter.selected == 1 and i >= limit) or (_filter.selected == 2 and i < limit):
+		_class_buttons[i].set_pressed_no_signal(i == _class_index + 1)
+	for hero_index in Classes.size():
+		if _class_index >= 0 and hero_index != _class_index:
 			continue
-		var button := Button.new()
-		button.custom_minimum_size = Vector2(140, 150)
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.text = Ranks[i] + "\n" + tr("COL_UNLOCKED" if i < limit else "COL_LOCKED")
-		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		button.toggle_mode = true
-		button.button_pressed = i == _rank
-		button.pressed.connect(_select_rank.bind(i))
-		_grid.add_child(button)
-	_show_detail()
+		var hero_id: String = Classes[hero_index]
+		var limit := Catalog.unlocked_rank(hero_id, _completed)
+		for i in Ranks.size():
+			if (_filter.selected == 1 and i >= limit) or (_filter.selected == 2 and i < limit):
+				continue
+			var button := Button.new()
+			button.custom_minimum_size = Vector2(128, 188)
+			button.add_theme_font_size_override("font_size", 14)
+			var card := Catalog.definition(hero_id, i + 1)
+			if i >= limit:
+				button.text = "?\n\n" + tr("COL_LOCKED")
+			elif card != null:
+				button.text = str(card.cost) + "\n\n◇\n\n" + card.display_title()
+			else:
+				button.text = "◇\n\n" + tr(HeroConfig.name_key(StringName(hero_id))) + " " + Ranks[i]
+			button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			button.pressed.connect(_show_detail.bind(hero_index, i))
+			_grid.add_child(button)
 
-func _select_rank(index: int) -> void:
-	_rank = index
-	_refresh()
-
-func _show_detail() -> void:
-	_detail.text = tr(HeroConfig.name_key(StringName(Classes[_class_index]))) + " · " + Ranks[_rank] + "\n\n"
-	_detail.text += tr("COL_UNLOCKED" if _rank < Catalog.unlocked_rank(Classes[_class_index], _completed) else "COL_LOCKED") + "\n\n"
-	_detail.text += tr("COL_PENDING")
-	var card := Catalog.definition(Classes[_class_index], _rank + 1)
-	if card != null and _rank < Catalog.unlocked_rank(Classes[_class_index], _completed):
-		_detail.text = card.display_title() + "\n\n" + tr(card.description_key) + "\n\n" + tr("COL_REFERENCE")
+func _show_detail(hero_index: int, rank: int) -> void:
+	var hero_id: String = Classes[hero_index]
+	var unlocked := rank < Catalog.unlocked_rank(hero_id, _completed)
+	if not unlocked:
+		return
+	var card := Catalog.definition(hero_id, rank + 1)
+	_detail.dialog_text = tr(HeroConfig.name_key(StringName(hero_id))) + " · " + Ranks[rank] + "\n\n" + tr("COL_PENDING")
+	if card != null:
+		_detail.dialog_text = card.display_title() + "\n\n" + tr(card.description_key) + "\n\n" + tr("COL_REFERENCE")
+	_detail.popup_centered(Vector2i(480, 260))

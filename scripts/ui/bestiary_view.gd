@@ -50,7 +50,7 @@ func _ready() -> void:
 		button.text = tr("SLICE_ENEMY_" + String(species.id).to_upper()) if count > 0 else "?"
 		button.toggle_mode = true
 		if refined_visual:
-			button.theme_type_variation = &"Button"
+			button.theme_type_variation = &"RosterRow"
 			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			button.custom_minimum_size.y = 32
 		button.pressed.connect(_select.bind(i))

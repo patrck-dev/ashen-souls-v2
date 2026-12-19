@@ -212,3 +212,27 @@ msgstr "Select a discovered stage."
 
 msgid "MAP_PREPARE"
 msgstr "Prepare battle"
+
+msgid "COL_TITLE"
+msgstr "Collection"
+
+msgid "COL_CLASSES"
+msgstr "Hero classes"
+
+msgid "COL_ALL"
+msgstr "All slots"
+
+msgid "COL_UNLOCKED"
+msgstr "Unlocked"
+
+msgid "COL_LOCKED"
+msgstr "Locked"
+
+msgid "COL_COUNT"
+msgstr "%d / %d slots unlocked"
+
+msgid "COL_PENDING"
+msgstr "Reserved slot. Card definition and effect pending."
+
+msgid "COL_REFERENCE"
+msgstr "Playable reference effect from the existing test loadout; thematic assignment provisional."

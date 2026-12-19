@@ -5,6 +5,7 @@ signal completed(result: Dictionary)
 const CollectionCatalog := preload("res://scripts/cards/collection_catalog.gd")
 const Ledger := preload("res://scripts/stages/run_ledger.gd")
 
+const BestiaryStore := preload("res://scripts/stages/bestiary.gd")
 const GlobalMasteryStore := preload("res://scripts/stages/global_mastery.gd")
 const HeroMasteryStore := preload("res://scripts/stages/hero_mastery.gd")
 var _mastery_snapshot: Dictionary = {}
@@ -22,6 +23,10 @@ func _ready() -> void:
 	loadout.essence_per_energy = global_state["essence"]
 	global_tower_hp_multiplier = global_state["hp"]
 	global_tower_attack_multiplier = global_state["attack"]
+	var bestiary_bonuses: Dictionary = BestiaryStore.snapshot()["bonuses"]
+	bestiary_hero_attack_bonus = float(bestiary_bonuses["attack"])
+	global_tower_hp_multiplier *= 1.0 + float(bestiary_bonuses["tower_hp"])
+	global_tower_attack_multiplier *= 1.0 + float(bestiary_bonuses["tower_attack"])
 	loadout.pool = CollectionCatalog.eligible("knight", "knight", Ledger.totals()["completed"], loadout.energy_limit)
 	loadout.initial_hand = loadout.pool.slice(0, 2)
 	super()

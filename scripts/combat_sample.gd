@@ -5,6 +5,8 @@ const Skeleton: HeroConfig = preload("res://data/summons/necro_skeleton.tres")
 
 var _hero: BattleHero
 var _actors: Array[BattleHero] = []
+var global_tower_hp_multiplier := 1.0
+var global_tower_attack_multiplier := 1.0
 var _tower_health: CombatHealth
 var _dragging_hero: BattleHero
 var _area: HeroActionArea
@@ -25,7 +27,7 @@ func _ready() -> void:
 	_hero = _create_actor(Knight, 1, starting_point)
 	hero = _hero.visual
 	_tower_health = CombatHealth.new()
-	_tower_health.maximum = 100.0
+	_tower_health.maximum = 100.0 * global_tower_hp_multiplier
 	tower.add_child(_tower_health)
 	_tower_health.depleted.connect(_tower_died)
 	_tower_health.changed.connect(_hero_health_changed)
@@ -140,7 +142,7 @@ func _tower_attack() -> void:
 		return
 	var shot := CombatProjectile.new()
 	shot.target = target
-	shot.damage = 2.0
+	shot.damage = 2.0 * global_tower_attack_multiplier
 	shot.speed = 300.0
 	projectiles.add_child(shot)
 	shot.global_position = tower.position + Vector2(0, -77)

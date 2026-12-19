@@ -144,3 +144,6 @@ Placeholder informativo localizado em Heroes para todas as classes; sem lógica 
 
 ### V2-12.4B — Bestiary Mastery
 Distribuição provisória: 10 espécies por atributo (ataque de herói, ataque da torre, HP da torre). Três originais mantêm 0,5/1/2%; 27 novas recebem 0,25/0,5/1%, não cumulativos entre ranks da mesma espécie. Máximo de 11% por atributo. Limiares sequenciais 100/250/500 preservados. UI usa a mesma função de bônus do snapshot. Validação Godot pendente; ajuste final na V2-12.9.
+
+## V2-UI-R01.1 — Prioridade de refinamento pré-batalha
+Especificação em docs/ui/; aguarda aceite antes da importação/implementação. Expansão mundial posterior à consolidação das fases iniciais; gameplay das fases adiado até refinamento UI. Ultimates pendentes. Nenhuma mudança runtime.

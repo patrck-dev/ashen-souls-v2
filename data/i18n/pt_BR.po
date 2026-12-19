@@ -305,3 +305,21 @@ msgstr "Melhoria salva"
 
 msgid "MASTERY_ERROR"
 msgstr "Compra indisponível ou falha ao salvar"
+
+msgid "UI_SPEED"
+msgstr "Velocidade de ataque"
+
+msgid "UI_RANGE"
+msgstr "Alcance"
+
+msgid "UI_RECOVERY"
+msgstr "Recarga de habilidade"
+
+msgid "UI_POWER"
+msgstr "Poder de habilidade"
+
+msgid "UI_PENDING"
+msgstr "Pendente"
+
+msgid "UI_MAP_LEGEND"
+msgstr "○ Disponível    ✓ Concluída    × Portal do chefe"

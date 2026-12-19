@@ -94,11 +94,12 @@ disabled = true
 
 [node name="Nav" type="HBoxContainer" parent="Margin/Scroll/Content"]
 layout_mode = 2
+theme_override_constants/separation = 2
 
 [node name="Tab0" type="Button" parent="Margin/Scroll/Content/Nav"]
 layout_mode = 2
 theme_type_variation = &"NavTab"
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(0, 44)
 size_flags_horizontal = 3
 toggle_mode = true
 button_group = SubResource("NavGroup")
@@ -108,7 +109,7 @@ text = "UI_LAB_WORLD"
 [node name="Tab1" type="Button" parent="Margin/Scroll/Content/Nav"]
 layout_mode = 2
 theme_type_variation = &"NavTab"
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(0, 44)
 size_flags_horizontal = 3
 toggle_mode = true
 button_group = SubResource("NavGroup")
@@ -118,7 +119,7 @@ text = "UI_LAB_HEROES"
 [node name="Tab2" type="Button" parent="Margin/Scroll/Content/Nav"]
 layout_mode = 2
 theme_type_variation = &"NavTab"
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(0, 44)
 size_flags_horizontal = 3
 toggle_mode = true
 button_group = SubResource("NavGroup")
@@ -128,7 +129,7 @@ text = "UI_LAB_MASTERY"
 [node name="Tab3" type="Button" parent="Margin/Scroll/Content/Nav"]
 layout_mode = 2
 theme_type_variation = &"NavTab"
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(0, 44)
 size_flags_horizontal = 3
 toggle_mode = true
 button_group = SubResource("NavGroup")

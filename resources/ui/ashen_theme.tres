@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=34 format=3]
+[gd_resource type="Theme" load_steps=42 format=3]
 
 [ext_resource type="FontFile" path="res://assets/runtime/ui/fonts/NotoSans.ttf" id="1"]
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/normal.svg" id="frame_normal"]
@@ -15,6 +15,11 @@
 
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/radio_selected.svg" id="radio_selected"]
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/radio_unselected.svg" id="radio_unselected"]
+
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/tab_normal.svg" id="tab_normal"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/tab_hover.svg" id="tab_hover"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/tab_active.svg" id="tab_active"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/tab_disabled.svg" id="tab_disabled"]
 
 [sub_resource type="FontVariation" id="Medium"]
 base_font = ExtResource("1")
@@ -226,6 +231,50 @@ content_margin_right = 12.0
 content_margin_top = 4.0
 content_margin_bottom = 4.0
 
+[sub_resource type="StyleBoxTexture" id="tab_normal"]
+texture = ExtResource("tab_normal")
+texture_margin_left = 12.0
+texture_margin_right = 12.0
+texture_margin_top = 12.0
+texture_margin_bottom = 4.0
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="tab_hover"]
+texture = ExtResource("tab_hover")
+texture_margin_left = 12.0
+texture_margin_right = 12.0
+texture_margin_top = 12.0
+texture_margin_bottom = 4.0
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="tab_active"]
+texture = ExtResource("tab_active")
+texture_margin_left = 12.0
+texture_margin_right = 12.0
+texture_margin_top = 12.0
+texture_margin_bottom = 4.0
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="tab_disabled"]
+texture = ExtResource("tab_disabled")
+texture_margin_left = 12.0
+texture_margin_right = 12.0
+texture_margin_top = 12.0
+texture_margin_bottom = 4.0
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
 [resource]
 default_font = ExtResource("1")
 default_font_size = 16
@@ -287,7 +336,7 @@ AcceptDialog/styles/panel = SubResource("modal")
 TooltipPanel/styles/panel = SubResource("panel")
 PopupMenu/styles/panel = SubResource("popup_solid")
 PrimaryButton/styles/normal = SubResource("primary")
-NavTab/styles/pressed = SubResource("selected")
+NavTab/styles/pressed = SubResource("tab_active")
 ProgressBar/styles/background = SubResource("track")
 ProgressBar/styles/fill = SubResource("fill")
 HScrollBar/styles/scroll = SubResource("track")
@@ -315,8 +364,11 @@ LockedButton/styles/disabled = SubResource("locked")
 SelectedButton/base_type = &"Button"
 SelectedButton/styles/pressed = SubResource("selected")
 SelectedButton/styles/hover_pressed = SubResource("selected")
-NavTab/styles/hover_pressed = SubResource("selected")
+NavTab/styles/hover_pressed = SubResource("tab_active")
 ListingPanel/base_type = &"PanelContainer"
 ListingPanel/styles/panel = SubResource("listing")
 PopupMenu/icons/radio_checked = ExtResource("radio_selected")
 PopupMenu/icons/radio_unchecked = ExtResource("radio_unselected")
+NavTab/styles/normal = SubResource("tab_normal")
+NavTab/styles/hover = SubResource("tab_hover")
+NavTab/styles/disabled = SubResource("tab_disabled")

@@ -264,10 +264,15 @@ func _show_refined_detail(card: BattleCard) -> void:
 	close.focus_neighbor_bottom = NodePath(".")
 	close.focus_next = NodePath(".")
 	close.focus_previous = NodePath(".")
-	close.grab_focus()
+	close.focus_mode = Control.FOCUS_NONE
+	if is_instance_valid(_previous_focus):
+		_previous_focus.release_focus()
 
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(_card_modal) and event is InputEventKey and event.keycode != KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		return
 	if is_instance_valid(_card_modal) and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 		get_viewport().set_input_as_handled()
 		_close_card_modal()

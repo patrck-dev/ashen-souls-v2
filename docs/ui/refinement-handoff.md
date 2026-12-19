@@ -65,3 +65,6 @@ R02.2: preparação convertida em modal sobre World Map existente, com overlay e
 
 ## R02.2 — Modal opaco
 R02.2: corrigida transparência do modal de preparação. ModalPanel reutiliza moldura modal.svg com preenchimento opaco #191B1D e draw_center=true; PopupPanel e AcceptDialog também recebem a superfície opaca compartilhada. Overlay externo mantém alpha 0.72; painéis internos inalterados. Validação visual F5 pendente.
+
+## R02.3 — Gate integrado
+R02.2: aceite visual explícito do desenvolvedor em 2026-12-19, após correção do fundo opaco (f3da41f). R02.3 autorizada: validação integrada local pendente. Não iniciar R03 antes do gate técnico e aceite. Arte final, expansão da constelação e escala global permanecem fora deste gate.

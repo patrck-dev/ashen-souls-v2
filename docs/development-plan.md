@@ -2,7 +2,7 @@
 
 **Hub documental V2:** https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/V2 — [GDD](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/gdd.html), [Design técnico](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md), [Telas](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html) e [Guided Experience](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/guided-experience.html). O plano neste repositório é o espelho operacional da cópia central V2; manter conteúdo sincronizado em futuras mudanças.
 
-**Status atual:** V2-UI-R01.5 validada tecnicamente na `main` local e disponível pelo F5. Aceite visual pendente. R02 aguarda autorização. [Relatório e matriz](reports/v2-ui-r01-5.md).
+**Status atual:** V2-UI-R02.3 autorizada; validação técnica integrada pendente. R02.2 aprovada visualmente. [Matriz](reports/v2-ui-r02-3.md).
 
 ## 1. Ambientes e fontes de verdade
 
@@ -174,3 +174,6 @@ R02.2: preparação convertida em modal sobre World Map existente, com overlay e
 
 ## R02.2 — Modal opaco
 R02.2: corrigida transparência do modal de preparação. ModalPanel reutiliza moldura modal.svg com preenchimento opaco #191B1D e draw_center=true; PopupPanel e AcceptDialog também recebem a superfície opaca compartilhada. Overlay externo mantém alpha 0.72; painéis internos inalterados. Validação visual F5 pendente.
+
+## R02.3 — Gate integrado
+R02.2: aceite visual explícito do desenvolvedor em 2026-12-19, após correção do fundo opaco (f3da41f). R02.3 autorizada: validação integrada local pendente. Não iniciar R03 antes do gate técnico e aceite. Arte final, expansão da constelação e escala global permanecem fora deste gate.

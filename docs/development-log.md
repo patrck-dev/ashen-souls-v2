@@ -61,3 +61,14 @@ Teste manual do desenvolvedor: Collection abriu, seleção de classe e slot IV v
 Localização validada pelo print do desenvolvedor. Catálogo central `collection_catalog.gd` deriva desbloqueios cumulativos Knight I–III das vitórias nas três fases existentes, inclusive registros anteriores, sem migração. Collection usa contagem e filtros derivados, seleção de classe persistente na tela e oculta detalhes bloqueados. Knight I–III reutilizam Cleave, Aid e Repair como associações provisórias; protagonista tem acesso temporário às três definições reais, sem desbloqueio permanente automático. Loadout duplicado por partida; demais classes e ranks IV–V permanecem placeholders até conteúdo correspondente. Recrutas ainda não possuem cartas temáticas implementadas. Sem execução local. Testar contagem 14–16, derrota sem desbloqueio, replay sem duplicação, filtros e uso das cartas existentes. Commits 67faa86, cd57ef6, 26d4a20. Gate V2-07 aguarda validação.
 
 Correção após F5: conflito de constante herdada `Catalog` em `vertical_slice_battle.gd`, renomeada para `CollectionCatalog` no commit `8eca485`. Reteste local pendente; nenhuma alteração de mecânica ou save.
+
+# V2-08 — Hero Mastery
+
+Implementação inicial de subset publicada; V2-07 teve continuidade autorizada após correção do parser. Não houve execução local.
+
+- Aba Heroes com 14 classes, saldo líquido de Hero Souls, pontos e ranks Awakened/Adept/Veteran (0/3/8).
+- Attack +2% e Vitality +4% por nível, cinco níveis, custos 10/20/35/55/80 conforme design. Compras sequenciais persistidas como registros imutáveis no ledger isolado, ID por classe/categoria/nível; saldo derivado das recompensas menos custos. Sem migração.
+- Snapshot por partida aplicado no spawn/recrutamento/revive via AttributeResolver; multiplicadores combinados com nível da partida. Cenas de teste mantêm mastery vazio. Sem alterações de cooldown ou summons.
+- Quatro categorias restantes, ranks Elite/Ascended e ultimates pendentes; subset deliberado. Sem concorrência multi-instância suportada. Recompensa atual de 1 Soul/vitória exige dez vitórias para primeira compra; não alterar economia sem aprovação.
+- Teste F5: abrir Heroes, verificar saldos por classe, compra bloqueada sem saldo, comprar com saldo legítimo, verificar débito e persistência após reiniciar; conferir HP/ataque antes/depois em mesma fase e nível, inclusive recruta/revive. Testes de idempotência e regressão ainda pendentes. Não modificar saves manualmente.
+- Gate: validar subset antes de V2-09. Commits de implementação até c4294b0.

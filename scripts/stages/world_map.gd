@@ -8,10 +8,10 @@ const First := preload("res://data/stages/first_stage.tres")
 const PathA := preload("res://data/stages/knight_path_a.tres")
 const PathB := preload("res://data/stages/knight_path_b.tres")
 const Nodes := [
-	{"id": "first_stage", "title": "MAP_FIRST", "point": Vector2(100, 240), "stage": First},
-	{"id": "knight_path_a", "title": "MAP_PATH_A", "point": Vector2(280, 125), "stage": PathA},
-	{"id": "knight_path_b", "title": "MAP_PATH_B", "point": Vector2(460, 240), "stage": PathB},
-	{"id": "boss_gate", "title": "MAP_BOSS", "point": Vector2(640, 125), "stage": null, "minimum_max_energy": 4}
+	{"id": "first_stage", "title": "MAP_FIRST", "point": Vector2(310, 270), "stage": First},
+	{"id": "knight_path_a", "title": "MAP_PATH_A", "point": Vector2(410, 190), "stage": PathA},
+	{"id": "knight_path_b", "title": "MAP_PATH_B", "point": Vector2(520, 120), "stage": PathB},
+	{"id": "boss_gate", "title": "MAP_BOSS", "point": Vector2(650, 65), "stage": null, "minimum_max_energy": 4}
 ]
 const Edges := [Vector2i(0, 1), Vector2i(1, 2), Vector2i(2, 3)]
 var completed: Dictionary = {}
@@ -23,7 +23,8 @@ var enter: Button
 var node_buttons: Dictionary = {}
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(740, 420)
+	custom_minimum_size = Vector2(650, 340)
+	resized.connect(_layout_nodes)
 	visible_nodes[0] = true
 	for edge in Edges:
 		if completed.has(Nodes[edge.x]["id"]):
@@ -68,7 +69,17 @@ func _ready() -> void:
 		button.pressed.connect(_inspect.bind(index))
 		add_child(button)
 		node_buttons[index] = button
+	_layout_nodes()
+
+func _layout_nodes() -> void:
+	for index in node_buttons:
+		var button: Button = node_buttons[index]
+		button.position = _point(index) - button.size * 0.5
 	queue_redraw()
+
+func _point(index: int) -> Vector2:
+	var point: Vector2 = Nodes[index]["point"]
+	return point * size / Vector2(740, 420)
 
 func _inspect(index: int) -> void:
 	if not visible_nodes.has(index):
@@ -99,10 +110,9 @@ func _select(index: int) -> void:
 		stage_selected.emit(entry["stage"], entry["title"])
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#171c24"))
-	for x in range(20, int(size.x), 40):
-		for y in range(20, int(size.y), 40):
-			draw_circle(Vector2(x, y), 1.0, Color("#303640"))
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#101214"))
+	for radius in [70.0, 140.0, 210.0]:
+		draw_arc(size * Vector2(0.42, 0.64), radius, 0.0, TAU, 96, Color("#292722"), 1.0, true)
 	for edge in Edges:
 		if visible_nodes.has(edge.x) and visible_nodes.has(edge.y):
-			draw_line(Nodes[edge.x]["point"], Nodes[edge.y]["point"], Color("#a68b58"), 2.0, true)
+			draw_line(_point(edge.x), _point(edge.y), Color("#a68b58"), 2.0, true)

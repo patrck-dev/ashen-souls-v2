@@ -236,3 +236,33 @@ msgstr "Reserved slot. Card definition and effect pending."
 
 msgid "COL_REFERENCE"
 msgstr "Playable reference effect from the existing test loadout; thematic assignment provisional."
+
+msgid "HERO_ALCHEMIST_NAME"
+msgstr "Alchemist"
+
+msgid "HERO_ARCHER_NAME"
+msgstr "Archer"
+
+msgid "HERO_ASSASSIN_NAME"
+msgstr "Assassin"
+
+msgid "HERO_BARBARIAN_NAME"
+msgstr "Barbarian"
+
+msgid "HERO_BARD_NAME"
+msgstr "Bard"
+
+msgid "HERO_CLERIC_NAME"
+msgstr "Cleric"
+
+msgid "HERO_DRUID_NAME"
+msgstr "Druid"
+
+msgid "HERO_FIREMAGE_NAME"
+msgstr "Fire Mage"
+
+msgid "HERO_MAGE_NAME"
+msgstr "Mage"
+
+msgid "HERO_PALADIN_NAME"
+msgstr "Paladin"

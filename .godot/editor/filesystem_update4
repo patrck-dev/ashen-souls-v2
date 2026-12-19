@@ -1,1 +1,12 @@
 res://scripts/ui/global_mastery_view.gd
+res://data/i18n/en.po
+res://data/i18n/pt_BR.po
+res://scripts/combat_sample.gd
+res://scripts/vertical_slice.gd
+res://scripts/vertical_slice_battle.gd
+res://scripts/combat/battle_hero.gd
+res://scripts/stages/bestiary.gd
+res://scripts/ui/bestiary_view.gd
+res://scripts/stages/boss_catalog.gd
+res://scripts/stages/global_mastery.gd
+res://scripts/stages/world_map.gd

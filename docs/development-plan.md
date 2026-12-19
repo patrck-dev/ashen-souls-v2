@@ -86,3 +86,6 @@ O desenvolvedor determinou preservar os nove chefes V1 e sua ordem de poder, em 
 
 ### V2-11 — Gates e capacidade de energia
 Distribuição aprovada: I Varkhan (4), II Ghorvak/Morghast (5), III Zyrax/Dolmorr (6), IV Nethrion/Aureth (7), V Thal'Zerath/Demon Lord (8). Catálogo registra profundidade e requisito. Global Mastery possui cinco compras sequenciais +1 energia, 20 Ashes cada (custo provisório estendido do nó inicial), total 100 Ashes; ID original preservado. Gate existente consulta Varkhan no catálogo, permanece não jogável. Demais nós de chefes, runtime, especiais, assets e relíquias pendentes. Sem execução Godot. Validar compras e layout antes de continuar. Commits 94ca999, fd7e4d7, 106e6be, 4135ada.
+
+### V2-11 — Escopo revisado pelo desenvolvedor
+Somente Varkhan será jogável nesta etapa, complementando as primeiras fases do World. Os outros oito chefes terão nós demonstrativos não jogáveis, sujeitos à revelação progressiva, preservando catálogo, hierarquia, profundidade e gates aprovados. Implementação de seus confrontos e mecânicas individuais fica para V2-12 Content Expansion. V2-11 mantém sistema de relíquias e primeira recompensa exclusiva. Não expandir o runtime dos demais chefes nesta etapa.

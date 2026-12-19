@@ -154,3 +154,7 @@ R01.1 aprovada. Quatro backgrounds originais importados com igualdade de Git blo
 - assets/runtime/ui/backgrounds/bestiary-background.png: 1672×941, PNG color type 2, blob c73b5ddce88e612c907552a8433136ca779dab6f
 - assets/runtime/ui/backgrounds/mastery-tree-background.png: 1672×941, PNG color type 2, blob d6f1f4e00d10df2bd53a1b0544e130a559320368
 - assets/runtime/ui/backgrounds/relics-background.png: 1672×941, PNG color type 2, blob d87e7b7a00f6423a6a3d5bef505612ca615cae2a
+
+
+## UI-R01.3 — Tema e componentes: primeira implementação
+Publicados tema nativo resources/ui/ashen_theme.tres, painel reutilizável scenes/ui/components/section_panel.tscn e cena isolada scenes/ui/design_system_lab.tscn, com chaves EN/PT-BR. Commits 81cac19 a 018c3d0. Tema aplicado apenas à cena de demonstração; project.godot e fluxo principal preservados. Variações de tema e estados são baseline visual, não acabamento aprovado. Seleção de navegação usa ButtonGroup. Nenhuma execução Godot realizada; parser, render, popup, foco, scroll, tradução e reutilização de cena precisam de validação local. Separadores, diálogo, estados específicos de bloqueio, transições e cobertura completa de componentes ainda requerem revisão. Abrir cena e executar F6, não F5; F5 continua iniciando o jogo existente. Conferir 1280×720, 1600×900, 1920×1080, EN/PT-BR. Não avançar R01.4 antes do aceite. Nenhum save ou gameplay alterado.

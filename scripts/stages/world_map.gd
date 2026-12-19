@@ -29,6 +29,8 @@ var visible_nodes: Dictionary = {}
 var permanent_max_energy := 3
 var selected_index := -1
 var detail: Label
+var stage_heading: Label
+var node_names: Dictionary = {}
 var enter: Button
 var node_buttons: Dictionary = {}
 
@@ -90,6 +92,14 @@ func _ready() -> void:
 		if refined_visual:
 			button.add_theme_font_size_override("font_size", 20)
 			button.add_theme_color_override("font_color", Color("#e5c68b"))
+			button.text = str(index + 1) if not boss else ("×" if not _can_enter(entry) else "+")
+			var name_label := Label.new()
+			name_label.text = tr(entry["title"]) + (" ✓" if done else "")
+			name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			name_label.add_theme_font_size_override("font_size", 13)
+			add_child(name_label)
+			node_names[index] = name_label
 		button.pressed.connect(_inspect.bind(index))
 		add_child(button)
 		node_buttons[index] = button
@@ -99,6 +109,10 @@ func _layout_nodes() -> void:
 	for index in node_buttons:
 		var button: Button = node_buttons[index]
 		button.position = _point(index) - button.size * 0.5
+		if node_names.has(index):
+			var name_label: Label = node_names[index]
+			name_label.size = Vector2(110, 24)
+			name_label.position = _point(index) + Vector2(-55, 34)
 	queue_redraw()
 
 func _point(index: int) -> Vector2:
@@ -117,7 +131,11 @@ func _inspect(index: int) -> void:
 		node_buttons[key].set_pressed_no_signal(key == index)
 	var entry: Dictionary = Nodes[index]
 	if detail != null:
-		detail.text = tr(entry["title"]) + "\n\n"
+		if stage_heading != null:
+			stage_heading.text = tr(entry["title"])
+			detail.text = ""
+		else:
+			detail.text = tr(entry["title"]) + "\n\n"
 		if entry.has("boss_id"):
 			detail.text += tr("MAP_BOSS_GATE") % [BossCatalog.definition(entry["boss_id"])["minimum_max_energy"], permanent_max_energy]
 		else:
@@ -164,14 +182,6 @@ func _draw() -> void:
 
 func _draw_refined() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#101416"))
-	var center := size * 0.5
-	var radius := minf(size.x, size.y) * 0.43
-	for i in range(1, 5):
-		draw_arc(center, radius * float(i) / 4.0, 0.0, TAU, 96, Color("#292b29"), 1.0, true)
-	for i in range(8):
-		var direction := Vector2.from_angle(float(i) * TAU / 8.0)
-		draw_line(center + direction * radius * 0.25, center + direction * radius, Color("#202522"), 1.0, true)
-	draw_rect(Rect2(Vector2(1, 1), size - Vector2(2, 2)), Color("#514332"), false, 1.0)
 	for edge in Edges:
 		if visible_nodes.has(edge.x) and visible_nodes.has(edge.y):
 			var color := Color("#bda16b") if completed.has(Nodes[edge.x]["id"]) and completed.has(Nodes[edge.y]["id"]) else Color("#66583e")

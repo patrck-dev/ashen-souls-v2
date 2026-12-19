@@ -54,12 +54,31 @@ func _show_map() -> void:
 	layout.add_theme_constant_override("separation", 16 if use_shell else 20)
 	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(layout)
-	layout.add_child(world)
+	if use_shell:
+		var map_column := VBoxContainer.new()
+		map_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		map_column.size_flags_stretch_ratio = 2.33
+		map_column.add_theme_constant_override("separation", 8)
+		layout.add_child(map_column)
+		var map_heading := Label.new()
+		map_heading.text = tr("MAP_TITLE")
+		map_heading.add_theme_font_size_override("font_size", 18)
+		map_column.add_child(map_heading)
+		world.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		map_column.add_child(world)
+		var map_legend := Label.new()
+		map_legend.text = tr("UI_MAP_LEGEND")
+		map_legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		map_column.add_child(map_legend)
+	else:
+		layout.add_child(world)
 	world.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.x = 320 if use_shell else 300
 	if use_shell:
 		panel.theme_type_variation = &"DetailPanel"
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		panel.size_flags_stretch_ratio = 1.0
 	layout.add_child(panel)
 	var details := VBoxContainer.new()
 	details.add_theme_constant_override("separation", 16)
@@ -68,6 +87,24 @@ func _show_map() -> void:
 	heading.text = tr("MAP_DETAILS")
 	heading.add_theme_font_size_override("font_size", 22 if use_shell else 24)
 	details.add_child(heading)
+	if use_shell:
+		heading.add_theme_font_size_override("font_size", 14)
+		world.stage_heading = Label.new()
+		world.stage_heading.add_theme_font_size_override("font_size", 24)
+		world.stage_heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		details.add_child(world.stage_heading)
+		var artwork := TextureRect.new()
+		artwork.name = "StageArtwork"
+		artwork.custom_minimum_size.y = 100
+		artwork.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		artwork.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		artwork.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var placeholder := ColorRect.new()
+		placeholder.color = Color("#242729")
+		placeholder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		placeholder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		artwork.add_child(placeholder)
+		details.add_child(artwork)
 	world.detail = Label.new()
 	world.detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	world.detail.text = tr("MAP_SELECT_HINT")
@@ -84,7 +121,10 @@ func _show_map() -> void:
 	world._inspect(0)
 	var legend := Label.new()
 	legend.text = tr("UI_MAP_LEGEND")
-	_content.add_child(legend)
+	if not use_shell:
+		_content.add_child(legend)
+	else:
+		legend.free()
 	_button("LAB_TITLE", _show_hero_lab)
 	if use_shell:
 		var world_tab := _screen.get_node("AppShell/Margins/Layout/Navigation/World") as Button

@@ -2,7 +2,7 @@
 
 **Hub documental V2:** https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/V2 — [GDD](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/gdd.html), [Design técnico](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md), [Telas](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html) e [Guided Experience](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/guided-experience.html). O plano neste repositório é o espelho operacional da cópia central V2; manter conteúdo sincronizado em futuras mudanças.
 
-**Status:** aprovado para planejamento; implementação ainda não iniciada neste documento. **Responsável pela execução local:** Codex. **Regra:** uma etapa por vez, com aceite explícito antes da próxima.
+**Status atual:** refinamento pré-batalha V2-UI-R01.3 em andamento; consultar o handoff e os registros cronológicos abaixo para os gates vigentes. **Responsável pela execução local:** Codex. **Regra:** uma etapa por vez, com aceite explícito antes da próxima.
 
 ## 1. Ambientes e fontes de verdade
 
@@ -135,3 +135,6 @@ Publicados tema nativo resources/ui/ashen_theme.tres, painel reutilizável scene
 
 ## UI-R01.3 — Tipografia internacional aprovada
 Noto Sans substitui Cinzel e Alegreya no tema compartilhado, com pesos 400/500/600/700 e hierarquia por tamanho. Fonte variável original de google/fonts, ofl/notosans/NotoSans[wdth,wght].ttf, blob 75575046c015ff623a848096a15779867ba71453, armazenada em assets/runtime/ui/fonts/NotoSans.ttf com NotoSans-OFL.txt. Licença OFL. Fontes legadas preservadas enquanto telas antigas ainda dependem delas. Cobertura base latina, grega e cirílica; famílias Noto complementares por idioma serão adicionadas sob demanda via fallback explícito, ainda não configurado. Não antecipar localização CJK/RTL. Validar importação, pesos, acentos, layout e F6 na Godot; sem execução local. Commits dfdc24f e e32de6c. Sem alterações no gameplay ou saves.
+
+## Protocolo obrigatório de continuidade (2026-12-19)
+Entrada permanente: https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/development-hub.html. Antes de iniciar, ler plano, diário e handoff atuais em main, conferir revisão e escopo. A cada passo, atualizar plano (estado e próximo gate), diário (alterações, evidências, commits, limitações), handoff (retomada) e documentos técnicos afetados; sincronizar o plano central e revisar o índice HTML se fontes ou prioridades mudarem. Não declarar entrega concluída sem verificar a publicação documental. Distinguir planejado, implementado, testado e aprovado; registrar bloqueios e aguardar aceite antes de avançar. Se não houver acesso de escrita, informar bloqueio e não declarar encerramento. O HTML é índice, não substitui os documentos vivos.

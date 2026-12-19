@@ -1,5 +1,18 @@
 # Proveniência dos recursos da V2-00
 
+## Apresentação de cartas retomada na V2-04
+
+| Caminho comum na V1 e na V2 | Uso |
+| --- | --- |
+| `assets/runtime/cards/card_front.png` | Frente original na seleção e na mão |
+| `assets/runtime/cards/card_back.png` | Verso original durante a entrada e a virada |
+| `assets/runtime/cards/cards-illustrations.png` | Atlas original para as cartas de efeito; cartas contextuais usam o retrato da classe |
+| `assets/runtime/ui/fonts/Cinzel.ttf` e `Alegreya.ttf` | Tipografia original com licenças OFL copiadas junto dos recursos |
+
+Os arquivos foram copiados da V1 sem transformação. A apresentação recupera o perfil `SoulCardStyle`, o shader de pixel art e o efeito Ashen Burn. Os textos e custos vêm das definições de carta da V2.
+
+## Migração inicial
+
 Origem comum: V1 local, revisão `38e7657`. Para cada linha, o caminho na origem V1 e o caminho no destino V2 são idênticos. A V2-00 copiou os PNGs byte a byte, com os metadados de importação dos derivados disponíveis na origem. Os derivados são lidos exclusivamente da V2. Os originais copiados em `assets/source/` ficam sob `.gdignore`. A pasta de cenário da V1 não fornece PNG de terreno. A cena de verificação usa chão nativo simples.
 
 Os recursos das classes dependem de `data/heroes/` para pivôs, quadros, ações e VFX. Inimigos dependem de `data/enemies/species_catalog.tres` e do perfil Lightweight. Torre e chefe preservam suas folhas e quadros. As imagens de conteúdo futuro não carregam efeitos, catálogo ou regras legadas.

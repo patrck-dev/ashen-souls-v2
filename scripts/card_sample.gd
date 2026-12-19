@@ -53,7 +53,7 @@ func _sync_phase() -> void:
 		return
 	if _last_offered_wave != director.wave_index:
 		_last_offered_wave = director.wave_index
-		current_offers = cards.offers(director.wave_index)
+		current_offers = _offers_for_interval()
 		if not current_offers.is_empty():
 			_awaiting_choice = true
 			director.intermission_can_end = false
@@ -66,6 +66,9 @@ func _sync_phase() -> void:
 func _choose(card: BattleCard) -> void:
 	if not _awaiting_choice or _finished or not current_offers.has(card):
 		return
+	if not _offer_is_valid(card):
+		_refresh_offer()
+		return
 	if cards.add_choice(card):
 		_finish_choice()
 	else:
@@ -74,13 +77,34 @@ func _choose(card: BattleCard) -> void:
 
 
 func _replace(slot: int) -> void:
-	if _awaiting_choice and not _finished and _offered != null and cards.add_choice(_offered, slot):
+	if not _awaiting_choice or _finished or _offered == null:
+		return
+	if not _offer_is_valid(_offered):
+		_refresh_offer()
+	elif cards.add_choice(_offered, slot):
 		_finish_choice()
 
 
 func _back() -> void:
 	if _awaiting_choice and not _finished:
 		_offered = null
+		card_hud.offer(current_offers)
+
+
+func _offers_for_interval() -> Array[BattleCard]:
+	return cards.offers(director.wave_index)
+
+
+func _offer_is_valid(_card: BattleCard) -> bool:
+	return true
+
+
+func _refresh_offer() -> void:
+	_offered = null
+	current_offers = _offers_for_interval()
+	if current_offers.is_empty():
+		_finish_choice()
+	else:
 		card_hud.offer(current_offers)
 
 
@@ -130,7 +154,8 @@ func _target_valid(card: BattleCard, point: Vector2) -> bool:
 				if enemy.is_targetable() and GroundArea.contains(enemy.global_position, point, card.radius * card.radius):
 					return true
 		BattleCard.Target.HERO:
-			return _can_heal(_hero_health, hero.get_rect().has_point(hero.to_local(point)))
+			var ally := _hero_at(point)
+			return ally != null and _can_heal(ally.health, true)
 		BattleCard.Target.TOWER:
 			var sprite: Sprite2D = $Actors/Tower/Sprite2D
 			return _can_heal(_tower_health, sprite.get_rect().has_point(sprite.to_local(point)))
@@ -155,7 +180,7 @@ func _apply_card(card: BattleCard, point: Vector2) -> void:
 			_area_left = 0.22
 			queue_redraw()
 		BattleCard.Target.HERO:
-			_hero_health.heal(card.amount)
+			_hero_at(point).health.heal(card.amount)
 		BattleCard.Target.TOWER:
 			_tower_health.heal(card.amount)
 
@@ -175,7 +200,10 @@ func _draw() -> void:
 	if target == BattleCard.Target.ENEMY_AREA:
 		points = GroundArea.outline(_preview_point, _preview_card.radius)
 	else:
-		var anchor := _hero_body.position if target == BattleCard.Target.HERO else tower.position
+		var ally := _hero_at(_preview_point)
+		var anchor := tower.position if target == BattleCard.Target.TOWER else _preview_point
+		if target == BattleCard.Target.HERO and ally != null:
+			anchor = ally.position
 		points = GroundArea.outline(anchor, 27.0 if target == BattleCard.Target.HERO else 48.0)
 	var color := Color("#a9df9b") if _target_valid(_preview_card, _preview_point) else Color("#e49a81")
 	draw_polyline(points, color, 2.0, true)

@@ -67,9 +67,13 @@ func _physics_process(delta: float) -> void:
 		if shot.is_queued_for_deletion():
 			_shots.remove_at(index)
 	effects.advance_enemies(delta)
-	hero.tick(delta, false)
+	_tick_preview(delta)
 	if _displayed_hits != enemies.hits_caused:
 		_update_hud()
+
+
+func _tick_preview(delta: float) -> void:
+	hero.tick(delta, false)
 
 
 func spawn_group() -> void:

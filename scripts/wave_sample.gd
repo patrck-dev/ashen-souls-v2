@@ -13,7 +13,6 @@ const Deflection := 38.0
 var director: WaveDirector
 var bars: Array[ProgressBar] = []
 var _lane_cursors := PackedInt32Array([0, 0, 0])
-var _hp_regeneration: float
 var _last_interval_second := -1
 var _round_won := false
 
@@ -39,7 +38,6 @@ func _ready() -> void:
 		bar.add_theme_stylebox_override("fill", fill)
 		segments.add_child(bar)
 		bars.append(bar)
-	_hp_regeneration = _hero_profile.value(AttributeResolver.Scope.ATTRIBUTE, &"hp_regeneration")
 	_sync_phase()
 
 
@@ -71,7 +69,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _regenerate_hero(delta: float) -> void:
-	_hero_health.heal(_hp_regeneration * delta, 0, false)
+	for actor in _actors:
+		actor.regenerate(delta)
 
 
 func _admit_enemy(sector: WaveEntry.Sector, sequence: int) -> bool:
@@ -133,9 +132,9 @@ func _tower_died() -> void:
 
 func _update_hud() -> void:
 	_displayed_hits = enemies.hits_caused
-	if _hero_health == null or _tower_health == null:
+	if _hero == null or _tower_health == null:
 		return
-	var text := tr("COMBAT_STATUS") % [ceili(_hero_health.current), ceili(_tower_health.current), enemies.deaths]
+	var text := tr("COMBAT_STATUS") % [ceili(_hero.health.current), ceili(_tower_health.current), enemies.deaths]
 	if _round_won:
 		text += " · " + tr("COMBAT_VICTORY")
 	elif _finished:

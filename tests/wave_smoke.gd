@@ -27,15 +27,15 @@ func _ready() -> void:
 		if director.phase == WaveDirector.Phase.INTERMISSION:
 			_intervals += 1
 	)
-	arena._hero_health.resolved.connect(func(kind: StringName, amount: float, _source: int) -> void:
+	arena._hero.health.resolved.connect(func(kind: StringName, amount: float, _source: int) -> void:
 		if kind == &"heal" and director.phase == WaveDirector.Phase.INTERMISSION:
 			_interval_heal += amount
 	)
-	arena._hero_health.take_damage(4.0)
-	var initial_hp := arena._hero_health.current
+	arena._hero.health.take_damage(4.0)
+	var initial_hp := arena._hero.health.current
 	for tick in 60:
 		await get_tree().physics_frame
-	_check(arena._hero_health.current > initial_hp, "hero heals during an active wave")
+	_check(arena._hero.health.current > initial_hp, "hero heals during an active wave")
 	var tested_intervals: Array[int] = []
 	for tick in 4800:
 		await get_tree().physics_frame
@@ -43,8 +43,8 @@ func _ready() -> void:
 			tested_intervals.append(director.wave_index)
 			var count := _origins.size()
 			var elapsed := director.elapsed
-			if arena._hero_health.is_alive():
-				arena._hero_health.take_damage(2.0)
+			if arena._hero.health.is_alive():
+				arena._hero.health.take_damage(2.0)
 			var previous_heal := _interval_heal
 			for interval_tick in 45:
 				await get_tree().physics_frame
@@ -72,13 +72,13 @@ func _ready() -> void:
 	_check(side_spawns > 0 and top_spawns > 0, "top and side sectors exercised")
 	_check(_wins == 1 and director.phase == WaveDirector.Phase.COMPLETE and arena.enemies.count() == 0,
 		"live combat finishes after final cleanup")
-	if arena._hero_health.is_alive():
-		arena._hero_health.heal(999.0)
+	if arena._hero.health.is_alive():
+		arena._hero.health.heal(999.0)
 		arena._regenerate_hero(1.0)
-		_check(arena._hero_health.current == arena._hero_health.maximum, "regen is capped")
-		arena._hero_health.take_damage(999.0)
+		_check(arena._hero.health.current == arena._hero.health.maximum, "regen is capped")
+		arena._hero.health.take_damage(999.0)
 	arena._regenerate_hero(30.0)
-	_check(arena._hero_health.current == 0.0, "regen cannot revive")
+	_check(arena._hero.health.current == 0.0, "regen cannot revive")
 	print("WAVE_RESULT accepted=%d skipped=%d wins=%d intervals=%d" % [
 		director.accepted, director.skipped, _wins, _intervals])
 	if _failures == 0:

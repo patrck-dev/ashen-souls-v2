@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/card_sample.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/composition_sample.gd" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="RosterPanel"]
+bg_color = Color(0.055, 0.065, 0.075, 0.94)
+content_margin_left = 14.0
+content_margin_top = 9.0
+content_margin_right = 14.0
+content_margin_bottom = 9.0
+
+[node name="CompositionSample" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Roster" type="PanelContainer" parent="CardHUD" index="4"]
+offset_left = 32.0
+offset_top = 112.0
+offset_right = 235.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("RosterPanel")
+
+[node name="Labels" type="Label" parent="CardHUD/Roster"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17

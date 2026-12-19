@@ -19,6 +19,7 @@ def main() -> int:
             ("foundation", ["res://scenes/foundation.tscn", "--", "--studio-validate"]),
             ("combat", ["res://scenes/combat_sample.tscn", "--", "--studio-validate"]),
             ("waves", ["--fixed-fps", "60", "res://scenes/wave_sample.tscn", "--", "--studio-validate"]),
+            ("cards", ["--fixed-fps", "60", "res://scenes/card_sample.tscn", "--", "--studio-validate"]),
             ("main scene", ["--fixed-fps", "60", "--", "--studio-validate"]),
         ):
             result = subprocess.run(

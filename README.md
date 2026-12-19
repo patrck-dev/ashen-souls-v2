@@ -8,9 +8,9 @@ Novo projeto independente na Godot. O projeto anterior permanece preservado e é
 
 **Acompanhamento:** [Registro de desenvolvimento](docs/development-log.md) · [Plano de desenvolvimento e gates](docs/development-plan.md)
 
-**Etapa atual:** V2-03 — Energy & Cards (**implementada e testada**, com aceite pendente). [Relatório da etapa](docs/reports/v2-03.md) · [Proveniência dos recursos](docs/asset-provenance.md).
+**Etapa atual:** V2-04 — Hero Composition (**implementada e testada**, com aceite pendente). [Relatório da etapa](docs/reports/v2-04.md) · [Proveniência dos recursos](docs/asset-provenance.md).
 
-Abra este projeto no Godot 4.7.2 e pressione **F5**. A fase de três ondas abre em janela de 1600 × 900. Arraste o Knight para reposicioná-lo e as cartas da mão para usar seus efeitos. Use **Esc** para cancelar o arraste de uma carta. Escolha uma carta em cada intervalo.
+Abra este projeto no Godot 4.7.2 e pressione **F5**. A fase de três ondas abre em janela de 1600 × 900. Entre as ondas, as ofertas incluem cartas para recrutar, evoluir ou reviver heróis conforme a formação. Arraste as cartas para o alvo indicado. Use **Esc** para cancelar o arraste.
 
 ## Referências
 

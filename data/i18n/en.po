@@ -45,6 +45,9 @@ msgstr "Energy %d / %d"
 msgid "CARD_COST"
 msgstr "%s · %d energy"
 
+msgid "CARD_ENERGY_COST"
+msgstr "%d Energy"
+
 msgid "CARD_CHOOSE"
 msgstr "Choose one card"
 
@@ -74,3 +77,48 @@ msgstr "Repair"
 
 msgid "CARD_REPAIR_HELP"
 msgstr "Restore 18 HP to the tower."
+
+msgid "COMPOSE_RECRUIT"
+msgstr "Recruit %s"
+
+msgid "COMPOSE_UPGRADE"
+msgstr "Upgrade %s"
+
+msgid "COMPOSE_REVIVE"
+msgstr "Revive %s"
+
+msgid "COMPOSE_RECRUIT_HELP"
+msgstr "Drag onto clear ground to recruit at level 1."
+
+msgid "COMPOSE_UPGRADE_HELP"
+msgstr "Drag onto the matching living hero to raise its level by one."
+
+msgid "COMPOSE_REVIVE_HELP"
+msgstr "Drag onto clear ground to return the fallen hero at its current level with half HP."
+
+msgid "COMPOSE_STATUS"
+msgstr "Tower: %d HP   Defeated: %d"
+
+msgid "COMPOSE_ROSTER"
+msgstr "Heroes %d / %d"
+
+msgid "COMPOSE_HP"
+msgstr "%d HP"
+
+msgid "COMPOSE_FALLEN"
+msgstr "Fallen"
+
+msgid "COMPOSE_SLOT"
+msgstr "%s · Lv %d · %s"
+
+msgid "HERO_KNIGHT_NAME"
+msgstr "Knight"
+
+msgid "HERO_GUARDIAN_NAME"
+msgstr "Guardian"
+
+msgid "HERO_LANCER_NAME"
+msgstr "Lancer"
+
+msgid "HERO_NECROMANCER_NAME"
+msgstr "Necromancer"

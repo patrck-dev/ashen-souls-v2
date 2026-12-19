@@ -1,5 +1,179 @@
-extends Button
+extends BaseButton
+
+const Front := preload("res://assets/runtime/cards/card_front.png")
+const Back := preload("res://assets/runtime/cards/card_back.png")
+const Atlas := preload("res://assets/runtime/cards/cards-illustrations.png")
+const TitleFont := preload("res://assets/runtime/ui/fonts/Cinzel.ttf")
+const BodyFont := preload("res://assets/runtime/ui/fonts/Alegreya.ttf")
+const PixelArt := preload("res://scripts/ui/card_pixel_art.gdshader")
+const Style: SoulCardStyle = preload("res://data/ui/soul_card_style.tres")
 
 var slot: int
 var definition: BattleCard
 var drag_enabled := false
+var visual: Control
+var glow: Panel
+var front: Control
+var back: TextureRect
+var base_scale := Vector2.ONE
+var _title: Label
+var _description: Label
+var _cost: Label
+var _illustration: TextureRect
+var _hover: Tween
+var _compact := false
+
+
+func build(compact: bool) -> void:
+	_compact = compact
+	var face_size := Style.face_size()
+	custom_minimum_size = face_size * (0.30 if compact else 1.0)
+	base_scale = custom_minimum_size / face_size
+	size = custom_minimum_size
+	mouse_default_cursor_shape = CURSOR_POINTING_HAND
+	texture_filter = TEXTURE_FILTER_NEAREST
+	visual = Control.new()
+	visual.mouse_filter = MOUSE_FILTER_IGNORE
+	visual.size = face_size
+	visual.pivot_offset = face_size * 0.5
+	add_child(visual)
+	front = Control.new()
+	front.size = face_size
+	front.mouse_filter = MOUSE_FILTER_IGNORE
+	visual.add_child(front)
+	glow = Panel.new()
+	glow.size = face_size
+	glow.mouse_filter = MOUSE_FILTER_IGNORE
+	var rim := StyleBoxFlat.new()
+	rim.bg_color = Color("#e1a7467d")
+	rim.set_border_width_all(2)
+	rim.set_corner_radius_all(11)
+	rim.border_color = Color("#e9b669")
+	rim.shadow_color = Color("#e1a7467d")
+	rim.shadow_size = 10
+	glow.add_theme_stylebox_override("panel", rim)
+	glow.modulate.a = 0.0
+	front.add_child(glow)
+	_texture(front, Front, Rect2(Vector2.ZERO, face_size))
+	var title_region := Style.title_region
+	var illustration_region := Style.illustration_region
+	var tag_region := Style.tag_region
+	if compact:
+		title_region = Rect2(0.0, 0.06, 1.0, 0.29)
+		illustration_region = Rect2(0.0, 0.39, 1.0, 0.43)
+		tag_region = Rect2(0.0, 0.83, 1.0, 0.13)
+	_title = _label(_region(title_region), TitleFont, 30 if compact else Style.title_font_size, Color("#f5deb0"))
+	_illustration = _texture(front, null, _region(illustration_region))
+	if not compact:
+		_description = _label(_region(Style.description_region), BodyFont, Style.body_font_size, Color("#f0e6d4"))
+	_cost = _label(_region(tag_region), BodyFont, 32 if compact else Style.tag_font_size, Color("#e9c475"))
+	back = _texture(visual, Back, Rect2(Vector2.ZERO, face_size))
+	show_front(compact)
+	_center_art()
+	resized.connect(_center_art)
+	mouse_entered.connect(_highlight.bind(true))
+	mouse_exited.connect(_highlight.bind(false))
+	focus_entered.connect(_highlight.bind(true))
+	focus_exited.connect(_highlight.bind(false))
+
+
+func set_card(card: BattleCard) -> void:
+	if definition == card:
+		return
+	definition = card
+	var title := card.display_title()
+	_title.text = title
+	tooltip_text = tr(card.description_key)
+	if _description != null:
+		_description.text = tooltip_text
+	_cost.text = str(card.cost) if _compact else tr("CARD_ENERGY_COST") % card.cost
+	_illustration.texture = _art_for(card)
+	var pixel_material := ShaderMaterial.new()
+	pixel_material.shader = PixelArt
+	var atlas := _illustration.texture as AtlasTexture
+	if atlas != null:
+		var bounds := atlas.region
+		var source_size := atlas.atlas.get_size()
+		var lower := bounds.position / source_size
+		var upper := bounds.end / source_size
+		pixel_material.set_shader_parameter("source_bounds", Vector4(lower.x, lower.y, upper.x, upper.y))
+	_illustration.material = pixel_material
+
+
+func show_front(value: bool) -> void:
+	front.visible = value
+	back.visible = not value
+
+
+func stop_highlight() -> void:
+	if _hover != null and _hover.is_valid():
+		_hover.kill()
+
+
+func burn() -> void:
+	var ashes := AshenBurn.new()
+	visual.add_child(ashes)
+	ashes.capture(front, Style)
+
+
+func _center_art() -> void:
+	visual.position = (size - visual.size) * 0.5
+	visual.scale = base_scale
+
+
+func _highlight(active: bool) -> void:
+	if disabled or not front.visible:
+		return
+	stop_highlight()
+	z_index = 1 if active else 0
+	_hover = create_tween().set_parallel().set_trans(Style.interaction_curve as Tween.TransitionType)
+	_hover.tween_property(visual, "scale", base_scale * (Style.hover_scale if active else 1.0), Style.hover_duration)
+	var centered := (size - visual.size) * 0.5
+	_hover.tween_property(visual, "position", centered - Vector2(0, Style.hover_lift if active else 0.0), Style.hover_duration)
+	_hover.tween_property(glow, "modulate:a", 1.0 if active else 0.0, Style.hover_duration)
+
+
+func _art_for(card: BattleCard) -> Texture2D:
+	if card is CompositionCard:
+		return card.hero_class.texture
+	var index := 13
+	match card.target:
+		BattleCard.Target.HERO: index = 6
+		BattleCard.Target.TOWER: index = 10
+	var art := AtlasTexture.new()
+	art.atlas = Atlas
+	art.region = Rect2(Vector2(index % 4, index >> 2) * 64, Vector2(64, 64))
+	art.filter_clip = true
+	return art
+
+
+func _region(ratio: Rect2) -> Rect2:
+	var inside := Style.face_size() - Style.inner_margin * 2.0
+	return Rect2(Style.inner_margin + ratio.position * inside, ratio.size * inside)
+
+
+func _label(rect: Rect2, font: Font, font_size: int, tint: Color) -> Label:
+	var item := Label.new()
+	item.mouse_filter = MOUSE_FILTER_IGNORE
+	item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	item.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	item.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	item.add_theme_font_override("font", font)
+	item.add_theme_font_size_override("font_size", font_size)
+	item.add_theme_color_override("font_color", tint)
+	item.position = rect.position
+	item.size = rect.size
+	front.add_child(item)
+	return item
+
+
+func _texture(parent: Control, asset: Texture2D, rect: Rect2) -> TextureRect:
+	var item := TextureRect.new()
+	item.texture = asset
+	item.mouse_filter = MOUSE_FILTER_IGNORE
+	item.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	item.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	item.position = rect.position
+	item.size = rect.size
+	parent.add_child(item)
+	return item

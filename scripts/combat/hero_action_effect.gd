@@ -52,10 +52,10 @@ enum Origin { HERO, TARGET, PROJECTILE, GROUND, WEAPON, TARGET_CENTER }
 func placement_point(center: Vector2, radius: float, index: int) -> Vector2:
 	if placements.is_empty():
 		return center
-	var offset := placements[index] * radius
+	var placement_offset := placements[index] * radius
 	if placement_damage_radius_ratio > 0.0:
-		offset *= GroundArea.settings.axis_scale
-	return center + offset
+		placement_offset *= GroundArea.settings.axis_scale
+	return center + placement_offset
 
 
 func placement_delay(index: int) -> float:

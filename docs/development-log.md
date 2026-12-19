@@ -165,3 +165,6 @@ Noto Sans substitui Cinzel e Alegreya no tema compartilhado, com pesos 400/500/6
 
 ## 2026-12-19 — Development Hub e gate documental obrigatório
 Publicado https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/development-hub.html no repositório central (8b5a670); handoff sincronizado (99b4dfc), plano operacional atualizado (ab5f5cd) e espelho central sincronizado (d3b80e9, mesmo blob). README central aponta para o hub. A cada passo, atualizar plano, diário, handoff e documentos técnicos afetados, sincronizar espelho e verificar publicação antes de concluir. R01.3 permanece em andamento: Noto Sans aprovada, validação F6 pendente; não avançar R01.4 sem aceite. Alteração exclusivamente documental; sem execução Godot ou validação visual do HTML publicado.
+
+## 2026-12-19 — Hub transferido para o repositório V2
+Entrada canônica: https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/development-hub.html (f63ee71). Links operacionais atualizados; página central anterior passa a apontar para a nova localização. Sem alterações no runtime ou gate de desenvolvimento. Renderização via GitHub Pages não verificada.

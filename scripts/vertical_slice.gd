@@ -32,7 +32,10 @@ var _footer: HBoxContainer
 var _page_transition: Tween
 
 func _ready() -> void:
-	_show_map()
+	if OS.get_cmdline_user_args().has("--legacy-ui") or OS.get_cmdline_user_args().has("--studio-validate"):
+		_show_map()
+	else:
+		_show_main_menu()
 	if "--studio-validate" in OS.get_cmdline_user_args():
 		var path := "res://tests/thematic_cards_smoke.gd" if "--thematic-cards" in OS.get_cmdline_user_args() \
 			else "res://tests/hero_lab_smoke.gd"
@@ -829,3 +832,62 @@ func _show_refined_relics() -> void:
 		label.add_theme_font_size_override("font_size", 13)
 		slot.add_child(label)
 	filter.item_selected.connect(func(_index: int) -> void: tile.show())
+
+
+func _show_main_menu() -> void:
+	_back_action = Callable()
+	if is_instance_valid(_screen):
+		_screen.queue_free()
+	_screen = CanvasLayer.new()
+	_screen.layer = 20
+	add_child(_screen)
+	var background := ColorRect.new()
+	background.color = Color("#101214")
+	_screen.add_child(background)
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.theme = preload("res://resources/ui/ashen_theme.tres")
+	var artwork := TextureRect.new()
+	artwork.name = "MenuArtwork"
+	artwork.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	artwork.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	artwork.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	background.add_child(artwork)
+	artwork.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var margins := MarginContainer.new()
+	background.add_child(margins)
+	margins.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right"]:
+		margins.add_theme_constant_override("margin_" + side, 64)
+	for side in ["top", "bottom"]:
+		margins.add_theme_constant_override("margin_" + side, 32)
+	var layout := HBoxContainer.new()
+	margins.add_child(layout)
+	var column := VBoxContainer.new()
+	column.custom_minimum_size.x = 300
+	column.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	column.add_theme_constant_override("separation", 14)
+	layout.add_child(column)
+	var brand := Label.new()
+	brand.text = "ASHEN SOULS"
+	brand.add_theme_font_size_override("font_size", 38)
+	brand.add_theme_color_override("font_color", Color("#d7b77a"))
+	column.add_child(brand)
+	var gap := Control.new()
+	gap.custom_minimum_size.y = 20
+	column.add_child(gap)
+	var play := Button.new()
+	play.text = tr("UI_MENU_PLAY")
+	play.theme_type_variation = &"PrimaryButton"
+	play.custom_minimum_size.y = 44
+	play.pressed.connect(_show_map)
+	column.add_child(play)
+	var settings := Button.new()
+	settings.text = tr("UI_MENU_SETTINGS")
+	settings.custom_minimum_size.y = 40
+	settings.disabled = true
+	column.add_child(settings)
+	var quit := Button.new()
+	quit.text = tr("UI_MENU_QUIT")
+	quit.custom_minimum_size.y = 40
+	quit.pressed.connect(func() -> void: get_tree().quit())
+	column.add_child(quit)

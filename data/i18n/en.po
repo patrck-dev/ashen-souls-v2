@@ -1043,3 +1043,12 @@ msgstr "Locked"
 
 msgid "RELIC_EQUIPPED_TITLE"
 msgstr "Equipped relics"
+
+msgid "UI_MENU_PLAY"
+msgstr "Play"
+
+msgid "UI_MENU_SETTINGS"
+msgstr "Settings"
+
+msgid "UI_MENU_QUIT"
+msgstr "Quit"

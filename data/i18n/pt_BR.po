@@ -1043,3 +1043,12 @@ msgstr "Bloqueada"
 
 msgid "RELIC_EQUIPPED_TITLE"
 msgstr "Relíquias equipadas"
+
+msgid "UI_MENU_PLAY"
+msgstr "Jogar"
+
+msgid "UI_MENU_SETTINGS"
+msgstr "Configurações"
+
+msgid "UI_MENU_QUIT"
+msgstr "Sair"

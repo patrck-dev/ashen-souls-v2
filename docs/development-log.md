@@ -39,3 +39,9 @@ Após a integração de `codex/v2-00` na `main`, o desenvolvimento da V2 segue e
 Atualizar o estado atual e o histórico a cada entrega, teste relevante ou aceite. Registrar o resultado verificável, as pendências e a próxima etapa. Usar os relatórios de etapa para os detalhes técnicos.
 
 [Plano operacional](development-plan.md) · [Central oficial da V2](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/)
+
+## V2-06 — Revisão estrutural de interface
+
+**UI estrutural de alta fidelidade, gráfica de baixa fidelidade:** planejar desde a primeira implementação a diagramação próxima da final, hierarquia, dimensões, navegação, seleção, foco de teclado, hover, clique, estados bloqueados/concluídos, feedback e retorno/cancelamento. Usar Containers, Theme e StyleBoxFlat compartilhados, geometria simples, cores sólidas, tipografia e transições leves; sem novas imagens, texturas, molduras ou ornamentação de interface. Preservar assets de gameplay e apresentações já aprovadas. Referência estrutural: screens.html e guided-experience.html V2. Validar em 1280×720, 1600×900 e janela mínima; não antecipar funcionalidades futuras nem substituir layout por listas de debug. O acabamento posterior deve trocar a camada visual sem reconstruir fluxos. Cada gate inclui revisão visual e interativa.
+
+Mapa, preparação e resultados revisados; HUD/cartas preservados, revisão estrutural pendente. Teste manual F5 pendente. Ver relatório V2-06.

@@ -200,13 +200,28 @@ func _show_detail(card: BattleCard) -> void:
 	_detail.popup_centered(Vector2i(480, 260))
 
 func _show_refined_detail(card: BattleCard) -> void:
-	var popup := PopupPanel.new()
-	popup.theme = theme if theme != null else preload("res://resources/ui/ashen_theme.tres")
+	var popup := Window.new()
+	popup.borderless = true
+	popup.unresizable = true
+	popup.transient = true
 	popup.exclusive = true
+	popup.wrap_controls = false
+	popup.theme = preload("res://resources/ui/ashen_theme.tres")
+	var layer := CanvasLayer.new()
+	layer.layer = 90
+	add_child(layer)
+	var shade := ColorRect.new()
+	shade.color = Color(0, 0, 0, 0.72)
+	layer.add_child(shade)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(popup)
+	var panel := PanelContainer.new()
+	panel.theme_type_variation = &"ModalPanel"
+	popup.add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 12)
-	popup.add_child(body)
+	panel.add_child(body)
 	var title := Label.new()
 	title.text = card.display_title()
 	title.add_theme_font_size_override("font_size", 20)
@@ -223,7 +238,7 @@ func _show_refined_detail(card: BattleCard) -> void:
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(info)
 	var details := Label.new()
-	details.text = "%s · %s\n%s\n\n%s" % [tr(HeroConfig.name_key(card.hero_id)), tr("THEME_RANK") % Ranks[card.rank - 1], tr("CARD_COST") % [card.display_title(), card.cost], tr("THEME_OFFENSE") if card.is_offensive() else tr("THEME_SUPPORT")]
+	details.text = "%s · %s\n%s\n\n%s" % [tr(HeroConfig.name_key(card.hero_id)), tr("THEME_RANK") % Ranks[card.rank - 1], tr("CARD_ENERGY_COST") % card.cost, tr("THEME_OFFENSE") if card.is_offensive() else tr("THEME_SUPPORT")]
 	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_child(details)
 	var description := Label.new()
@@ -233,7 +248,16 @@ func _show_refined_detail(card: BattleCard) -> void:
 	var close := Button.new()
 	close.text = tr("COL_CLOSE")
 	close.size_flags_horizontal = Control.SIZE_SHRINK_END
-	close.pressed.connect(popup.hide)
+	var dismiss := func() -> void:
+		popup.hide()
+		layer.queue_free()
+		popup.queue_free()
+	close.pressed.connect(dismiss)
+	popup.close_requested.connect(dismiss)
+	popup.window_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+			dismiss())
 	body.add_child(close)
-	popup.popup_hide.connect(popup.queue_free)
-	popup.popup_centered(Vector2i(560, 320))
+	popup.size = Vector2i(560, 320)
+	panel.size = Vector2(popup.size)
+	popup.popup_centered(Vector2i(560, maxi(260, ceili(panel.get_combined_minimum_size().y))))

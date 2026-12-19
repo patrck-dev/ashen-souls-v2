@@ -28,3 +28,4 @@ res://scripts/ui/hero_mastery_view.gd
 res://data/enemies/species_catalog.tres
 res://scripts/wave_sample.gd
 res://resources/ui/ashen_theme.tres
+res://scenes/ui/shell/app_shell.tscn

@@ -236,3 +236,33 @@ msgstr "Espaço reservado. Definição e efeito da carta pendentes."
 
 msgid "COL_REFERENCE"
 msgstr "Efeito jogável de referência do conjunto de testes existente; associação temática provisória."
+
+msgid "HERO_ALCHEMIST_NAME"
+msgstr "Alquimista"
+
+msgid "HERO_ARCHER_NAME"
+msgstr "Arqueiro"
+
+msgid "HERO_ASSASSIN_NAME"
+msgstr "Assassino"
+
+msgid "HERO_BARBARIAN_NAME"
+msgstr "Bárbaro"
+
+msgid "HERO_BARD_NAME"
+msgstr "Bardo"
+
+msgid "HERO_CLERIC_NAME"
+msgstr "Clérigo"
+
+msgid "HERO_DRUID_NAME"
+msgstr "Druida"
+
+msgid "HERO_FIREMAGE_NAME"
+msgstr "Mago de Fogo"
+
+msgid "HERO_MAGE_NAME"
+msgstr "Mago"
+
+msgid "HERO_PALADIN_NAME"
+msgstr "Paladino"

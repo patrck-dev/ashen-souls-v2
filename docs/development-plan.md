@@ -1,5 +1,7 @@
 # Ashen Souls V2 — Plano de Desenvolvimento
 
+**Hub documental V2:** https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/V2 — [GDD](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/gdd.html), [Design técnico](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md), [Telas](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html) e [Guided Experience](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/guided-experience.html). O plano neste repositório é o espelho operacional da cópia central V2; manter conteúdo sincronizado em futuras mudanças.
+
 **Status:** aprovado para planejamento; implementação ainda não iniciada neste documento. **Responsável pela execução local:** Codex. **Regra:** uma etapa por vez, com aceite explícito antes da próxima.
 
 ## 1. Ambientes e fontes de verdade
@@ -7,9 +9,9 @@
 - **Projeto V2:** o desenvolvedor já criou uma pasta local independente, acessível ao Codex. **Usar a pasta existente, sem criar outra, sem presumir seu caminho e sem recriar `project.godot`.**
 - **Repositório V2:** https://github.com/patrck-dev/ashen-souls-v2 — destino exclusivo do código e assets da nova versão. Já contém `project.godot` inicial; verificar estado local/remoto antes de modificar ou sincronizar. A ligação Git local/remota deve ser conferida, não presumida.
 - **Projeto V1:** pasta local antiga também acessível ao Codex; fonte de consulta e cópia seletiva **somente leitura**. Repositório: https://github.com/patrck-dev/ashen-souls .
-- **Especificação técnica principal (normativa):** https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/card-world-expansion/design.md
-- **Referência visual/estrutural (não normativa):** https://patrck-dev.github.io/codex-game-studio/ashen-souls/card-world-expansion/index.html
-- **Fluxo guiado ilustrativo (não é runtime):** https://patrck-dev.github.io/codex-game-studio/ashen-souls/playable-experience/index.html
+- **Especificação técnica principal (normativa):** https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md
+- **Referência visual/estrutural (não normativa):** https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html
+- **Fluxo guiado ilustrativo (não é runtime):** https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/guided-experience.html
 - **Biblioteca oficial de assets:** https://codex-game-studio.vercel.app/ashen-souls/visual-assets/
 
 **Precedência:** decisões recentes do desenvolvedor > documento técnico atualizado > este plano (execução) > HTMLs ilustrativos > legado V1. Resolver e registrar divergências antes de codificar; não replicar simplificações ou inconsistências dos protótipos. O repositório de documentação permanece separado do repositório runtime V2.

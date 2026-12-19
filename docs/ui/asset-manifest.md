@@ -25,3 +25,6 @@ Noto Sans substitui Cinzel e Alegreya no tema compartilhado, com pesos 400/500/6
 
 ## 2026-12-19 — R01.3: refinamento de controles
 SVGs geométricos originais do projeto em assets/runtime/ui/frames/: tab_normal.svg, tab_hover.svg, tab_active.svg, tab_disabled.svg (64×44; nine-slice 12/12/12/4 px: esquerda/direita/topo/base). Importação Godot pendente. Não utilizar imagens geradas com fundos incorporados nas molduras.
+
+## R02.1 — Tooltip opaco
+R02.1: tooltip do Theme passa a utilizar SVG próprio com preenchimento opaco #191b1d e mesma moldura nine-slice do painel; demais painéis mantêm transparência. Validação visual F5 pendente. Direção proposta para expansão do World Map: viewport recortado, pan por arraste, zoom pela roda e limites; não implementados nesta correção, sem alteração de topologia.

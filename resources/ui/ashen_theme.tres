@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=42 format=3]
+[gd_resource type="Theme" load_steps=44 format=3]
 
 [ext_resource type="FontFile" path="res://assets/runtime/ui/fonts/NotoSans.ttf" id="1"]
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/normal.svg" id="frame_normal"]
@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/tab_hover.svg" id="tab_hover"]
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/tab_active.svg" id="tab_active"]
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/tab_disabled.svg" id="tab_disabled"]
+
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/tooltip.svg" id="frame_tooltip"]
 
 [sub_resource type="FontVariation" id="Medium"]
 base_font = ExtResource("1")
@@ -105,6 +107,18 @@ content_margin_right = 14.0
 texture_margin_bottom = 14.0
 content_margin_bottom = 12.0
 draw_center = false
+
+[sub_resource type="StyleBoxTexture" id="tooltip_solid"]
+texture = ExtResource("frame_tooltip")
+texture_margin_left = 14.0
+content_margin_left = 14.0
+texture_margin_top = 14.0
+content_margin_top = 12.0
+texture_margin_right = 14.0
+content_margin_right = 14.0
+texture_margin_bottom = 14.0
+content_margin_bottom = 12.0
+draw_center = true
 
 [sub_resource type="StyleBoxFlat" id="track"]
 bg_color = Color(0.06667, 0.07451, 0.08235, 1)
@@ -333,7 +347,7 @@ SectionPanel/styles/panel = SubResource("panel")
 DetailPanel/styles/panel = SubResource("detail")
 PopupPanel/styles/panel = SubResource("modal")
 AcceptDialog/styles/panel = SubResource("modal")
-TooltipPanel/styles/panel = SubResource("panel")
+TooltipPanel/styles/panel = SubResource("tooltip_solid")
 PopupMenu/styles/panel = SubResource("popup_solid")
 PrimaryButton/styles/normal = SubResource("primary")
 NavTab/styles/pressed = SubResource("tab_active")

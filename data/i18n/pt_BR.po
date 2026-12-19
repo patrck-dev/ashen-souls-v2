@@ -266,3 +266,42 @@ msgstr "Mago"
 
 msgid "HERO_PALADIN_NAME"
 msgstr "Paladino"
+
+msgid "MASTERY_TITLE"
+msgstr "Heróis"
+
+msgid "MASTERY_BALANCE"
+msgstr "Hero Souls: %d"
+
+msgid "MASTERY_RANK"
+msgstr "Rank: %s · %d pontos de maestria"
+
+msgid "MASTERY_AWAKENED"
+msgstr "Desperto"
+
+msgid "MASTERY_ADEPT"
+msgstr "Adepto"
+
+msgid "MASTERY_VETERAN"
+msgstr "Veterano"
+
+msgid "MASTERY_ATTACK"
+msgstr "Ataque"
+
+msgid "MASTERY_VITALITY"
+msgstr "Vitalidade"
+
+msgid "MASTERY_MAX"
+msgstr "Nível máximo"
+
+msgid "MASTERY_BUY"
+msgstr "Melhorar · %d Hero Souls"
+
+msgid "MASTERY_PENDING"
+msgstr "Demais categorias e habilidades supremas pendentes."
+
+msgid "MASTERY_SAVED"
+msgstr "Melhoria salva"
+
+msgid "MASTERY_ERROR"
+msgstr "Compra indisponível ou falha ao salvar"

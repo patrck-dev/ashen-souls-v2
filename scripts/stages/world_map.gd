@@ -24,6 +24,9 @@ const Nodes := [
 ]
 const Edges := [Vector2i(0, 1), Vector2i(1, 2), Vector2i(2, 3), Vector2i(3, 4), Vector2i(4, 5), Vector2i(5, 6), Vector2i(6, 7), Vector2i(7, 8), Vector2i(8, 9), Vector2i(9, 10), Vector2i(10, 11)]
 var refined_visual := false
+var map_zoom := 1.0
+var map_offset := Vector2.ZERO
+var map_dragging := false
 var completed: Dictionary = {}
 var visible_nodes: Dictionary = {}
 var permanent_max_energy := 3
@@ -37,6 +40,9 @@ var node_buttons: Dictionary = {}
 func _ready() -> void:
 	custom_minimum_size = Vector2(650, 340)
 	resized.connect(_layout_nodes)
+	if refined_visual:
+		clip_contents = true
+		mouse_default_cursor_shape = Control.CURSOR_DRAG
 	visible_nodes[0] = true
 	for i in Nodes.size():
 		if completed.has(Nodes[i]["id"]):
@@ -108,18 +114,18 @@ func _ready() -> void:
 func _layout_nodes() -> void:
 	for index in node_buttons:
 		var button: Button = node_buttons[index]
-		button.position = _point(index) - button.size * 0.5
+		button.position = (_point(index) - button.size * 0.5).round() if refined_visual else _point(index) - button.size * 0.5
 		if node_names.has(index):
 			var name_label: Label = node_names[index]
 			name_label.size = Vector2(110, 24)
-			name_label.position = _point(index) + Vector2(-55, 34)
+			name_label.position = (_point(index) + Vector2(-55, 34)).round()
 	queue_redraw()
 
 func _point(index: int) -> Vector2:
 	var point: Vector2 = Nodes[index]["point"]
 	if refined_visual:
 		var scale_factor := minf((size.x - 72.0) / 740.0, (size.y - 72.0) / 420.0)
-		return (size - Vector2(740, 420) * scale_factor) * 0.5 + point * scale_factor
+		return size * 0.5 + (point - Vector2(370, 210)) * scale_factor * map_zoom + map_offset
 	return point * size / Vector2(740, 420)
 
 func _inspect(index: int) -> void:
@@ -188,3 +194,38 @@ func _draw_refined() -> void:
 			draw_line(_point(edge.x), _point(edge.y), color, 2.0, true)
 	if visible_nodes.has(selected_index):
 		draw_arc(_point(selected_index), 34.0, 0.0, TAU, 64, Color("#d7b77a"), 1.5, true)
+
+func _gui_input(event: InputEvent) -> void:
+	if not refined_visual:
+		return
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT or event.button_index == MOUSE_BUTTON_MIDDLE:
+			map_dragging = event.pressed
+			accept_event()
+		elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			zoom_map(1.15 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.15, event.position)
+			accept_event()
+	elif event is InputEventMouseMotion and map_dragging:
+		if not (event.button_mask & (MOUSE_BUTTON_MASK_LEFT | MOUSE_BUTTON_MASK_MIDDLE)):
+			map_dragging = false
+			return
+		map_offset += event.relative
+		_clamp_map_offset()
+		_layout_nodes()
+		accept_event()
+
+func zoom_map(factor: float, pivot: Vector2) -> void:
+	var previous := map_zoom
+	map_zoom = clampf(map_zoom * factor, 0.65, 2.5)
+	map_offset = pivot - size * 0.5 - (pivot - size * 0.5 - map_offset) * map_zoom / previous
+	_clamp_map_offset()
+	_layout_nodes()
+
+func center_map() -> void:
+	map_zoom = 1.0
+	map_offset = Vector2.ZERO
+	_layout_nodes()
+
+func _clamp_map_offset() -> void:
+	var limit := size * maxf(0.35, map_zoom * 0.5)
+	map_offset = map_offset.clamp(-limit, limit)

@@ -69,7 +69,21 @@ func _show_map() -> void:
 		var map_legend := Label.new()
 		map_legend.text = tr("UI_MAP_LEGEND")
 		map_legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		map_column.add_child(map_legend)
+		var map_tools := HBoxContainer.new()
+		map_column.add_child(map_tools)
+		for factor in [1.0 / 1.15, 1.15]:
+			var zoom_button := Button.new()
+			zoom_button.text = "−" if factor < 1.0 else "+"
+			zoom_button.custom_minimum_size = Vector2(40, 32)
+			zoom_button.pressed.connect(func() -> void: world.zoom_map(factor, world.size * 0.5))
+			map_tools.add_child(zoom_button)
+		var center_button := Button.new()
+		center_button.text = "◎"
+		center_button.custom_minimum_size = Vector2(40, 32)
+		center_button.pressed.connect(world.center_map)
+		map_tools.add_child(center_button)
+		map_legend.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		map_tools.add_child(map_legend)
 	else:
 		layout.add_child(world)
 	world.size_flags_horizontal = Control.SIZE_EXPAND_FILL

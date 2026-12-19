@@ -83,9 +83,10 @@ func _select(index: int) -> void:
 	for i in Store.Thresholds.size():
 		var threshold: int = Store.Thresholds[i]
 		var heading := ["BX_STUDIED", "BX_HUNTED", "BX_MASTERED"]
-		_label(progression, ("✓ " if rank > i else "○ ") + tr(heading[i]) + " · %d / %d" % [mini(count, threshold), threshold])
+		var stage_kills := Store.stage_progress(count, i)
+		_label(progression, ("✓ " if rank > i else ("○ " if rank == i else "× ")) + tr(heading[i]) + " · %d / %d" % [stage_kills, threshold])
 		var progress := ProgressBar.new()
 		progress.max_value = threshold
-		progress.value = mini(count, threshold)
+		progress.value = stage_kills
 		progression.add_child(progress)
 		_label(progression, tr("BX_BONUS") % (Store.Bonuses[i + 1] * 100.0))

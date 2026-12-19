@@ -42,7 +42,6 @@ func _ready() -> void:
 	resized.connect(_layout_nodes)
 	if refined_visual:
 		clip_contents = true
-		mouse_default_cursor_shape = Control.CURSOR_DRAG
 	visible_nodes[0] = true
 	for i in Nodes.size():
 		if completed.has(Nodes[i]["id"]):

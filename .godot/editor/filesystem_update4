@@ -64,3 +64,4 @@ res://scripts/ui/ashen_burn.gdshader
 res://scripts/ui/card_pixel_art.gdshader
 res://scripts/ui/hero_combat_bars.gd
 res://scripts/ui/soul_card_style.gd
+res://scripts/stages/run_ledger.gd

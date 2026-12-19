@@ -7,6 +7,7 @@ const BattleBounds := Rect2(100, 120, 1080, 550)
 
 var _hero_body: CharacterBody2D
 var _hero_health: CombatHealth
+var _hero_bars: HeroCombatBars
 var _tower_health: CombatHealth
 var _hero_target: LightweightEnemyTarget
 var _basic: HeroSkill
@@ -28,6 +29,7 @@ var _hero_speed: float
 var _hero_damage: float
 var _tower_cooldown: float
 var _skill_frames: SpriteFrames
+var _hero_profile: AttributeResolver.Resolution
 
 
 func _ready() -> void:
@@ -44,10 +46,11 @@ func _ready() -> void:
 		&"ATTRIBUTE.max_hp": Knight.base_max_hp,
 		&"ATTRIBUTE.attack_damage": HeroConfig.TIER_ATK[Knight.tier - 1] + Knight.attack_points,
 		&"ATTRIBUTE.move_speed": Knight.move_speed * (1.0 + Knight.move_speed_points * Knight.percent_per_point),
+		&"ATTRIBUTE.hp_regeneration": _base_hero_regeneration(),
 	}
-	var profile := AttributeResolver.resolve(AttributeResolver.Reference.new(values), [])
-	_hero_speed = profile.value(AttributeResolver.Scope.ATTRIBUTE, &"move_speed")
-	_hero_damage = profile.value(AttributeResolver.Scope.ATTRIBUTE, &"attack_damage")
+	_hero_profile = AttributeResolver.resolve(AttributeResolver.Reference.new(values), [])
+	_hero_speed = _hero_profile.value(AttributeResolver.Scope.ATTRIBUTE, &"move_speed")
+	_hero_damage = _hero_profile.value(AttributeResolver.Scope.ATTRIBUTE, &"attack_damage")
 	_hero_body = CharacterBody2D.new()
 	_hero_body.motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	_hero_body.collision_layer = 1
@@ -61,7 +64,10 @@ func _ready() -> void:
 	$Actors.add_child(_hero_body)
 	hero.reparent(_hero_body)
 	hero.position = Vector2.ZERO
-	_hero_health = _new_health(_hero_body, profile.value(AttributeResolver.Scope.ATTRIBUTE, &"max_hp"))
+	_hero_health = _new_health(_hero_body, _hero_profile.value(AttributeResolver.Scope.ATTRIBUTE, &"max_hp"))
+	_hero_bars = HeroCombatBars.new()
+	_hero_bars.setup(Knight, _hero_health, _skill.cooldown)
+	_hero_body.add_child(_hero_bars)
 	_hero_health.depleted.connect(_hero_died)
 	_hero_health.changed.connect(_hero_health_changed)
 	_hero_target = LightweightEnemyTarget.new(_hero_body.position, 7.0, int(_hero_health.maximum), false)
@@ -78,6 +84,10 @@ func _ready() -> void:
 func _start_studio_validation() -> void:
 	var suite: Node = load("res://tests/combat_smoke.gd").new()
 	add_child.call_deferred(suite)
+
+
+func _base_hero_regeneration() -> float:
+	return 0.0
 
 
 func _new_health(actor: Node2D, maximum: float) -> CombatHealth:
@@ -115,6 +125,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_basic_left = maxf(0.0, _basic_left - delta)
 	_skill_left = maxf(0.0, _skill_left - delta)
+	_hero_bars.set_remaining(_skill_left)
 	_recovery = maxf(0.0, _recovery - delta)
 	if _action != null:
 		_windup -= delta
@@ -134,6 +145,7 @@ func _physics_process(delta: float) -> void:
 	var skill_reach := _skill.attack_reach_for(BasicReach, Knight.attack_reach)
 	if _skill_left <= 0.0 and offset.length_squared() <= skill_reach * skill_reach:
 		_skill_left = _skill.cooldown
+		_hero_bars.set_remaining(_skill_left)
 		_begin_action(_skill, offset, true)
 	elif _basic_left <= 0.0 and offset.length_squared() <= BasicReach * BasicReach:
 		_basic_left = Knight.attack_interval
@@ -252,13 +264,17 @@ func _hero_died() -> void:
 
 
 func _tower_died() -> void:
+	_end_battle()
+	tower.set_deferred("collision_layer", 0)
+	$Actors/Tower/Sprite2D.texture = preload("res://assets/runtime/tower/tower_destroyed.png")
+	_update_hud()
+
+
+func _end_battle() -> void:
 	_finished = true
 	enemies.running = false
 	for shot in _shots:
 		shot.cancel()
-	tower.set_deferred("collision_layer", 0)
-	$Actors/Tower/Sprite2D.texture = preload("res://assets/runtime/tower/tower_destroyed.png")
-	_update_hud()
 
 
 func _update_hud() -> void:

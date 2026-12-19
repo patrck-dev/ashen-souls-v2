@@ -41,7 +41,7 @@ func _ready() -> void:
 	defeat_button.pressed.connect(_defeat_group)
 	hero.setup(Knight)
 	if "--studio-validate" not in OS.get_cmdline_user_args():
-		spawn_group()
+		_start_demo()
 	else:
 		_start_studio_validation()
 	_update_hud()
@@ -52,10 +52,17 @@ func _start_studio_validation() -> void:
 	add_child.call_deferred(suite)
 
 
+func _start_demo() -> void:
+	spawn_group()
+
+
 func _physics_process(delta: float) -> void:
 	enemies.advance(delta)
 	for index in range(_shots.size() - 1, -1, -1):
 		var shot := _shots[index]
+		if not is_instance_valid(shot):
+			_shots.remove_at(index)
+			continue
 		shot.advance(delta)
 		if shot.is_queued_for_deletion():
 			_shots.remove_at(index)

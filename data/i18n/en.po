@@ -29,3 +29,48 @@ msgstr "Tower destroyed"
 
 msgid "COMBAT_VICTORY"
 msgstr "Group defeated"
+
+msgid "WAVE_ACTIVE"
+msgstr "Wave %d / %d"
+
+msgid "WAVE_INTERVAL"
+msgstr "Next wave in %d s"
+
+msgid "WAVE_CLEANUP"
+msgstr "Defeat the remaining enemies"
+
+msgid "CARD_ENERGY"
+msgstr "Energy %d / %d"
+
+msgid "CARD_COST"
+msgstr "%s · %d energy"
+
+msgid "CARD_CHOOSE"
+msgstr "Choose one card"
+
+msgid "CARD_REPLACE"
+msgstr "Choose which card %s will replace"
+
+msgid "CARD_BACK"
+msgstr "Back to choices"
+
+msgid "CARD_WAITING"
+msgstr "Choose a card to start the next wave"
+
+msgid "CARD_CLEAVE"
+msgstr "Cleave"
+
+msgid "CARD_CLEAVE_HELP"
+msgstr "Deal 4 damage to enemies in the target area."
+
+msgid "CARD_AID"
+msgstr "First Aid"
+
+msgid "CARD_AID_HELP"
+msgstr "Restore 7 HP to the living hero."
+
+msgid "CARD_REPAIR"
+msgstr "Repair"
+
+msgid "CARD_REPAIR_HELP"
+msgstr "Restore 18 HP to the tower."

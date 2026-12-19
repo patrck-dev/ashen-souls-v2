@@ -1,0 +1,144 @@
+extends "res://scripts/combat_sample.gd"
+
+const LaneCount := 14
+const EntryMargin := 25.0
+const Deflection := 38.0
+
+@export var stage: StageDefinition
+
+@onready var wave_hud: VBoxContainer = $HUD/WaveHUD
+@onready var phase_label: Label = $HUD/WaveHUD/Phase
+@onready var segments: HBoxContainer = $HUD/WaveHUD/Segments
+
+var director: WaveDirector
+var bars: Array[ProgressBar] = []
+var _lane_cursors := PackedInt32Array([0, 0, 0])
+var _hp_regeneration: float
+var _last_interval_second := -1
+var _round_won := false
+
+
+func _ready() -> void:
+	super()
+	director = WaveDirector.new(stage)
+	director.phase_changed.connect(_sync_phase)
+	director.won.connect(_win)
+	var background := StyleBoxFlat.new()
+	background.bg_color = Color("#343739")
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color("#dbac61")
+	for wave in stage.waves:
+		var bar := ProgressBar.new()
+		bar.custom_minimum_size.y = 8.0
+		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bar.show_percentage = false
+		bar.max_value = 1.0
+		bar.step = 0.0
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar.add_theme_stylebox_override("background", background)
+		bar.add_theme_stylebox_override("fill", fill)
+		segments.add_child(bar)
+		bars.append(bar)
+	_hp_regeneration = _hero_profile.value(AttributeResolver.Scope.ATTRIBUTE, &"hp_regeneration")
+	_sync_phase()
+
+
+func _start_demo() -> void:
+	pass
+
+
+func _start_studio_validation() -> void:
+	var suite: Node = load("res://tests/wave_smoke.gd").new()
+	add_child.call_deferred(suite)
+
+
+func _base_hero_regeneration() -> float:
+	return stage.hero_hp_per_second
+
+
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if _finished or _round_won or director == null:
+		return
+	_regenerate_hero(delta)
+	director.advance(delta, enemies.count(), _admit_enemy)
+	var index := director.wave_index
+	bars[index].value = director.progress_for(index)
+	if director.phase == WaveDirector.Phase.INTERMISSION:
+		var second := ceili(director.interval_left)
+		if second != _last_interval_second:
+			_sync_phase()
+
+
+func _regenerate_hero(delta: float) -> void:
+	_hero_health.heal(_hp_regeneration * delta, 0, false)
+
+
+func _admit_enemy(sector: WaveEntry.Sector, sequence: int) -> bool:
+	var pool := Catalog.lightweight_pool
+	var species := pool[sequence % pool.size()]
+	var size := get_viewport_rect().size
+	var start := Vector2(32.0, 96.0)
+	var end := size - Vector2(32.0, 32.0)
+	for attempt in 4:
+		var lane := _lane_cursors[sector] % LaneCount
+		_lane_cursors[sector] += 1
+		var fraction := float((lane * 5) % LaneCount) / (LaneCount - 1)
+		var route := _route(sector, fraction, Rect2(start, end - start))
+		var enemy := enemies.spawn_approaching(species, route[0], route[1],
+			director.wave_index + 1, species.catalog_stats, 0)
+		if enemy != null:
+			return true
+	return false
+
+
+func _route(sector: WaveEntry.Sector, fraction: float, field: Rect2) -> PackedVector2Array:
+	var point: Vector2
+	var inward: Vector2
+	match sector:
+		WaveEntry.Sector.TOP:
+			point = Vector2(lerpf(field.position.x + EntryMargin, field.end.x - EntryMargin, fraction), field.position.y)
+			inward = Vector2.DOWN
+		WaveEntry.Sector.LEFT, WaveEntry.Sector.RIGHT:
+			var left := sector == WaveEntry.Sector.LEFT
+			point = Vector2(field.position.x if left else field.end.x,
+				lerpf(field.position.y + 75.0, field.position.y + field.size.y * 0.70, fraction))
+			inward = Vector2.RIGHT if left else Vector2.LEFT
+	return PackedVector2Array([point, point + inward * Deflection])
+
+
+func _sync_phase() -> void:
+	match director.phase:
+		WaveDirector.Phase.ACTIVE:
+			phase_label.text = tr("WAVE_ACTIVE") % [director.wave_index + 1, bars.size()]
+		WaveDirector.Phase.INTERMISSION:
+			_last_interval_second = ceili(director.interval_left)
+			phase_label.text = tr("WAVE_INTERVAL") % _last_interval_second
+		WaveDirector.Phase.CLEANUP:
+			phase_label.text = tr("WAVE_CLEANUP")
+		WaveDirector.Phase.COMPLETE:
+			phase_label.text = tr("COMBAT_VICTORY")
+
+
+func _win() -> void:
+	_round_won = true
+	_end_battle()
+	_update_hud()
+
+
+func _tower_died() -> void:
+	super()
+	phase_label.text = tr("COMBAT_DEFEAT")
+
+
+func _update_hud() -> void:
+	_displayed_hits = enemies.hits_caused
+	if _hero_health == null or _tower_health == null:
+		return
+	var text := tr("COMBAT_STATUS") % [ceili(_hero_health.current), ceili(_tower_health.current), enemies.deaths]
+	if _round_won:
+		text += " · " + tr("COMBAT_VICTORY")
+	elif _finished:
+		text += " · " + tr("COMBAT_DEFEAT")
+	if counters.text != text:
+		counters.text = text

@@ -8,9 +8,9 @@ Novo projeto independente na Godot. O projeto anterior permanece preservado e é
 
 **Acompanhamento:** [Registro de desenvolvimento](docs/development-log.md) · [Plano de desenvolvimento e gates](docs/development-plan.md)
 
-**Etapa atual:** V2-01 — Combat Core (**implementada e testada**, com aceite pendente). [Relatório da etapa](docs/reports/v2-01.md) · [Proveniência dos recursos](docs/asset-provenance.md).
+**Etapa atual:** V2-03 — Energy & Cards (**implementada e testada**, com aceite pendente). [Relatório da etapa](docs/reports/v2-03.md) · [Proveniência dos recursos](docs/asset-provenance.md).
 
-Abra este projeto no Godot 4.7.2 e pressione **F5**. O combate de amostra abre em janela de 1600 × 900. Arraste o Knight para um ponto livre para reposicioná-lo. Use **Reiniciar** para remontar a amostra.
+Abra este projeto no Godot 4.7.2 e pressione **F5**. A fase de três ondas abre em janela de 1600 × 900. Arraste o Knight para reposicioná-lo e as cartas da mão para usar seus efeitos. Use **Esc** para cancelar o arraste de uma carta. Escolha uma carta em cada intervalo.
 
 ## Referências
 

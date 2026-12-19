@@ -29,3 +29,48 @@ msgstr "Torre destruída"
 
 msgid "COMBAT_VICTORY"
 msgstr "Grupo derrotado"
+
+msgid "WAVE_ACTIVE"
+msgstr "Onda %d / %d"
+
+msgid "WAVE_INTERVAL"
+msgstr "Próxima onda em %d s"
+
+msgid "WAVE_CLEANUP"
+msgstr "Derrote os inimigos restantes"
+
+msgid "CARD_ENERGY"
+msgstr "Energia %d / %d"
+
+msgid "CARD_COST"
+msgstr "%s · %d energia"
+
+msgid "CARD_CHOOSE"
+msgstr "Escolha uma carta"
+
+msgid "CARD_REPLACE"
+msgstr "Escolha qual carta será substituída por %s"
+
+msgid "CARD_BACK"
+msgstr "Voltar às opções"
+
+msgid "CARD_WAITING"
+msgstr "Escolha uma carta para iniciar a próxima onda"
+
+msgid "CARD_CLEAVE"
+msgstr "Golpe amplo"
+
+msgid "CARD_CLEAVE_HELP"
+msgstr "Causa 4 de dano aos inimigos na área escolhida."
+
+msgid "CARD_AID"
+msgstr "Primeiros socorros"
+
+msgid "CARD_AID_HELP"
+msgstr "Recupera 7 HP do herói vivo."
+
+msgid "CARD_REPAIR"
+msgstr "Reparo"
+
+msgid "CARD_REPAIR_HELP"
+msgstr "Recupera 18 HP da torre."

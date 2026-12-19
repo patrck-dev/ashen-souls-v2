@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/wave_sample.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/card_sample.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/card_hud.tscn" id="3"]
+[ext_resource type="Resource" path="res://data/cards/test_loadout.tres" id="4"]
+
+[node name="CardSample" instance=ExtResource("1")]
+script = ExtResource("2")
+loadout = ExtResource("4")
+
+[node name="CardHUD" parent="." instance=ExtResource("3")]

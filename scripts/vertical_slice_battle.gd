@@ -2,11 +2,17 @@ extends "res://scripts/composition_sample.gd"
 
 signal completed(result: Dictionary)
 
+const Catalog := preload("res://scripts/cards/collection_catalog.gd")
+const Ledger := preload("res://scripts/stages/run_ledger.gd")
+
 var _run_seconds := 0.0
 var _kills: Dictionary = {}
 var _reported := false
 
 func _ready() -> void:
+	loadout = loadout.duplicate() as CardLoadout
+	loadout.pool = Catalog.eligible("knight", "knight", Ledger.totals()["completed"], loadout.energy_limit)
+	loadout.initial_hand = loadout.pool.slice(0, 2)
 	super()
 	enemies.enemy_defeated.connect(_record_kill)
 	spawn_button.hide()

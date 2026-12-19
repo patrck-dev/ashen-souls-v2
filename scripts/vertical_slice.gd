@@ -109,7 +109,7 @@ func _show_relics() -> void:
 		slot.disabled = true
 		slots.add_child(slot)
 	var filter := OptionButton.new()
-	filter.add_item(tr("COL_ALL"))
+	filter.add_item(tr("RELIC_ALL"))
 	filter.add_item(tr("RELIC_ESSENCE"))
 	_content.add_child(filter)
 	var tile := Button.new()
@@ -131,6 +131,7 @@ func _show_relics() -> void:
 			description.text = tr("MASTERY_ERROR"))
 	_content.add_child(equip)
 	tile.pressed.connect(func() -> void: description.text = tr("RELIC_EFFECT"))
+	filter.item_selected.connect(func(_index: int) -> void: tile.show())
 	_back_action = _show_map
 
 func _select_stage(definition: StageDefinition, title_key: String) -> void:

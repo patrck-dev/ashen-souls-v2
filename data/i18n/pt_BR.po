@@ -203,3 +203,12 @@ msgstr "Requer capacidade permanente de energia %d (atual %d). Combate pendente.
 
 msgid "MAP_BACK"
 msgstr "Voltar ao mapa"
+
+msgid "MAP_DETAILS"
+msgstr "Detalhes da fase"
+
+msgid "MAP_SELECT_HINT"
+msgstr "Selecione uma fase descoberta."
+
+msgid "MAP_PREPARE"
+msgstr "Preparar batalha"

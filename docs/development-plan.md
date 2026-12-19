@@ -114,3 +114,6 @@ Por decisão do desenvolvedor, as 14 Ultimates ficam pendentes até análise ind
 
 ### V2-12.4A — Catálogo ampliado
 30 espécies comuns publicadas; validação no Hero Lab e distribuição dos bônus permanentes das 27 novas espécies pendentes. Fases existentes preservadas; expansão de hordas na V2-12.5. Não considerar meta de desempenho validada.
+
+### V2-12.4B — Bestiary Mastery
+Distribuição provisória: 10 espécies por atributo (ataque de herói, ataque da torre, HP da torre). Três originais mantêm 0,5/1/2%; 27 novas recebem 0,25/0,5/1%, não cumulativos entre ranks da mesma espécie. Máximo de 11% por atributo. Limiares sequenciais 100/250/500 preservados. UI usa a mesma função de bônus do snapshot. Validação Godot pendente; ajuste final na V2-12.9.

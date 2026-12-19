@@ -102,4 +102,4 @@ func _select(index: int) -> void:
 		progress.value = stage_kills
 		progression.add_child(progress)
 		if Store.Attributes.has(id):
-			_label(progression, tr("BX_BONUS") % (Store.Bonuses[i + 1] * 100.0))
+			_label(progression, tr("BX_BONUS") % (Store.bonus(id, i + 1) * 100.0))

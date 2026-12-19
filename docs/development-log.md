@@ -141,3 +141,6 @@ Placeholder informativo localizado em Heroes para todas as classes; sem lógica 
 
 ## V2-12.4A — Catálogo de inimigos
 30 comuns da V1, 27 PNGs originais adicionados, atributos preservados, catálogo ordenado por nível, Hero Lab usa catálogo ampliado. Ondas existentes preservam a sequência das três espécies originais. Bestiary com lista rolável, retrato após descoberta e progressão existente; bônus das 27 novas espécies pendentes de distribuição aprovada. Sem execução Godot; validar F5 antes do aceite. Ultimates permanecem adiadas.
+
+### V2-12.4B — Bestiary Mastery
+Distribuição provisória: 10 espécies por atributo (ataque de herói, ataque da torre, HP da torre). Três originais mantêm 0,5/1/2%; 27 novas recebem 0,25/0,5/1%, não cumulativos entre ranks da mesma espécie. Máximo de 11% por atributo. Limiares sequenciais 100/250/500 preservados. UI usa a mesma função de bônus do snapshot. Validação Godot pendente; ajuste final na V2-12.9.

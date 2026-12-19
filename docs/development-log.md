@@ -239,3 +239,6 @@ R03.2: melhorias com margens internas 14×10, espaçamento entre linhas 10, nome
 
 ## Collection — Modal interno
 Collection: substituído Window por CanvasLayer + CenterContainer e ModalPanel com altura natural, largura mínima 560, overlay 72%, foco restrito ao botão Fechar e restauração ao fechar. Corrige abordagem anterior que produziu janela cortada. Validação visual pendente.
+
+### Collection — Foco do modal
+Removido foco inicial do botão Fechar, preservando Esc e restauração do foco anterior. Commit d0e6a26. Conferência visual pendente.

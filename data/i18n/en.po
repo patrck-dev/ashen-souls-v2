@@ -122,3 +122,57 @@ msgstr "Lancer"
 
 msgid "HERO_NECROMANCER_NAME"
 msgstr "Necromancer"
+
+msgid "SLICE_PREP"
+msgstr "Battle preparation"
+
+msgid "SLICE_STAGE"
+msgstr "First stage · Knight"
+
+msgid "SLICE_RULES"
+msgstr "Survive three waves. Choose cards between waves."
+
+msgid "SLICE_TOTALS"
+msgstr "Victories: %d · Bestiary kills: %d"
+
+msgid "SLICE_START"
+msgstr "Enter battle"
+
+msgid "SLICE_VICTORY"
+msgstr "Victory"
+
+msgid "SLICE_DEFEAT"
+msgstr "Defeat"
+
+msgid "SLICE_TIME"
+msgstr "Battle time: %02d:%02d"
+
+msgid "SLICE_WAVES"
+msgstr "Waves completed: %d / %d"
+
+msgid "SLICE_KILLS"
+msgstr "Enemies defeated"
+
+msgid "SLICE_SOULS"
+msgstr "Hero Souls earned"
+
+msgid "SLICE_SAVED"
+msgstr "Progress saved"
+
+msgid "SLICE_BACK"
+msgstr "Return to preparation"
+
+msgid "SLICE_SAVE_ERROR"
+msgstr "Could not save progress. Retry before leaving."
+
+msgid "SLICE_RETRY"
+msgstr "Retry save"
+
+msgid "SLICE_ENEMY_GOBLIN_ARCHER"
+msgstr "Goblin Archer"
+
+msgid "SLICE_ENEMY_GOBLIN_WARRIOR"
+msgstr "Goblin Warrior"
+
+msgid "SLICE_ENEMY_SKELETON_WARRIOR"
+msgstr "Skeleton Warrior"

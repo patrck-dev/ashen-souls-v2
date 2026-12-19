@@ -16,6 +16,8 @@ Após revisão pelo F5, a seleção voltou a usar as cartas ilustradas da V1. A 
 
 Na revisão do depurador, foram corrigidos os 17 avisos de GDScript da sessão anterior e duas conversões implícitas encontradas nos testes. A análise dos 46 scripts passou com os avisos padrão do GDScript tratados como erros em uma cópia temporária. A suíte e o playtest renderizado com `--debug` emitiram `GODOT_SMOKE_OK`, sem avisos ou erros do Godot na execução verificada.
 
+Correção `fef8cda`: `RunLedger.totals()` retorna contadores zerados quando o diretório isolado ainda não existe, evitando erro na primeira abertura. Reportado pelo desenvolvedor no F5; reteste pendente.
+
 ## Histórico
 
 | Etapa | Entrega e evidências | Situação |

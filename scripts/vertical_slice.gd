@@ -56,6 +56,9 @@ func _show_map() -> void:
 	world.enter.pressed.connect(world.confirm_selection)
 	details.add_child(world.enter)
 	world._inspect(0)
+	var legend := Label.new()
+	legend.text = tr("UI_MAP_LEGEND")
+	_content.add_child(legend)
 
 func _show_collection() -> void:
 	_panel("COL_TITLE")
@@ -84,7 +87,7 @@ func _panel(title_key: String) -> void:
 	_screen.layer = 20
 	add_child(_screen)
 	var background := ColorRect.new()
-	background.color = Color("#141b26")
+	background.color = Color("#101214")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_screen.add_child(background)
 	var margins := MarginContainer.new()
@@ -92,9 +95,9 @@ func _panel(title_key: String) -> void:
 	margins.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margins.theme = PrototypeTheme.build()
 	for side in ["left", "right", "top", "bottom"]:
-		margins.add_theme_constant_override("margin_" + side, 32)
+		margins.add_theme_constant_override("margin_" + side, 20)
 	var shell := VBoxContainer.new()
-	shell.add_theme_constant_override("separation", 18)
+	shell.add_theme_constant_override("separation", 10)
 	margins.add_child(shell)
 	var header := PanelContainer.new()
 	shell.add_child(header)
@@ -144,7 +147,7 @@ func _panel(title_key: String) -> void:
 	nav.add_child(heroes_tab)
 	var title := Label.new()
 	title.text = tr(title_key)
-	title.add_theme_font_size_override("font_size", 32)
+	title.add_theme_font_size_override("font_size", 26)
 	shell.add_child(title)
 	shell.add_child(HSeparator.new())
 	var panel := PanelContainer.new()

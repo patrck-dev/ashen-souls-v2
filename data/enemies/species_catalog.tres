@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="EnemySpeciesCatalog" format=3 uid="uid://c2ecucl141i2y"]
+
+[ext_resource type="Script" uid="uid://dugeybf1dauey" path="res://scripts/combat/enemy_species_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" uid="uid://cxn0h1hob6gm0" path="res://scripts/combat/enemy_species.gd" id="2_species"]
+[ext_resource type="Script" uid="uid://reolc2ribdj" path="res://scripts/combat/enemy_stats.gd" id="3_stats"]
+[ext_resource type="Texture2D" uid="uid://cybjq1867jgx6" path="res://assets/runtime/enemies/goblin_archer.png" id="sheet_goblin_archer"]
+[ext_resource type="Texture2D" uid="uid://dcu2ab0jp1tui" path="res://assets/runtime/enemies/goblin_warrior.png" id="sheet_goblin_warrior"]
+[ext_resource type="Texture2D" uid="uid://bcbhlcspc7iag" path="res://assets/runtime/enemies/skeleton_warrior.png" id="sheet_skeleton_warrior"]
+
+[sub_resource type="Resource" id="stats_goblin_archer"]
+script = ExtResource("3_stats")
+attack_damage = 0.7
+attack_interval = 1.2
+attack_type = 2
+
+[sub_resource type="Resource" id="goblin_archer"]
+script = ExtResource("2_species")
+id = &"goblin_archer"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_goblin_archer")
+visual_scale = 0.75
+catalog_level = 2
+threat_cost = 2
+catalog_stats = SubResource("stats_goblin_archer")
+
+[sub_resource type="Resource" id="stats_goblin_warrior"]
+script = ExtResource("3_stats")
+max_hp = 3
+attack_damage = 0.7
+attack_interval = 1
+move_speed = 45.0
+attack_type = 1
+
+[sub_resource type="Resource" id="goblin_warrior"]
+script = ExtResource("2_species")
+id = &"goblin_warrior"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_goblin_warrior")
+visual_scale = 0.75
+catalog_level = 1
+threat_cost = 1
+catalog_stats = SubResource("stats_goblin_warrior")
+
+[sub_resource type="Resource" id="stats_skeleton_warrior"]
+script = ExtResource("3_stats")
+max_hp = 4
+attack_damage = 0.8
+attack_interval = 1.1
+move_speed = 38.0
+attack_type = 1
+
+[sub_resource type="Resource" id="skeleton_warrior"]
+script = ExtResource("2_species")
+id = &"skeleton_warrior"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_skeleton_warrior")
+catalog_level = 2
+threat_cost = 2
+catalog_stats = SubResource("stats_skeleton_warrior")
+
+[resource]
+script = ExtResource("1_catalog")
+lightweight_pool = Array[ExtResource("2_species")]([SubResource("goblin_warrior"), SubResource("goblin_archer"), SubResource("skeleton_warrior")])

@@ -8,7 +8,9 @@ Novo projeto independente na Godot. O projeto anterior permanece preservado e é
 
 **Plano de desenvolvimento e gates:** [docs/development-plan.md](docs/development-plan.md)
 
-**Etapa atual:** V2-00 — Project Foundation (**planejada**; execução e aceite pendentes).
+**Etapa atual:** V2-00 — Foundation & Selective Migration (**implementada e testada**, com aceite pendente). [Relatório da etapa](docs/reports/v2-00.md) · [Proveniência dos recursos](docs/asset-provenance.md).
+
+Abra este projeto no Godot 4.7.2 e pressione **F5**. A cena de fundação inicia com 24 inimigos. Use **Gerar grupo** e **Eliminar grupo** para conferir a população e o Ashen Fade.
 
 ## Referências
 

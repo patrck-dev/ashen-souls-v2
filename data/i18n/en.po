@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "FOUNDATION_TITLE"
+msgstr "Ashen Souls V2 · Foundation"
+
+msgid "FOUNDATION_SPAWN"
+msgstr "Spawn group"
+
+msgid "FOUNDATION_DEFEAT"
+msgstr "Clear group"
+
+msgid "FOUNDATION_COUNTS"
+msgstr "Active: %d   Defeated: %d   Tower hits: %d"

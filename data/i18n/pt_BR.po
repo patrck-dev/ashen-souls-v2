@@ -1,0 +1,124 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "FOUNDATION_TITLE"
+msgstr "Ashen Souls V2 · Fundação"
+
+msgid "FOUNDATION_SPAWN"
+msgstr "Gerar grupo"
+
+msgid "FOUNDATION_DEFEAT"
+msgstr "Eliminar grupo"
+
+msgid "FOUNDATION_COUNTS"
+msgstr "Ativos: %d   Derrotados: %d   Acertos na torre: %d"
+
+msgid "COMBAT_TITLE"
+msgstr "Ashen Souls V2 · Combate"
+
+msgid "COMBAT_RESTART"
+msgstr "Reiniciar"
+
+msgid "COMBAT_STATUS"
+msgstr "Knight: %d HP   Torre: %d HP   Derrotados: %d"
+
+msgid "COMBAT_DEFEAT"
+msgstr "Torre destruída"
+
+msgid "COMBAT_VICTORY"
+msgstr "Grupo derrotado"
+
+msgid "WAVE_ACTIVE"
+msgstr "Onda %d / %d"
+
+msgid "WAVE_INTERVAL"
+msgstr "Próxima onda em %d s"
+
+msgid "WAVE_CLEANUP"
+msgstr "Derrote os inimigos restantes"
+
+msgid "CARD_ENERGY"
+msgstr "Energia %d / %d"
+
+msgid "CARD_COST"
+msgstr "%s · %d energia"
+
+msgid "CARD_ENERGY_COST"
+msgstr "%d Energia"
+
+msgid "CARD_CHOOSE"
+msgstr "Escolha uma carta"
+
+msgid "CARD_REPLACE"
+msgstr "Escolha qual carta será substituída por %s"
+
+msgid "CARD_BACK"
+msgstr "Voltar às opções"
+
+msgid "CARD_WAITING"
+msgstr "Escolha uma carta para iniciar a próxima onda"
+
+msgid "CARD_CLEAVE"
+msgstr "Golpe amplo"
+
+msgid "CARD_CLEAVE_HELP"
+msgstr "Causa 4 de dano aos inimigos na área escolhida."
+
+msgid "CARD_AID"
+msgstr "Primeiros socorros"
+
+msgid "CARD_AID_HELP"
+msgstr "Recupera 7 HP do herói vivo."
+
+msgid "CARD_REPAIR"
+msgstr "Reparo"
+
+msgid "CARD_REPAIR_HELP"
+msgstr "Recupera 18 HP da torre."
+
+msgid "COMPOSE_RECRUIT"
+msgstr "Recrutar %s"
+
+msgid "COMPOSE_UPGRADE"
+msgstr "Evoluir %s"
+
+msgid "COMPOSE_REVIVE"
+msgstr "Reviver %s"
+
+msgid "COMPOSE_RECRUIT_HELP"
+msgstr "Arraste para um ponto livre para recrutar no nível 1."
+
+msgid "COMPOSE_UPGRADE_HELP"
+msgstr "Arraste sobre o herói vivo correspondente para subir um nível."
+
+msgid "COMPOSE_REVIVE_HELP"
+msgstr "Arraste para um ponto livre para trazer o herói caído no nível conquistado e com metade do HP."
+
+msgid "COMPOSE_STATUS"
+msgstr "Torre: %d HP   Derrotados: %d"
+
+msgid "COMPOSE_ROSTER"
+msgstr "Heróis %d / %d"
+
+msgid "COMPOSE_HP"
+msgstr "%d HP"
+
+msgid "COMPOSE_FALLEN"
+msgstr "Caído"
+
+msgid "COMPOSE_SLOT"
+msgstr "%s · Nv %d · %s"
+
+msgid "HERO_KNIGHT_NAME"
+msgstr "Cavaleiro"
+
+msgid "HERO_GUARDIAN_NAME"
+msgstr "Guardião"
+
+msgid "HERO_LANCER_NAME"
+msgstr "Lanceiro"
+
+msgid "HERO_NECROMANCER_NAME"
+msgstr "Necromante"

@@ -1,0 +1,69 @@
+class_name CardState
+extends RefCounted
+
+signal changed
+
+var config: CardLoadout
+var energy: int
+var essence: int
+var hand: Array[BattleCard]
+var _playing := false
+
+
+func _init(loadout: CardLoadout) -> void:
+	config = loadout
+	energy = mini(config.initial_energy, config.energy_limit)
+	hand = config.initial_hand.slice(0, config.hand_limit)
+
+
+func gain_essence() -> void:
+	if energy >= config.energy_limit:
+		return
+	essence += 1
+	if essence >= config.essence_per_energy:
+		essence = 0
+		energy += 1
+	if not _playing:
+		changed.emit()
+
+
+func can_pay(slot: int, card: BattleCard) -> bool:
+	return slot >= 0 and slot < hand.size() and card != null and hand[slot] == card and energy >= card.cost
+
+
+func play(slot: int, card: BattleCard, validate: Callable, apply: Callable) -> bool:
+	if _playing or not can_pay(slot, card) or not validate.call(card):
+		return false
+	_playing = true
+	energy -= card.cost
+	hand.remove_at(slot)
+	apply.call(card)
+	_playing = false
+	changed.emit()
+	return true
+
+
+func offers(intermission: int) -> Array[BattleCard]:
+	var eligible: Array[BattleCard] = []
+	var ids: Dictionary[StringName, bool] = {}
+	for card in config.pool:
+		if card != null and card.cost <= config.energy_limit and not ids.has(card.id):
+			eligible.append(card)
+			ids[card.id] = true
+	var choices: Array[BattleCard] = []
+	if eligible.is_empty():
+		return choices
+	for offset in mini(3, eligible.size()):
+		choices.append(eligible[(intermission + offset) % eligible.size()])
+	return choices
+
+
+func add_choice(card: BattleCard, replacement := -1) -> bool:
+	if hand.size() < config.hand_limit:
+		hand.append(card)
+	elif replacement >= 0 and replacement < hand.size():
+		hand[replacement] = card
+	else:
+		return false
+	changed.emit()
+	return true

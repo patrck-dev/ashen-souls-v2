@@ -4,6 +4,7 @@ const Battle := preload("res://scenes/vertical_slice_battle.tscn")
 const Ledger := preload("res://scripts/stages/run_ledger.gd")
 
 const PrototypeTheme := preload("res://scripts/ui/prototype_theme.gd")
+const BestiaryView := preload("res://scripts/ui/bestiary_view.gd")
 const GlobalView := preload("res://scripts/ui/global_mastery_view.gd")
 const GlobalStore := preload("res://scripts/stages/global_mastery.gd")
 const MasteryView := preload("res://scripts/ui/hero_mastery_view.gd")
@@ -84,6 +85,13 @@ func _show_global() -> void:
 	_content.add_child(view)
 	_back_action = _show_map
 
+func _show_bestiary() -> void:
+	_panel("BX_TITLE")
+	var view := BestiaryView.new()
+	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_content.add_child(view)
+	_back_action = _show_map
+
 func _select_stage(definition: StageDefinition, title_key: String) -> void:
 	_selected_stage = definition
 	_selected_title = title_key
@@ -123,7 +131,7 @@ func _panel(title_key: String) -> void:
 	map_tab.text = tr("MAP_TITLE")
 	map_tab.toggle_mode = true
 	map_tab.button_pressed = title_key == "MAP_TITLE"
-	map_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE"]
+	map_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE"]
 	map_tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	map_tab.pressed.connect(func() -> void:
 		if title_key != "MAP_TITLE":
@@ -135,7 +143,7 @@ func _panel(title_key: String) -> void:
 	collection_tab.text = tr("COL_TITLE")
 	collection_tab.toggle_mode = true
 	collection_tab.button_pressed = title_key == "COL_TITLE"
-	collection_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE"]
+	collection_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE"]
 	collection_tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	collection_tab.pressed.connect(func() -> void:
 		if title_key != "COL_TITLE":
@@ -147,7 +155,7 @@ func _panel(title_key: String) -> void:
 	heroes_tab.text = tr("MASTERY_TITLE")
 	heroes_tab.toggle_mode = true
 	heroes_tab.button_pressed = title_key == "MASTERY_TITLE"
-	heroes_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE"]
+	heroes_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE"]
 	heroes_tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	heroes_tab.pressed.connect(func() -> void:
 		if title_key != "MASTERY_TITLE":
@@ -159,13 +167,24 @@ func _panel(title_key: String) -> void:
 	global_tab.text = tr("GM_TITLE")
 	global_tab.toggle_mode = true
 	global_tab.button_pressed = title_key == "GM_TITLE"
-	global_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE"]
+	global_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE"]
 	global_tab.pressed.connect(func() -> void:
 		if title_key != "GM_TITLE":
 			_show_global()
 		else:
 			global_tab.set_pressed_no_signal(true))
 	nav.add_child(global_tab)
+	var bestiary_tab := Button.new()
+	bestiary_tab.text = tr("BX_TITLE")
+	bestiary_tab.toggle_mode = true
+	bestiary_tab.button_pressed = title_key == "BX_TITLE"
+	bestiary_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE", "GM_TITLE", "BX_TITLE"]
+	bestiary_tab.pressed.connect(func() -> void:
+		if title_key != "BX_TITLE":
+			_show_bestiary()
+		else:
+			bestiary_tab.set_pressed_no_signal(true))
+	nav.add_child(bestiary_tab)
 	var title := Label.new()
 	title.text = tr(title_key)
 	title.add_theme_font_size_override("font_size", 26)

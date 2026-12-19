@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=30 format=3]
+[gd_resource type="Theme" load_steps=31 format=3]
 
 [ext_resource type="FontFile" path="res://assets/runtime/ui/fonts/NotoSans.ttf" id="1"]
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/normal.svg" id="frame_normal"]
@@ -199,6 +199,18 @@ texture_margin_bottom = 14.0
 content_margin_bottom = 12.0
 draw_center = false
 
+[sub_resource type="StyleBoxFlat" id="popup_solid"]
+bg_color = Color(0.098039, 0.105882, 0.113725, 1)
+border_color = Color(0.47451, 0.38824, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+content_margin_left = 14.0
+content_margin_right = 14.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
 [resource]
 default_font = ExtResource("1")
 default_font_size = 16
@@ -258,7 +270,7 @@ DetailPanel/styles/panel = SubResource("detail")
 PopupPanel/styles/panel = SubResource("modal")
 AcceptDialog/styles/panel = SubResource("modal")
 TooltipPanel/styles/panel = SubResource("panel")
-PopupMenu/styles/panel = SubResource("panel")
+PopupMenu/styles/panel = SubResource("popup_solid")
 PrimaryButton/styles/normal = SubResource("primary")
 NavTab/styles/pressed = SubResource("selected")
 ProgressBar/styles/background = SubResource("track")

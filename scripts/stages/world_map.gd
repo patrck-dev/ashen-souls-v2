@@ -6,18 +6,22 @@ const First := preload("res://data/stages/first_stage.tres")
 const PathA := preload("res://data/stages/knight_path_a.tres")
 const PathB := preload("res://data/stages/knight_path_b.tres")
 const Nodes := [
-	{"id": "first_stage", "title": "MAP_FIRST", "point": Vector2(100, 170), "stage": First},
-	{"id": "knight_path_a", "title": "MAP_PATH_A", "point": Vector2(320, 70), "stage": PathA},
-	{"id": "knight_path_b", "title": "MAP_PATH_B", "point": Vector2(540, 170), "stage": PathB},
-	{"id": "boss_gate", "title": "MAP_BOSS", "point": Vector2(760, 70), "stage": null, "minimum_max_energy": 4}
+	{"id": "first_stage", "title": "MAP_FIRST", "point": Vector2(100, 240), "stage": First},
+	{"id": "knight_path_a", "title": "MAP_PATH_A", "point": Vector2(280, 125), "stage": PathA},
+	{"id": "knight_path_b", "title": "MAP_PATH_B", "point": Vector2(460, 240), "stage": PathB},
+	{"id": "boss_gate", "title": "MAP_BOSS", "point": Vector2(640, 125), "stage": null, "minimum_max_energy": 4}
 ]
 const Edges := [Vector2i(0, 1), Vector2i(1, 2), Vector2i(2, 3)]
 var completed: Dictionary = {}
 var visible_nodes: Dictionary = {}
 var permanent_max_energy := 3
+var selected_index := -1
+var detail: Label
+var enter: Button
+var node_buttons: Dictionary = {}
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(860, 300)
+	custom_minimum_size = Vector2(740, 420)
 	visible_nodes[0] = true
 	for edge in Edges:
 		if completed.has(Nodes[edge.x]["id"]):
@@ -30,19 +34,40 @@ func _ready() -> void:
 		var entry: Dictionary = Nodes[index]
 		var button := Button.new()
 		var point: Vector2 = entry["point"]
-		button.position = point - Vector2(90, 30)
-		button.size = Vector2(180, 60)
+		button.position = point - Vector2(76, 34)
+		button.size = Vector2(152, 68)
+		button.toggle_mode = true
+		button.add_theme_font_size_override("font_size", 15)
 		button.text = tr(entry["title"])
 		if completed.has(entry["id"]):
 			button.text += "\n" + tr("MAP_COMPLETE")
 		if entry["stage"] == null:
-			button.disabled = true
+			button.disabled = false
 			button.text += "\n" + tr("MAP_LOCKED")
 			button.tooltip_text = tr("MAP_BOSS_GATE") % [entry["minimum_max_energy"], permanent_max_energy]
-		else:
-			button.pressed.connect(_select.bind(index))
+		button.pressed.connect(_inspect.bind(index))
 		add_child(button)
+		node_buttons[index] = button
 	queue_redraw()
+
+func _inspect(index: int) -> void:
+	if not visible_nodes.has(index):
+		return
+	selected_index = index
+	for key in node_buttons:
+		node_buttons[key].set_pressed_no_signal(key == index)
+	var entry: Dictionary = Nodes[index]
+	if detail != null:
+		detail.text = tr(entry["title"]) + "\n\n"
+		if entry["stage"] == null:
+			detail.text += tr("MAP_BOSS_GATE") % [entry["minimum_max_energy"], permanent_max_energy]
+		else:
+			detail.text += tr("HERO_KNIGHT_NAME") + "\n" + tr("SLICE_RULES")
+	if enter != null:
+		enter.disabled = entry["stage"] == null
+
+func confirm_selection() -> void:
+	_select(selected_index)
 
 func _select(index: int) -> void:
 	if not visible_nodes.has(index):
@@ -52,6 +77,10 @@ func _select(index: int) -> void:
 		stage_selected.emit(entry["stage"], entry["title"])
 
 func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#171c24"))
+	for x in range(20, int(size.x), 40):
+		for y in range(20, int(size.y), 40):
+			draw_circle(Vector2(x, y), 1.0, Color("#303640"))
 	for edge in Edges:
 		if visible_nodes.has(edge.x) and visible_nodes.has(edge.y):
 			draw_line(Nodes[edge.x]["point"], Nodes[edge.y]["point"], Color("#a68b58"), 2.0, true)

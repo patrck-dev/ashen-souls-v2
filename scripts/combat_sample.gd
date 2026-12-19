@@ -37,6 +37,7 @@ func _ready() -> void:
 func _create_actor(definition: HeroConfig, rank: int, point: Vector2,
 		hp_override := 0.0, power_override := 0.0) -> BattleHero:
 	var actor := BattleHero.new()
+	actor.mastery_levels = _mastery_for(definition)
 	actor.position = point
 	$Actors.add_child(actor)
 	var regeneration := 0.0 if definition == Skeleton else _base_hero_regeneration()
@@ -46,6 +47,10 @@ func _create_actor(definition: HeroConfig, rank: int, point: Vector2,
 	actor.health.changed.connect(_hero_health_changed)
 	_actors.append(actor)
 	return actor
+
+
+func _mastery_for(_definition: HeroConfig) -> Dictionary:
+	return {}
 
 
 func _actor_departed(actor: BattleHero) -> void:

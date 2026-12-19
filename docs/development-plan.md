@@ -2,7 +2,7 @@
 
 **Hub documental V2:** https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/V2 — [GDD](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/gdd.html), [Design técnico](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md), [Telas](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html) e [Guided Experience](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/guided-experience.html). O plano neste repositório é o espelho operacional da cópia central V2; manter conteúdo sincronizado em futuras mudanças.
 
-**Status atual:** R05.2 Relics implementada, aguardando aceite visual. R05.1 aprovada.
+**Status atual:** R06 aprovada; R07.1 integração publicada, aguardando conferência.
 
 ## 1. Ambientes e fontes de verdade
 
@@ -204,3 +204,6 @@ R05 aceita. R06.1 Main Menu: entrada padrão com título e ações em coluna à 
 
 ## R06.2 — Settings
 R06.1 aceita. R06.2 Settings: modal central opaco, idioma EN/PT-BR, tela cheia e volume master, aplicar/cancelar/Esc, persistência separada em user://ui_settings.cfg. Sem reset de progresso ou alteração de saves. Validação F5 pendente.
+
+## R07.1 — Integração
+R06 aceita pelo desenvolvedor. R07.1 integração: retorno explícito ao menu principal no rodapé do App Shell e via Esc; removido foco automático da aba World ao entrar; modal Settings libera foco anterior e restaura ao cancelar. Revisão estática focal, sem validação runtime. Gate R07 permanece aberto para conferência visual e navegação; artes definitivas e gameplay fora do escopo.

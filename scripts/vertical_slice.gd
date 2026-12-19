@@ -144,13 +144,10 @@ func _show_map() -> void:
 	else:
 		legend.free()
 	_button("LAB_TITLE", _show_hero_lab)
-	if use_shell:
-		var world_tab := _screen.get_node("AppShell/Margins/Layout/Navigation/World") as Button
-		world_tab.grab_focus.call_deferred()
 
 
 func _map_shell(active_tab: int = 0) -> void:
-	_back_action = Callable()
+	_back_action = _show_main_menu
 	if is_instance_valid(_screen):
 		_screen.queue_free()
 	_screen = CanvasLayer.new()
@@ -172,6 +169,11 @@ func _map_shell(active_tab: int = 0) -> void:
 			tab.pressed.connect(func() -> void: tab.set_pressed_no_signal(true))
 		else:
 			tab.pressed.connect(actions[i])
+	var menu := Button.new()
+	menu.text = tr("UI_BACK_MENU")
+	menu.custom_minimum_size.y = 32
+	menu.pressed.connect(_show_main_menu)
+	_footer.add_child(menu)
 
 func _show_hero_lab() -> void:
 	var return_focus: Control = _footer.get_child(0)
@@ -912,6 +914,9 @@ func _load_menu_settings() -> void:
 func _show_settings() -> void:
 	var overlay := ColorRect.new()
 	overlay.color = Color(0, 0, 0, 0.72)
+	var previous_focus := get_viewport().gui_get_focus_owner()
+	if is_instance_valid(previous_focus):
+		previous_focus.release_focus()
 	_screen.add_child(overlay)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.theme = preload("res://resources/ui/ashen_theme.tres")
@@ -977,6 +982,8 @@ func _show_settings() -> void:
 	var dismiss := func() -> void:
 		_back_action = previous_back
 		overlay.queue_free()
+		if is_instance_valid(previous_focus):
+			previous_focus.grab_focus()
 	_back_action = dismiss
 	cancel.pressed.connect(dismiss)
 	apply.pressed.connect(func() -> void:

@@ -1070,3 +1070,6 @@ msgstr "Apply"
 
 msgid "UI_SETTINGS_ERROR"
 msgstr "Could not save settings."
+
+msgid "UI_BACK_MENU"
+msgstr "Main menu"

@@ -6,10 +6,16 @@ const Thresholds := [100, 250, 500]
 const Bonuses := [0.0, 0.005, 0.01, 0.02]
 const Attributes := {"goblin_warrior":"attack", "goblin_archer":"tower_attack", "skeleton_warrior":"tower_hp"}
 
+static func stage_progress(kills: int, index: int) -> int:
+	var previous := 0
+	for i in range(index):
+		previous += int(Thresholds[i])
+	return clampi(kills - previous, 0, int(Thresholds[index]))
+
 static func rank(kills: int) -> int:
 	var result := 0
-	for threshold in Thresholds:
-		if kills >= threshold:
+	for i in Thresholds.size():
+		if stage_progress(kills, i) == int(Thresholds[i]):
 			result += 1
 	return result
 

@@ -944,3 +944,60 @@ msgstr "Lobisomem"
 
 msgid "BX_PENDING"
 msgstr "Bônus permanente a definir"
+
+msgid "UI_LAB_TITLE"
+msgstr "Sistema visual"
+
+msgid "UI_LAB_INTRO"
+msgstr "Componentes nativos • prévia isolada"
+
+msgid "UI_LAB_CONTINUE"
+msgstr "Continuar"
+
+msgid "UI_LAB_SECONDARY"
+msgstr "Voltar"
+
+msgid "UI_LAB_SELECTED"
+msgstr "Selecionado"
+
+msgid "UI_LAB_LOCKED"
+msgstr "Bloqueado"
+
+msgid "UI_LAB_TOOLTIP"
+msgstr "Prévia de interação"
+
+msgid "UI_LAB_WORLD"
+msgstr "Mundo"
+
+msgid "UI_LAB_HEROES"
+msgstr "Heróis"
+
+msgid "UI_LAB_MASTERY"
+msgstr "Maestria"
+
+msgid "UI_LAB_RELICS"
+msgstr "Relíquias"
+
+msgid "UI_LAB_RANK"
+msgstr "Rank de Maestria — 8 / 15"
+
+msgid "UI_LAB_ATTACK"
+msgstr "Poder de ataque"
+
+msgid "UI_LAB_ATTACK_BODY"
+msgstr "Bônus atual: +6%"
+
+msgid "UI_LAB_REQUIREMENTS"
+msgstr "Requisitos"
+
+msgid "UI_LAB_REQUIREMENTS_BODY"
+msgstr "Rank necessário: Elite"
+
+msgid "UI_LAB_ALL"
+msgstr "Todos"
+
+msgid "UI_LAB_LONG"
+msgstr "Prévia de texto longo: os requisitos de progressão permanente e de equipamento devem permanecer legíveis na menor resolução suportada."
+
+msgid "UI_LAB_FOOTER"
+msgstr "Apenas demonstração — sem alterações no combate ou nos saves."

@@ -8,6 +8,7 @@
 
 - **Projeto V2:** o desenvolvedor já criou uma pasta local independente, acessível ao Codex. **Usar a pasta existente, sem criar outra, sem presumir seu caminho e sem recriar `project.godot`.**
 - **Repositório V2:** https://github.com/patrck-dev/ashen-souls-v2 — destino exclusivo do código e assets da nova versão. Já contém `project.godot` inicial; verificar estado local/remoto antes de modificar ou sincronizar. A ligação Git local/remota deve ser conferida, não presumida.
+- **Branch de trabalho:** desenvolver a V2 exclusivamente na `main` a partir da integração de `codex/v2-00`. Usar `origin/main` como referência remota e conferir a branch e a revisão local antes de iniciar cada etapa. [Main no GitHub](https://github.com/patrck-dev/ashen-souls-v2/tree/main)
 - **Projeto V1:** pasta local antiga também acessível ao Codex; fonte de consulta e cópia seletiva **somente leitura**. Repositório: https://github.com/patrck-dev/ashen-souls .
 - **Especificação técnica principal (normativa):** https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md
 - **Referência visual/estrutural (não normativa):** https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html

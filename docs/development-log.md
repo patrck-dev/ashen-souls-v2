@@ -31,6 +31,8 @@ A meta de 500 inimigos simultâneos a 60 FPS em combate completo segue pendente 
 
 ## Manutenção
 
+Após a integração de `codex/v2-00` na `main`, o desenvolvimento da V2 segue exclusivamente na branch `main`. O merge foi verificado no GitHub e o commit `96dec67` passou na importação e nos cinco testes de cena em uma cópia limpa. A V2-05 parte dessa linha de trabalho. [Main no GitHub](https://github.com/patrck-dev/ashen-souls-v2/tree/main)
+
 Atualizar o estado atual e o histórico a cada entrega, teste relevante ou aceite. Registrar o resultado verificável, as pendências e a próxima etapa. Usar os relatórios de etapa para os detalhes técnicos.
 
 [Plano operacional](development-plan.md) · [Central oficial da V2](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/)

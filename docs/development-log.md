@@ -89,3 +89,6 @@ V2-09 aceita pelo desenvolvedor após correção Skin → PrototypeTheme (9152cd
 - Marcos provisórios conforme design: 100/250/500, bônus acumulados 0,5/1/2%. Associação provisória: Warrior ataque de heróis, Archer ataque da torre, Skeleton HP da torre. Snapshot no início da partida; heróis via AttributeResolver, torre combina multiplicadores existentes; invocações não recebem bônus direto duplicado.
 - Aba Bestiary conforme screens.html: resumo, roster, perfil, progressão; placeholder geométrico, nomes ocultos até descoberta. Sem Find on Map, sprites ou descrição final nesta etapa.
 - Testar F5, descoberta, contagem após vitória e derrota, persistência, marcos e efeito real, ausência de duplicação ao reabrir. Sem execução local; não editar saves reais. Abandono não registra abates no fluxo atual. Parar antes de V2-11.
+
+### Ajuste aprovado — progressão sequencial do Bestiary
+Cada rank exige abates adicionais: I 100, II 250, III 500; totais acumulados 100/350/850. UI e bônus usam o mesmo cálculo stage_progress. Abates históricos preservados; ranks e bônus derivados recalculados pelos novos limites (podem diminuir). Casos de fronteira esperados: 28→28/0/0; 100→100/0/0; 101→100/1/0; 350→100/250/0; 850→100/250/500. Sem execução Godot; aguarda F5.

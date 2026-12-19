@@ -3,6 +3,10 @@ extends Node
 const Battle := preload("res://scenes/vertical_slice_battle.tscn")
 const Ledger := preload("res://scripts/stages/run_ledger.gd")
 
+const WorldMap := preload("res://scripts/stages/world_map.gd")
+var _selected_stage: StageDefinition
+var _selected_title: String
+
 var _battle: Node
 var _screen: CanvasLayer
 var _content: VBoxContainer
@@ -10,6 +14,18 @@ var _run_id: String
 var _result: Dictionary
 
 func _ready() -> void:
+	_show_map()
+
+func _show_map() -> void:
+	_panel("MAP_TITLE")
+	var world := WorldMap.new()
+	world.completed = Ledger.totals()["completed"]
+	world.stage_selected.connect(_select_stage)
+	_content.add_child(world)
+
+func _select_stage(definition: StageDefinition, title_key: String) -> void:
+	_selected_stage = definition
+	_selected_title = title_key
 	_show_preparation()
 
 func _panel(title_key: String) -> void:
@@ -47,7 +63,7 @@ func _button(key: String, action: Callable) -> void:
 
 func _show_preparation() -> void:
 	_panel("SLICE_PREP")
-	_label(tr("SLICE_STAGE"))
+	_label(tr(_selected_title) + " · " + tr("HERO_KNIGHT_NAME"))
 	_label(tr("SLICE_RULES"))
 	var totals := Ledger.totals()
 	var kill_total := 0
@@ -57,12 +73,14 @@ func _show_preparation() -> void:
 	for key in totals["souls"]:
 		_label("%s: %d" % [tr(HeroConfig.name_key(StringName(key))), totals["souls"][key]])
 	_button("SLICE_START", _start)
+	_button("MAP_BACK", _show_map)
 
 func _start() -> void:
 	_screen.queue_free()
 	_screen = null
 	_run_id = Crypto.new().generate_random_bytes(16).hex_encode()
 	_battle = Battle.instantiate()
+	_battle.set("stage", _selected_stage)
 	_battle.connect("completed", _finish)
 	add_child(_battle)
 
@@ -88,7 +106,7 @@ func _show_results() -> void:
 			_label("%s: +%d" % [tr(HeroConfig.name_key(StringName(key))), _result["souls"][key]])
 	if saved:
 		_label(tr("SLICE_SAVED"))
-		_button("SLICE_BACK", _show_preparation)
+		_button("MAP_BACK", _show_map)
 	else:
 		_label(tr("SLICE_SAVE_ERROR"))
 		_button("SLICE_RETRY", _show_results)

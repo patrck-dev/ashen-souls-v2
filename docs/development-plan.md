@@ -2,7 +2,7 @@
 
 **Hub documental V2:** https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/V2 — [GDD](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/gdd.html), [Design técnico](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md), [Telas](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html) e [Guided Experience](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/guided-experience.html). O plano neste repositório é o espelho operacional da cópia central V2; manter conteúdo sincronizado em futuras mudanças.
 
-**Status atual:** R03.2 Heroes implementada, aguardando aceite visual. R03.1 aprovada.
+**Status atual:** R04 Global Mastery implementada, aguardando aceite visual. R03 aprovada.
 
 ## 1. Ambientes e fontes de verdade
 
@@ -189,3 +189,6 @@ R03.1 aceita pelo desenvolvedor. R03.2 primeira revisão: Heroes integrado ao Ap
 
 ## R03.2 — Revisão visual
 R03.2 revisão: Cavaleiro inicial no topo, demais classes ordenadas pelo nome localizado; UpgradeRow com borda simples de 1 px, UpgradeProgress sem moldura ornamental, espaçamento reduzido, botões de largura mínima uniforme com tooltip para textos longos, tipografia secundária compacta. Sem alteração de custos, efeitos ou saves. Validação visual pendente.
+
+## R04 — Global Mastery
+R03 aceita pelo desenvolvedor. R04 primeira revisão: Global Mastery integrada ao App Shell, grafo existente preservado, painel de detalhes, legenda localizada e contornos simples dos nós. Store, posições relativas, dependências, custos e saves inalterados. Validação visual F5 pendente.

@@ -2,6 +2,7 @@ extends VBoxContainer
 
 const Store := preload("res://scripts/stages/global_mastery.gd")
 const PrototypeTheme := preload("res://scripts/ui/prototype_theme.gd")
+var refined_visual := false
 var state: Dictionary
 var selected := 0
 var graph: Control
@@ -13,20 +14,39 @@ var nodes: Array[Button] = []
 func _ready() -> void:
 	summary = Label.new()
 	add_child(summary)
+	if refined_visual:
+		add_theme_constant_override("separation", 12)
+		summary.add_theme_font_size_override("font_size", 16)
 	var layout := HBoxContainer.new()
 	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(layout)
 	graph = Control.new()
-	graph.custom_minimum_size = Vector2(600, 340)
+	graph.custom_minimum_size = Vector2(420, 340) if refined_visual else Vector2(600, 340)
 	graph.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	layout.add_child(graph)
+	if refined_visual:
+		layout.add_theme_constant_override("separation", 12)
+		var frame := PanelContainer.new()
+		frame.theme_type_variation = &"DetailPanel"
+		frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		layout.add_child(frame)
+		frame.add_child(graph)
+	else:
+		layout.add_child(graph)
 	graph.draw.connect(_draw_graph)
 	graph.resized.connect(_position_nodes)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size.x = 300
+	panel.custom_minimum_size.x = 280 if refined_visual else 300
+	if refined_visual:
+		panel.theme_type_variation = &"DetailPanel"
 	layout.add_child(panel)
 	var side := VBoxContainer.new()
 	panel.add_child(side)
+	if refined_visual:
+		side.add_theme_constant_override("separation", 14)
+		var heading := Label.new()
+		heading.text = tr("GM_TITLE")
+		heading.add_theme_font_size_override("font_size", 20)
+		side.add_child(heading)
 	detail = Label.new()
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -35,6 +55,13 @@ func _ready() -> void:
 	buy.text = tr("GM_BUY")
 	buy.pressed.connect(_purchase)
 	side.add_child(buy)
+	if refined_visual:
+		buy.custom_minimum_size.y = 40
+		buy.add_theme_font_size_override("font_size", 14)
+		var legend := Label.new()
+		legend.text = tr("GM_LEGEND")
+		legend.add_theme_font_size_override("font_size", 13)
+		add_child(legend)
 	for i in Store.Nodes.size():
 		var button := Button.new()
 		button.custom_minimum_size = Vector2(54,54)
@@ -80,11 +107,15 @@ func _refresh() -> void:
 			if mode != "normal":
 				fill = "#51432e"
 			var style := PrototypeTheme.surface(fill, node["color"], 27)
+			if refined_visual:
+				style.set_border_width_all(1 if mode == "normal" else 2)
 			style.set_content_margin_all(0)
 			button.add_theme_stylebox_override(mode, style)
 		button.set_pressed_no_signal(i == selected)
 	var entry: Dictionary = Store.Nodes[selected]
 	detail.text = _node_title(entry) + "\n\n" + tr("GM_COST") % entry["cost"]
+	if refined_visual:
+		detail.text += "\n\n" + tr("GM_OWNED" if state["owned"].has(entry["id"]) else ("GM_AVAILABLE" if Store.available(entry, state) else "GM_LOCKED"))
 	buy.disabled = not Store.available(entry,state) or int(state["balance"]) < int(entry["cost"])
 	_position_nodes()
 

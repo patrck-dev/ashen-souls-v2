@@ -1028,3 +1028,15 @@ msgstr "Fechar"
 
 msgid "MASTERY_BUY_SHORT"
 msgstr "Melhorar · %d"
+
+msgid "GM_LEGEND"
+msgstr "✓ Adquirida   + Disponível   × Bloqueada"
+
+msgid "GM_OWNED"
+msgstr "Adquirida"
+
+msgid "GM_AVAILABLE"
+msgstr "Disponível"
+
+msgid "GM_LOCKED"
+msgstr "Bloqueada"

@@ -242,3 +242,6 @@ Collection: substituído Window por CanvasLayer + CenterContainer e ModalPanel c
 
 ### Collection — Foco do modal
 Removido foco inicial do botão Fechar, preservando Esc e restauração do foco anterior. Commit d0e6a26. Conferência visual pendente.
+
+## R04 — Global Mastery
+R03 aceita pelo desenvolvedor. R04 primeira revisão: Global Mastery integrada ao App Shell, grafo existente preservado, painel de detalhes, legenda localizada e contornos simples dos nós. Store, posições relativas, dependências, custos e saves inalterados. Validação visual F5 pendente.

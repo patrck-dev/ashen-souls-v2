@@ -206,8 +206,13 @@ func _show_heroes() -> void:
 	_back_action = _show_map
 
 func _show_global() -> void:
-	_panel("GM_TITLE")
+	var refined := not OS.get_cmdline_user_args().has("--legacy-ui")
+	if refined:
+		_map_shell(3)
+	else:
+		_panel("GM_TITLE")
 	var view := GlobalView.new()
+	view.refined_visual = refined
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(view)
 	_back_action = _show_map

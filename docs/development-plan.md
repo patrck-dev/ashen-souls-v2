@@ -73,7 +73,7 @@ Após cada etapa, registrar em `docs/reports/v2-XX.md`: escopo executado, arquiv
 
 Manter o [registro de desenvolvimento](development-log.md) atualizado com a etapa corrente, as entregas, os testes e as pendências.
 
-**Próximo gate:** validar V2-09 antes de V2-10. [Relatório](reports/v2-09.md).
+**Próximo gate:** validar V2-10 antes de V2-11. [Relatório](reports/v2-10.md).
 
 ## Revisão de fidelidade estrutural — screens.html
 

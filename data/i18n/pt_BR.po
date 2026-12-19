@@ -425,3 +425,9 @@ msgstr "Desequipar"
 
 msgid "RELIC_REWARD"
 msgstr "Relíquia desbloqueada: %s"
+
+msgid "RELIC_FREE_READY"
+msgstr "Primeira carta gratuita"
+
+msgid "RELIC_ALL"
+msgstr "Todas as relíquias"

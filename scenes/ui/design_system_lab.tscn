@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Theme" path="res://resources/ui/ashen_theme.tres" id="1"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/components/section_panel.tscn" id="2"]
+
+[sub_resource type="ButtonGroup" id="NavGroup"]
 
 [node name="DesignSystemLab" type="Control"]
 layout_mode = 3
@@ -97,6 +101,7 @@ theme_type_variation = &"NavTab"
 custom_minimum_size = Vector2(0, 32)
 size_flags_horizontal = 3
 toggle_mode = true
+button_group = SubResource("NavGroup")
 button_pressed = true
 text = "UI_LAB_WORLD"
 
@@ -106,6 +111,7 @@ theme_type_variation = &"NavTab"
 custom_minimum_size = Vector2(0, 32)
 size_flags_horizontal = 3
 toggle_mode = true
+button_group = SubResource("NavGroup")
 button_pressed = false
 text = "UI_LAB_HEROES"
 
@@ -115,6 +121,7 @@ theme_type_variation = &"NavTab"
 custom_minimum_size = Vector2(0, 32)
 size_flags_horizontal = 3
 toggle_mode = true
+button_group = SubResource("NavGroup")
 button_pressed = false
 text = "UI_LAB_MASTERY"
 
@@ -124,6 +131,7 @@ theme_type_variation = &"NavTab"
 custom_minimum_size = Vector2(0, 32)
 size_flags_horizontal = 3
 toggle_mode = true
+button_group = SubResource("NavGroup")
 button_pressed = false
 text = "UI_LAB_RELICS"
 
@@ -141,12 +149,10 @@ value = 8
 [node name="Panels" type="HBoxContainer" parent="Margin/Scroll/Content"]
 layout_mode = 2
 
-[node name="Attack" type="PanelContainer" parent="Margin/Scroll/Content/Panels"]
+[node name="Attack" parent="Margin/Scroll/Content/Panels" instance=ExtResource("2")]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"SectionPanel"
 
-[node name="Content" type="VBoxContainer" parent="Margin/Scroll/Content/Panels/Attack"]
+[node name="Content" parent="Margin/Scroll/Content/Panels/Attack" index="0"]
 layout_mode = 2
 
 [node name="Title" type="Label" parent="Margin/Scroll/Content/Panels/Attack/Content"]
@@ -159,12 +165,10 @@ layout_mode = 2
 text = "UI_LAB_ATTACK_BODY"
 autowrap_mode = 3
 
-[node name="Requirements" type="PanelContainer" parent="Margin/Scroll/Content/Panels"]
+[node name="Requirements" parent="Margin/Scroll/Content/Panels" instance=ExtResource("2")]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"SectionPanel"
 
-[node name="Content" type="VBoxContainer" parent="Margin/Scroll/Content/Panels/Requirements"]
+[node name="Content" parent="Margin/Scroll/Content/Panels/Requirements" index="0"]
 layout_mode = 2
 
 [node name="Title" type="Label" parent="Margin/Scroll/Content/Panels/Requirements/Content"]
@@ -199,3 +203,6 @@ layout_mode = 2
 theme_type_variation = &"Caption"
 text = "UI_LAB_FOOTER"
 autowrap_mode = 3
+
+[editable path="Margin/Scroll/Content/Panels/Attack"]
+[editable path="Margin/Scroll/Content/Panels/Requirements"]

@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=31 format=3]
+[gd_resource type="Theme" load_steps=32 format=3]
 
 [ext_resource type="FontFile" path="res://assets/runtime/ui/fonts/NotoSans.ttf" id="1"]
 [ext_resource type="Texture2D" path="res://assets/runtime/ui/frames/normal.svg" id="frame_normal"]
@@ -211,6 +211,18 @@ content_margin_right = 14.0
 content_margin_top = 12.0
 content_margin_bottom = 12.0
 
+[sub_resource type="StyleBoxFlat" id="popup_item_hover"]
+bg_color = Color(0.843137, 0.717647, 0.478431, 0.12)
+border_color = Color(0.54902, 0.443137, 0.270588, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
 [resource]
 default_font = ExtResource("1")
 default_font_size = 16
@@ -283,7 +295,7 @@ VScrollBar/styles/scroll = SubResource("track")
 VScrollBar/styles/grabber = SubResource("fill")
 VScrollBar/styles/grabber_highlight = SubResource("hover")
 VScrollBar/styles/grabber_pressed = SubResource("hover")
-PopupMenu/styles/hover = SubResource("hover")
+PopupMenu/styles/hover = SubResource("popup_item_hover")
 PopupMenu/colors/font_color = Color(0.93333, 0.91373, 0.87451, 1)
 PopupMenu/colors/font_hover_color = Color(0.84314, 0.71765, 0.47843, 1)
 HBoxContainer/constants/separation = 8

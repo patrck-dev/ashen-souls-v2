@@ -4,6 +4,8 @@ const Battle := preload("res://scenes/vertical_slice_battle.tscn")
 const Ledger := preload("res://scripts/stages/run_ledger.gd")
 
 const PrototypeTheme := preload("res://scripts/ui/prototype_theme.gd")
+const MasteryView := preload("res://scripts/ui/hero_mastery_view.gd")
+const MasteryStore := preload("res://scripts/stages/hero_mastery.gd")
 const Collection := preload("res://scripts/ui/collection_view.gd")
 const WorldMap := preload("res://scripts/stages/world_map.gd")
 var _selected_stage: StageDefinition
@@ -62,6 +64,13 @@ func _show_collection() -> void:
 	_content.add_child(view)
 	_back_action = _show_map
 
+func _show_heroes() -> void:
+	_panel("MASTERY_TITLE")
+	var view := MasteryView.new()
+	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_content.add_child(view)
+	_back_action = _show_map
+
 func _select_stage(definition: StageDefinition, title_key: String) -> void:
 	_selected_stage = definition
 	_selected_title = title_key
@@ -101,10 +110,10 @@ func _panel(title_key: String) -> void:
 	map_tab.text = tr("MAP_TITLE")
 	map_tab.toggle_mode = true
 	map_tab.button_pressed = title_key == "MAP_TITLE"
-	map_tab.disabled = title_key != "MAP_TITLE" and title_key != "COL_TITLE"
+	map_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE"]
 	map_tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	map_tab.pressed.connect(func() -> void:
-		if title_key == "COL_TITLE":
+		if title_key != "MAP_TITLE":
 			_show_map()
 		else:
 			map_tab.set_pressed_no_signal(true))
@@ -113,14 +122,26 @@ func _panel(title_key: String) -> void:
 	collection_tab.text = tr("COL_TITLE")
 	collection_tab.toggle_mode = true
 	collection_tab.button_pressed = title_key == "COL_TITLE"
-	collection_tab.disabled = title_key != "MAP_TITLE" and title_key != "COL_TITLE"
+	collection_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE"]
 	collection_tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	collection_tab.pressed.connect(func() -> void:
-		if title_key == "MAP_TITLE":
+		if title_key != "COL_TITLE":
 			_show_collection()
 		else:
 			collection_tab.set_pressed_no_signal(true))
 	nav.add_child(collection_tab)
+	var heroes_tab := Button.new()
+	heroes_tab.text = tr("MASTERY_TITLE")
+	heroes_tab.toggle_mode = true
+	heroes_tab.button_pressed = title_key == "MASTERY_TITLE"
+	heroes_tab.disabled = title_key not in ["MAP_TITLE", "COL_TITLE", "MASTERY_TITLE"]
+	heroes_tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	heroes_tab.pressed.connect(func() -> void:
+		if title_key != "MASTERY_TITLE":
+			_show_heroes()
+		else:
+			heroes_tab.set_pressed_no_signal(true))
+	nav.add_child(heroes_tab)
 	var title := Label.new()
 	title.text = tr(title_key)
 	title.add_theme_font_size_override("font_size", 32)
@@ -165,8 +186,9 @@ func _show_preparation() -> void:
 	for count in totals["kills"].values():
 		kill_total += int(count)
 	_label(tr("SLICE_TOTALS") % [totals["victories"], kill_total])
-	for key in totals["souls"]:
-		_label("%s: %d" % [tr(HeroConfig.name_key(StringName(key))), totals["souls"][key]])
+	var balances: Dictionary = MasteryStore.snapshot()["balances"]
+	for key in balances:
+		_label("%s: %d" % [tr(HeroConfig.name_key(StringName(key))), balances[key]])
 	_button("SLICE_START", _start)
 	_button("MAP_BACK", _show_map)
 	_back_action = _show_map

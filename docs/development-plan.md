@@ -74,3 +74,7 @@ Após cada etapa, registrar em `docs/reports/v2-XX.md`: escopo executado, arquiv
 Manter o [registro de desenvolvimento](development-log.md) atualizado com a etapa corrente, as entregas, os testes e as pendências.
 
 **Próximo gate:** validar subset V2-08 antes de V2-09. [Relatório](reports/v2-08.md).
+
+## Revisão de fidelidade estrutural — screens.html
+
+Referência obrigatória: https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html (seções World Map, Collection, Heroes). Preservar diagramação, proporções, navegação, estados e fluxos; substituir somente decoração por geometria. Collection agora tem visão geral, contagem por classe, galeria vertical de cartas e diálogo de detalhes; Heroes tem roster, perfil central e melhorias à direita com categorias pendentes desativadas; mapa tem composição radial de referência, posições responsivas e legenda. Shell mais compacto. Sem novas imagens ou alterações de combate/save. Ainda pendentes zoom/pan e filtros do mapa, filtros de custo/tipo da coleção, atributos/habilidades/arsenal do perfil e fidelidade visual em runtime. Não copiar dados simulados do HTML. Revisão parcial publicada, reteste F5 antes de V2-09. Commits até d902e53.

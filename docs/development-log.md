@@ -138,3 +138,6 @@ V2-12.2 aprovada pelo desenvolvedor. Seis categorias, gates Adept, ranks até As
 
 ### V2-12.3B — Ultimate adiada pelo desenvolvedor
 Placeholder informativo localizado em Heroes para todas as classes; sem lógica de combate. Análise individual de VFX e aprovação de cada Ultimate necessárias antes da implementação. Nenhuma alteração de save ou combate. F5 pendente.
+
+## V2-12.4A — Catálogo de inimigos
+30 comuns da V1, 27 PNGs originais adicionados, atributos preservados, catálogo ordenado por nível, Hero Lab usa catálogo ampliado. Ondas existentes preservam a sequência das três espécies originais. Bestiary com lista rolável, retrato após descoberta e progressão existente; bônus das 27 novas espécies pendentes de distribuição aprovada. Sem execução Godot; validar F5 antes do aceite. Ultimates permanecem adiadas.

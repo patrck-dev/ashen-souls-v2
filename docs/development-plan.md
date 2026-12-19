@@ -111,3 +111,6 @@ Implementação de referência publicada: Varkhan com barra de HP e intervalo de
 
 ### V2-12.3B — Ultimate Skills: implementação adiada
 Por decisão do desenvolvedor, as 14 Ultimates ficam pendentes até análise individual da galeria de VFX e aprovação de identidade, efeitos, parâmetros e recursos visuais. A tela Heroes indica a existência prevista da Ultimate e o marco Elite (15 MP), sem habilidade executável, desbloqueio funcional, cooldown, dano ou efeitos fictícios. A proposta anterior de efeitos e cooldowns não está aprovada. A pendência não bloqueia o planejamento da V2-12.4 após validação da Mastery.
+
+### V2-12.4A — Catálogo ampliado
+30 espécies comuns publicadas; validação no Hero Lab e distribuição dos bônus permanentes das 27 novas espécies pendentes. Fases existentes preservadas; expansão de hordas na V2-12.5. Não considerar meta de desempenho validada.

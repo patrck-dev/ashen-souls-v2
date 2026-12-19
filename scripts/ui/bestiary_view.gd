@@ -26,7 +26,12 @@ func _ready() -> void:
 	add_child(layout)
 	var list := VBoxContainer.new()
 	list.custom_minimum_size.x = 220
-	layout.add_child(list)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size.x = 240
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	layout.add_child(scroll)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
 	for i in Store.Species.lightweight_pool.size():
 		var species: EnemySpecies = Store.Species.lightweight_pool[i]
 		var count := int(state["kills"].get(String(species.id), 0))
@@ -69,9 +74,16 @@ func _select(index: int) -> void:
 	var count := int(state["kills"].get(id, 0))
 	var rank := Store.rank(count)
 	_label(profile, tr("SLICE_ENEMY_" + id.to_upper()) if count > 0 else tr("BX_UNKNOWN"), 26)
-	var portrait := ColorRect.new()
-	portrait.color = Color("#292722")
+	var portrait := TextureRect.new()
 	portrait.custom_minimum_size.y = 160
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if count > 0 and species.legacy_sheet != null:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = species.legacy_sheet
+		atlas.region = Rect2(Vector2.ZERO, species.legacy_sheet.get_size() / 2.0)
+		portrait.texture = atlas
 	profile.add_child(portrait)
 	if count == 0:
 		_label(profile, tr("BX_DISCOVER_HINT"))
@@ -79,7 +91,7 @@ func _select(index: int) -> void:
 	_label(profile, tr("BX_KILLS") % count)
 	_label(profile, tr("BX_LEVEL") % species.catalog_level)
 	_label(progression, tr("BX_MASTERY"), 24)
-	_label(progression, tr("BX_" + String(Store.Attributes[id]).to_upper()))
+	_label(progression, tr("BX_" + String(Store.Attributes.get(id, "PENDING")).to_upper()))
 	for i in Store.Thresholds.size():
 		var threshold: int = Store.Thresholds[i]
 		var heading := ["BX_STUDIED", "BX_HUNTED", "BX_MASTERED"]
@@ -89,4 +101,5 @@ func _select(index: int) -> void:
 		progress.max_value = threshold
 		progress.value = stage_kills
 		progression.add_child(progress)
-		_label(progression, tr("BX_BONUS") % (Store.Bonuses[i + 1] * 100.0))
+		if Store.Attributes.has(id):
+			_label(progression, tr("BX_BONUS") % (Store.Bonuses[i + 1] * 100.0))

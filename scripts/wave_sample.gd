@@ -74,7 +74,12 @@ func _regenerate_hero(delta: float) -> void:
 
 
 func _admit_enemy(sector: WaveEntry.Sector, sequence: int) -> bool:
-	var pool := Catalog.lightweight_pool
+	var pool: Array[EnemySpecies] = []
+	for id in [&"goblin_warrior", &"goblin_archer", &"skeleton_warrior"]:
+		for entry in Catalog.lightweight_pool:
+			if entry.id == id:
+				pool.append(entry)
+				break
 	var species := pool[sequence % pool.size()]
 	var size := get_viewport_rect().size
 	var start := Vector2(32.0, 96.0)

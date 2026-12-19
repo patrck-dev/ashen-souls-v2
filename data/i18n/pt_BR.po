@@ -770,3 +770,177 @@ msgstr "Implementação pendente"
 
 msgid "MASTERY_ULTIMATE_ELITE"
 msgstr "Desbloqueio previsto: Elite (15 MP)"
+
+msgid "SLICE_ENEMY_BONE_SPIDER"
+msgstr "Aranha de Ossos"
+
+msgid "BX_SPECIES_BONE_SPIDER"
+msgstr "Aranha de Ossos"
+
+msgid "SLICE_ENEMY_BRANCH_GOLEM"
+msgstr "Golem de Galhos"
+
+msgid "BX_SPECIES_BRANCH_GOLEM"
+msgstr "Golem de Galhos"
+
+msgid "SLICE_ENEMY_COFFIN_SLUG"
+msgstr "Lesma de Caixão"
+
+msgid "BX_SPECIES_COFFIN_SLUG"
+msgstr "Lesma de Caixão"
+
+msgid "SLICE_ENEMY_CRYSTAL_BEAST"
+msgstr "Fera de Cristal"
+
+msgid "BX_SPECIES_CRYSTAL_BEAST"
+msgstr "Fera de Cristal"
+
+msgid "SLICE_ENEMY_CURSED_SCARECROW"
+msgstr "Espantalho Amaldiçoado"
+
+msgid "BX_SPECIES_CURSED_SCARECROW"
+msgstr "Espantalho Amaldiçoado"
+
+msgid "SLICE_ENEMY_EVIL_TREANT"
+msgstr "Ent Maligno"
+
+msgid "BX_SPECIES_EVIL_TREANT"
+msgstr "Ent Maligno"
+
+msgid "SLICE_ENEMY_FROST_WRAITH"
+msgstr "Espectro de Gelo"
+
+msgid "BX_SPECIES_FROST_WRAITH"
+msgstr "Espectro de Gelo"
+
+msgid "BX_SPECIES_GOBLIN_ARCHER"
+msgstr "Arqueiro Goblin"
+
+msgid "SLICE_ENEMY_GOBLIN_ASSASSIN"
+msgstr "Assassino Goblin"
+
+msgid "BX_SPECIES_GOBLIN_ASSASSIN"
+msgstr "Assassino Goblin"
+
+msgid "SLICE_ENEMY_GOBLIN_MAGE"
+msgstr "Mago Goblin"
+
+msgid "BX_SPECIES_GOBLIN_MAGE"
+msgstr "Mago Goblin"
+
+msgid "BX_SPECIES_GOBLIN_WARRIOR"
+msgstr "Guerreiro Goblin"
+
+msgid "SLICE_ENEMY_HEADLESS_WARRIOR"
+msgstr "Guerreiro Sem Cabeça"
+
+msgid "BX_SPECIES_HEADLESS_WARRIOR"
+msgstr "Guerreiro Sem Cabeça"
+
+msgid "SLICE_ENEMY_KOBOLD_ARCHER"
+msgstr "Arqueiro Kobold"
+
+msgid "BX_SPECIES_KOBOLD_ARCHER"
+msgstr "Arqueiro Kobold"
+
+msgid "SLICE_ENEMY_LANTERN_WRAITH"
+msgstr "Espectro da Lanterna"
+
+msgid "BX_SPECIES_LANTERN_WRAITH"
+msgstr "Espectro da Lanterna"
+
+msgid "SLICE_ENEMY_MUSHROOM_MONSTER"
+msgstr "Monstro Cogumelo"
+
+msgid "BX_SPECIES_MUSHROOM_MONSTER"
+msgstr "Monstro Cogumelo"
+
+msgid "SLICE_ENEMY_ORC_WARRIOR"
+msgstr "Guerreiro Orc"
+
+msgid "BX_SPECIES_ORC_WARRIOR"
+msgstr "Guerreiro Orc"
+
+msgid "SLICE_ENEMY_PLAGUE_DOCTOR"
+msgstr "Médico da Peste"
+
+msgid "BX_SPECIES_PLAGUE_DOCTOR"
+msgstr "Médico da Peste"
+
+msgid "SLICE_ENEMY_PURPLE_INSECT_DEMON"
+msgstr "Demônio Inseto Roxo"
+
+msgid "BX_SPECIES_PURPLE_INSECT_DEMON"
+msgstr "Demônio Inseto Roxo"
+
+msgid "SLICE_ENEMY_SKELETAL_BISHOP"
+msgstr "Bispo Esquelético"
+
+msgid "BX_SPECIES_SKELETAL_BISHOP"
+msgstr "Bispo Esquelético"
+
+msgid "SLICE_ENEMY_SKELETON_BUTCHER"
+msgstr "Açougueiro Esqueleto"
+
+msgid "BX_SPECIES_SKELETON_BUTCHER"
+msgstr "Açougueiro Esqueleto"
+
+msgid "SLICE_ENEMY_SKELETON_CHAIN_WHIPPER"
+msgstr "Esqueleto com Chicote de Corrente"
+
+msgid "BX_SPECIES_SKELETON_CHAIN_WHIPPER"
+msgstr "Esqueleto com Chicote de Corrente"
+
+msgid "SLICE_ENEMY_SKELETON_CRAWLER"
+msgstr "Esqueleto Rastejante"
+
+msgid "BX_SPECIES_SKELETON_CRAWLER"
+msgstr "Esqueleto Rastejante"
+
+msgid "SLICE_ENEMY_SKELETON_DAGGER_THROWER"
+msgstr "Esqueleto Arremessador de Adagas"
+
+msgid "BX_SPECIES_SKELETON_DAGGER_THROWER"
+msgstr "Esqueleto Arremessador de Adagas"
+
+msgid "BX_SPECIES_SKELETON_WARRIOR"
+msgstr "Guerreiro Esqueleto"
+
+msgid "SLICE_ENEMY_SKULL_CRAB"
+msgstr "Caranguejo Caveira"
+
+msgid "BX_SPECIES_SKULL_CRAB"
+msgstr "Caranguejo Caveira"
+
+msgid "SLICE_ENEMY_SORCERER"
+msgstr "Feiticeiro"
+
+msgid "BX_SPECIES_SORCERER"
+msgstr "Feiticeiro"
+
+msgid "SLICE_ENEMY_SPECTRAL_JELLYFISH"
+msgstr "Água-viva Espectral"
+
+msgid "BX_SPECIES_SPECTRAL_JELLYFISH"
+msgstr "Água-viva Espectral"
+
+msgid "SLICE_ENEMY_SPIKED_TOAD"
+msgstr "Sapo Espinhoso"
+
+msgid "BX_SPECIES_SPIKED_TOAD"
+msgstr "Sapo Espinhoso"
+
+msgid "SLICE_ENEMY_UNDEAD_HOUND"
+msgstr "Cão Morto-vivo"
+
+msgid "BX_SPECIES_UNDEAD_HOUND"
+msgstr "Cão Morto-vivo"
+
+msgid "SLICE_ENEMY_WEREWOLF"
+msgstr "Lobisomem"
+
+msgid "BX_SPECIES_WEREWOLF"
+msgstr "Lobisomem"
+
+msgid "BX_PENDING"
+msgstr "Bônus permanente a definir"

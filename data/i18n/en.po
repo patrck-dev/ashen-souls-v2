@@ -770,3 +770,177 @@ msgstr "Not implemented yet"
 
 msgid "MASTERY_ULTIMATE_ELITE"
 msgstr "Planned unlock: Elite (15 MP)"
+
+msgid "SLICE_ENEMY_BONE_SPIDER"
+msgstr "Bone Spider"
+
+msgid "BX_SPECIES_BONE_SPIDER"
+msgstr "Bone Spider"
+
+msgid "SLICE_ENEMY_BRANCH_GOLEM"
+msgstr "Branch Golem"
+
+msgid "BX_SPECIES_BRANCH_GOLEM"
+msgstr "Branch Golem"
+
+msgid "SLICE_ENEMY_COFFIN_SLUG"
+msgstr "Coffin Slug"
+
+msgid "BX_SPECIES_COFFIN_SLUG"
+msgstr "Coffin Slug"
+
+msgid "SLICE_ENEMY_CRYSTAL_BEAST"
+msgstr "Crystal Beast"
+
+msgid "BX_SPECIES_CRYSTAL_BEAST"
+msgstr "Crystal Beast"
+
+msgid "SLICE_ENEMY_CURSED_SCARECROW"
+msgstr "Cursed Scarecrow"
+
+msgid "BX_SPECIES_CURSED_SCARECROW"
+msgstr "Cursed Scarecrow"
+
+msgid "SLICE_ENEMY_EVIL_TREANT"
+msgstr "Evil Treant"
+
+msgid "BX_SPECIES_EVIL_TREANT"
+msgstr "Evil Treant"
+
+msgid "SLICE_ENEMY_FROST_WRAITH"
+msgstr "Frost Wraith"
+
+msgid "BX_SPECIES_FROST_WRAITH"
+msgstr "Frost Wraith"
+
+msgid "BX_SPECIES_GOBLIN_ARCHER"
+msgstr "Goblin Archer"
+
+msgid "SLICE_ENEMY_GOBLIN_ASSASSIN"
+msgstr "Goblin Assassin"
+
+msgid "BX_SPECIES_GOBLIN_ASSASSIN"
+msgstr "Goblin Assassin"
+
+msgid "SLICE_ENEMY_GOBLIN_MAGE"
+msgstr "Goblin Mage"
+
+msgid "BX_SPECIES_GOBLIN_MAGE"
+msgstr "Goblin Mage"
+
+msgid "BX_SPECIES_GOBLIN_WARRIOR"
+msgstr "Goblin Warrior"
+
+msgid "SLICE_ENEMY_HEADLESS_WARRIOR"
+msgstr "Headless Warrior"
+
+msgid "BX_SPECIES_HEADLESS_WARRIOR"
+msgstr "Headless Warrior"
+
+msgid "SLICE_ENEMY_KOBOLD_ARCHER"
+msgstr "Kobold Archer"
+
+msgid "BX_SPECIES_KOBOLD_ARCHER"
+msgstr "Kobold Archer"
+
+msgid "SLICE_ENEMY_LANTERN_WRAITH"
+msgstr "Lantern Wraith"
+
+msgid "BX_SPECIES_LANTERN_WRAITH"
+msgstr "Lantern Wraith"
+
+msgid "SLICE_ENEMY_MUSHROOM_MONSTER"
+msgstr "Mushroom Monster"
+
+msgid "BX_SPECIES_MUSHROOM_MONSTER"
+msgstr "Mushroom Monster"
+
+msgid "SLICE_ENEMY_ORC_WARRIOR"
+msgstr "Orc Warrior"
+
+msgid "BX_SPECIES_ORC_WARRIOR"
+msgstr "Orc Warrior"
+
+msgid "SLICE_ENEMY_PLAGUE_DOCTOR"
+msgstr "Plague Doctor"
+
+msgid "BX_SPECIES_PLAGUE_DOCTOR"
+msgstr "Plague Doctor"
+
+msgid "SLICE_ENEMY_PURPLE_INSECT_DEMON"
+msgstr "Purple Insect Demon"
+
+msgid "BX_SPECIES_PURPLE_INSECT_DEMON"
+msgstr "Purple Insect Demon"
+
+msgid "SLICE_ENEMY_SKELETAL_BISHOP"
+msgstr "Skeletal Bishop"
+
+msgid "BX_SPECIES_SKELETAL_BISHOP"
+msgstr "Skeletal Bishop"
+
+msgid "SLICE_ENEMY_SKELETON_BUTCHER"
+msgstr "Skeleton Butcher"
+
+msgid "BX_SPECIES_SKELETON_BUTCHER"
+msgstr "Skeleton Butcher"
+
+msgid "SLICE_ENEMY_SKELETON_CHAIN_WHIPPER"
+msgstr "Skeleton Chain Whipper"
+
+msgid "BX_SPECIES_SKELETON_CHAIN_WHIPPER"
+msgstr "Skeleton Chain Whipper"
+
+msgid "SLICE_ENEMY_SKELETON_CRAWLER"
+msgstr "Skeleton Crawler"
+
+msgid "BX_SPECIES_SKELETON_CRAWLER"
+msgstr "Skeleton Crawler"
+
+msgid "SLICE_ENEMY_SKELETON_DAGGER_THROWER"
+msgstr "Skeleton Dagger Thrower"
+
+msgid "BX_SPECIES_SKELETON_DAGGER_THROWER"
+msgstr "Skeleton Dagger Thrower"
+
+msgid "BX_SPECIES_SKELETON_WARRIOR"
+msgstr "Skeleton Warrior"
+
+msgid "SLICE_ENEMY_SKULL_CRAB"
+msgstr "Skull Crab"
+
+msgid "BX_SPECIES_SKULL_CRAB"
+msgstr "Skull Crab"
+
+msgid "SLICE_ENEMY_SORCERER"
+msgstr "Sorcerer"
+
+msgid "BX_SPECIES_SORCERER"
+msgstr "Sorcerer"
+
+msgid "SLICE_ENEMY_SPECTRAL_JELLYFISH"
+msgstr "Spectral Jellyfish"
+
+msgid "BX_SPECIES_SPECTRAL_JELLYFISH"
+msgstr "Spectral Jellyfish"
+
+msgid "SLICE_ENEMY_SPIKED_TOAD"
+msgstr "Spiked Toad"
+
+msgid "BX_SPECIES_SPIKED_TOAD"
+msgstr "Spiked Toad"
+
+msgid "SLICE_ENEMY_UNDEAD_HOUND"
+msgstr "Undead Hound"
+
+msgid "BX_SPECIES_UNDEAD_HOUND"
+msgstr "Undead Hound"
+
+msgid "SLICE_ENEMY_WEREWOLF"
+msgstr "Werewolf"
+
+msgid "BX_SPECIES_WEREWOLF"
+msgstr "Werewolf"
+
+msgid "BX_PENDING"
+msgstr "Permanent bonus pending"

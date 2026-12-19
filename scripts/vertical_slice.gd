@@ -318,26 +318,74 @@ func _finish(result: Dictionary) -> void:
 	_battle = null
 	_show_results()
 
+func _result_line(parent: VBoxContainer, value: String, heading := false) -> void:
+	var label := Label.new()
+	label.text = value
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", 20 if heading else 17)
+	if heading:
+		label.add_theme_color_override("font_color", Color("#d9b77a"))
+	parent.add_child(label)
+
+func _result_column(parent: HBoxContainer, heading: String) -> VBoxContainer:
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	parent.add_child(panel)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 8)
+	panel.add_child(column)
+	_result_line(column, heading, true)
+	column.add_child(HSeparator.new())
+	return column
+
 func _show_results() -> void:
 	var saved := Ledger.commit_run(_run_id, _result) == OK
 	_panel("SLICE_VICTORY" if _result["won"] else "SLICE_DEFEAT")
-	_label(tr("SLICE_TIME") % [floori(float(_result["seconds"]) / 60.0), int(_result["seconds"]) % 60])
-	_label(tr("SLICE_WAVES") % [_result["waves"], _result["wave_total"]])
-	_label(tr("SLICE_KILLS"))
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_content.add_child(scroll)
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 12)
+	scroll.add_child(body)
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 12)
+	body.add_child(columns)
+	var performance := _result_column(columns, tr("RESULT_PERFORMANCE"))
+	_result_line(performance, tr("SLICE_TIME") % [floori(float(_result["seconds"]) / 60.0), int(_result["seconds"]) % 60])
+	_result_line(performance, tr("SLICE_WAVES") % [_result["waves"], _result["wave_total"]])
+	var kills := _result_column(columns, tr("SLICE_KILLS"))
+	var kill_total := 0
 	for key in _result["kills"]:
-		_label("%s: %d" % [tr("SLICE_ENEMY_" + String(key).to_upper()), _result["kills"][key]])
-	_label(tr("GM_REWARD") % int(_result.get("ashes", 0)))
-	_label(tr("SLICE_SOULS"))
+		kill_total += int(_result["kills"][key])
+	_result_line(kills, tr("RESULT_TOTAL_KILLS") % kill_total, true)
+	for key in _result["kills"]:
+		_result_line(kills, "%s: %d" % [tr("SLICE_ENEMY_" + String(key).to_upper()), _result["kills"][key]])
+	var rewards := _result_column(columns, tr("RESULT_REWARDS"))
+	_result_line(rewards, tr("GM_REWARD") % int(_result.get("ashes", 0)))
+	_result_line(rewards, tr("SLICE_SOULS"), true)
 	if _result["souls"].is_empty():
-		_label("0")
+		_result_line(rewards, "0")
 	else:
 		for key in _result["souls"]:
-			_label("%s: +%d" % [tr(HeroConfig.name_key(StringName(key))), _result["souls"][key]])
+			_result_line(rewards, "%s: +%d" % [tr(HeroConfig.name_key(StringName(key))), _result["souls"][key]])
+	if saved and _new_relic:
+		var relic_panel := PanelContainer.new()
+		body.add_child(relic_panel)
+		var relic_column := VBoxContainer.new()
+		relic_panel.add_child(relic_column)
+		_result_line(relic_column, tr("RELIC_REWARD") % tr("RELIC_EMBER"), true)
+		_result_line(relic_column, tr("RELIC_EFFECT"))
+	var status := Label.new()
+	status.text = tr("SLICE_SAVED" if saved else "SLICE_SAVE_ERROR")
+	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.add_theme_font_size_override("font_size", 16)
+	_footer.add_child(status)
 	if saved:
-		if _new_relic:
-			_label(tr("RELIC_REWARD") % tr("RELIC_EMBER"))
-		_label(tr("SLICE_SAVED"))
 		_button("MAP_BACK", _show_map)
+		_back_action = _show_map
 	else:
-		_label(tr("SLICE_SAVE_ERROR"))
 		_button("SLICE_RETRY", _show_results)

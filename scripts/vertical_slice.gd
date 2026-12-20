@@ -205,6 +205,14 @@ func _apply_shell_background(shell: Control, active_tab: int) -> void:
 	artwork.add_child(shade)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel := shell.get_node("Margins/Layout/Panel") as PanelContainer
+	# Independent fill: the nine-slice frame has draw_center disabled.
+	var content_shade := ColorRect.new()
+	content_shade.name = "ContentShade"
+	content_shade.color = Color(0.025, 0.028, 0.035, 0.64)
+	content_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content_shade.show_behind_parent = true
+	panel.add_child(content_shade, false, Node.INTERNAL_MODE_FRONT)
+	content_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var original := panel.get_theme_stylebox("panel")
 	var translucent := original.duplicate() as StyleBox
 	if translucent is StyleBoxTexture:

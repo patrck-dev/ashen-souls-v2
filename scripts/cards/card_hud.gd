@@ -20,6 +20,8 @@ const Style: SoulCardStyle = preload("res://data/ui/soul_card_style.tres")
 @onready var drop: DropSurface = $DropSurface
 
 var _motion: Tween
+var _reward_origin := Transform2D.IDENTITY
+var _reward_slot := -1
 var _hovered_hand: CardView
 var _aimed_hand: CardView
 var _cursor_owned := false
@@ -96,7 +98,7 @@ func _process(_delta: float) -> void:
 	_cursor_owned = cursor_active
 
 
-func _layout_hand() -> void:
+func _layout_hand(animate := false) -> void:
 	_hand_viewport_width = get_viewport().get_visible_rect().size.x
 	var count := hand_row.get_child_count()
 	var card_size := Style.face_size() * 0.55
@@ -110,7 +112,7 @@ func _layout_hand() -> void:
 		if button == _aimed_hand:
 			button.aim_pose(_hand_viewport_width, true)
 		else:
-			button.hand_pose(button == _hovered_hand, true)
+			button.hand_pose(button == _hovered_hand, not animate)
 
 
 func refresh(state: CardState, allow_cards: bool) -> void:
@@ -124,13 +126,16 @@ func refresh(state: CardState, allow_cards: bool) -> void:
 	if hand_row.get_child_count() != state.hand.size():
 		drop.cancel_drag()
 		_hovered_hand = null
-		_clear(hand_row)
-		for slot in state.hand.size():
+		var previous_count := hand_row.get_child_count()
+		if previous_count > state.hand.size():
+			_clear(hand_row)
+			previous_count = 0
+		for slot in range(previous_count, state.hand.size()):
 			var button := CardView.new()
 			hand_row.add_child(button)
 			button.build_hand()
 			button.slot = slot
-		_layout_hand()
+		_layout_hand(_reward_slot >= 0)
 	for slot in state.hand.size():
 		var button := hand_row.get_child(slot) as CardView
 		var card := state.hand[slot]
@@ -140,6 +145,26 @@ func refresh(state: CardState, allow_cards: bool) -> void:
 		button.drag_enabled = allow_cards and state.can_pay(slot, card)
 		button.disabled = not button.drag_enabled
 		button.modulate.a = 1.0 if button.drag_enabled or button == _hovered_hand else 0.68
+
+	if _reward_slot >= 0 and _reward_slot < hand_row.get_child_count():
+		var incoming := hand_row.get_child(_reward_slot) as CardView
+		_reward_slot = -1
+		incoming.stop_highlight()
+		var local_pose := hand_row.get_global_transform_with_canvas().affine_inverse() * _reward_origin
+		incoming.visual.scale = local_pose.get_scale()
+		incoming.visual.rotation = local_pose.get_rotation()
+		incoming.position = local_pose.origin - incoming.visual.position - incoming.visual.pivot_offset + local_pose.basis_xform(incoming.visual.pivot_offset)
+		incoming.hand_pose(false)
+		incoming.z_index = 55
+		var settle := create_tween()
+		settle.tween_interval(0.19)
+		settle.tween_callback(func() -> void:
+			if is_instance_valid(incoming) and incoming != _hovered_hand and incoming != _aimed_hand:
+				incoming.z_index = incoming.slot)
+
+
+func prepare_reward(slot: int) -> void:
+	_reward_slot = slot
 
 
 func _draw_energy_pips() -> void:
@@ -159,7 +184,7 @@ func offer(choices: Array[BattleCard]) -> void:
 		var view := _make_card(choice_row, false)
 		view.set_card(card)
 		view.disabled = true
-		view.pressed.connect(_select.bind(view, func() -> void: choice_pressed.emit(card)))
+		view.pressed.connect(_select.bind(view, func() -> void: choice_pressed.emit(card), false))
 	_reveal()
 
 
@@ -170,7 +195,7 @@ func replace(hand: Array[BattleCard], card: BattleCard) -> void:
 		var view := _make_card(choice_row, false)
 		view.set_card(hand[slot])
 		view.disabled = true
-		view.pressed.connect(_select.bind(view, func() -> void: replacement_pressed.emit(slot)))
+		view.pressed.connect(_select.bind(view, func() -> void: replacement_pressed.emit(slot), true))
 	_reveal()
 
 
@@ -209,7 +234,7 @@ func _enable(view: CardView) -> void:
 	view.disabled = false
 
 
-func _select(selected: CardView, resolved: Callable) -> void:
+func _select(selected: CardView, resolved: Callable, replacing: bool) -> void:
 	if selected.disabled:
 		return
 	_stop_motion()
@@ -221,17 +246,13 @@ func _select(selected: CardView, resolved: Callable) -> void:
 		view.stop_highlight()
 		if view == selected:
 			view.z_index = 2
-			var center_x := choice_row.get_global_rect().get_center().x - view.get_global_rect().get_center().x
-			_motion.tween_property(view.visual, "position", Vector2(center_x, 0), Style.selection_duration)
-			_motion.tween_property(view.visual, "scale", Vector2.ONE * Style.selection_scale, Style.selection_duration)
-			_motion.tween_property(view.glow, "modulate:a", 1.0, Style.selection_duration)
+			view.glow.modulate.a = 0.0
+			if not replacing:
+				_reward_origin = view.visual.get_global_transform_with_canvas()
 		else:
 			_motion.tween_property(view.visual, "position:y", 230.0, Style.rejected_exit).set_trans(
 				Style.exit_curve as Tween.TransitionType)
 			_motion.tween_property(view.visual, "modulate:a", 0.0, Style.rejected_exit)
-	if DisplayServer.get_name() != "headless":
-		_motion.chain().tween_callback(selected.burn)
-		_motion.chain().tween_interval(Style.burn_duration)
 	_motion.chain().tween_callback(resolved)
 
 

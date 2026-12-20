@@ -578,3 +578,7 @@ Leque, descrição e transições aprovados manualmente. Hover reduzido de 0,86 
 ## Seleção e mira de cartas
 
 Hover com margem inferior 6, escala 0,70 e sombra dourada discreta sem borda. Clique arma carta e anima para canto inferior direito (0,65); segundo clique válido aplica via resolver existente, ESC cancela sem custo. Cursor mão/mira; bloqueio de reposicionamento durante mira. Cancelamento em oferta, indisponibilidade ou troca de carta. Validação F5 pendente.
+
+## Aquisição visual de cartas
+
+Removida queima na seleção de recompensa. Rejeitadas mantêm saída original; carta adquirida anima da posição da oferta até slot real da mão, com reorganização do leque. Mão cheia preserva escolha de substituição. Regras de aquisição intactas. Validação F5 pendente.

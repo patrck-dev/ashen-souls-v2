@@ -73,6 +73,8 @@ func _choose(card: BattleCard) -> void:
 	if not _offer_is_valid(card):
 		_refresh_offer()
 		return
+	if cards.hand.size() < cards.config.hand_limit:
+		card_hud.prepare_reward(cards.hand.size())
 	if cards.add_choice(card):
 		_finish_choice()
 	else:
@@ -85,8 +87,10 @@ func _replace(slot: int) -> void:
 		return
 	if not _offer_is_valid(_offered):
 		_refresh_offer()
-	elif cards.add_choice(_offered, slot):
-		_finish_choice()
+	else:
+		card_hud.prepare_reward(slot)
+		if cards.add_choice(_offered, slot):
+			_finish_choice()
 
 
 func _back() -> void:

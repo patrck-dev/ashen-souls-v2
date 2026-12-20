@@ -2,6 +2,8 @@
 
 [ext_resource type="Theme" path="res://resources/ui/ashen_theme.tres" id="1"]
 
+[sub_resource type="StyleBoxEmpty" id="ContentNoFrame"]
+
 [node name="AppShell" type="ColorRect" unique_id=2059612004]
 texture_filter = 2
 anchors_preset = 15
@@ -28,60 +30,53 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Brand" type="Label" parent="Margins/Layout" unique_id=1790559061]
+[node name="Header" type="HBoxContainer" parent="Margins/Layout"]
 layout_mode = 2
-theme_type_variation = &"Heading"
-text = "ASHEN SOULS"
+theme_override_constants/separation = 12
 
-[node name="Navigation" type="HBoxContainer" parent="Margins/Layout" unique_id=398432775]
+[node name="Navigation" type="HBoxContainer" parent="Margins/Layout/Header" unique_id=398432775]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="World" type="Button" parent="Margins/Layout/Navigation" unique_id=1026179962]
+[node name="World" type="Button" parent="Margins/Layout/Header/Navigation" unique_id=1026179962]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-size_flags_horizontal = 3
 theme_type_variation = &"NavTab"
 toggle_mode = true
 text = "MAP_TITLE"
 
-[node name="Collection" type="Button" parent="Margins/Layout/Navigation" unique_id=103169875]
+[node name="Collection" type="Button" parent="Margins/Layout/Header/Navigation" unique_id=103169875]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-size_flags_horizontal = 3
 theme_type_variation = &"NavTab"
 toggle_mode = true
 text = "COL_TITLE"
 
-[node name="Heroes" type="Button" parent="Margins/Layout/Navigation" unique_id=1559499413]
+[node name="Heroes" type="Button" parent="Margins/Layout/Header/Navigation" unique_id=1559499413]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-size_flags_horizontal = 3
 theme_type_variation = &"NavTab"
 toggle_mode = true
 text = "MASTERY_TITLE"
 
-[node name="Mastery" type="Button" parent="Margins/Layout/Navigation" unique_id=2110444150]
+[node name="Mastery" type="Button" parent="Margins/Layout/Header/Navigation" unique_id=2110444150]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-size_flags_horizontal = 3
 theme_type_variation = &"NavTab"
 toggle_mode = true
 text = "GM_TITLE"
 
-[node name="Bestiary" type="Button" parent="Margins/Layout/Navigation" unique_id=1205789495]
+[node name="Bestiary" type="Button" parent="Margins/Layout/Header/Navigation" unique_id=1205789495]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-size_flags_horizontal = 3
 theme_type_variation = &"NavTab"
 toggle_mode = true
 text = "BX_TITLE"
 
-[node name="Relics" type="Button" parent="Margins/Layout/Navigation" unique_id=1324446960]
+[node name="Relics" type="Button" parent="Margins/Layout/Header/Navigation" unique_id=1324446960]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-size_flags_horizontal = 3
 theme_type_variation = &"NavTab"
 toggle_mode = true
 text = "RELIC_TITLE"
@@ -89,14 +84,10 @@ text = "RELIC_TITLE"
 [node name="Panel" type="PanelContainer" parent="Margins/Layout" unique_id=1045063291]
 layout_mode = 2
 size_flags_vertical = 3
-theme_type_variation = &"SectionPanel"
+theme_override_styles/panel = SubResource("ContentNoFrame")
 
 [node name="Content" type="VBoxContainer" parent="Margins/Layout/Panel" unique_id=2035518910]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Footer" type="HBoxContainer" parent="Margins/Layout" unique_id=418527192]
-unique_name_in_owner = true
-layout_mode = 2
-alignment = 2

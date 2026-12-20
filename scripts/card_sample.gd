@@ -41,6 +41,10 @@ func _selection_holds_combat() -> bool:
 		and director.interval_left <= 0.000001
 
 
+func _hero_hover_allowed() -> bool:
+	return super() and not _awaiting_choice
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _selection_holds_combat():
 		return

@@ -547,3 +547,7 @@ First Stage aprovada quanto à direção de hordas. Corrida usa quatro frames (a
 ## Refinamento de IA — defesa contextual e congestionamento
 
 Herói ocioso sem alvo local busca ameaça próxima à torre fora do raio normal; mantém alvo até eliminação, preservando recovery. Inimigos orientados ao alvo real, inclusive em espera e desvios. Retry existente de congestionamento recebe tentativa tangencial alternada por ID para contornar filas na torre; sem pathfinding ou consultas físicas adicionais por inimigo. Herói reaproveita deslizamento em colisão. Validação manual F5 pendente; sem benchmark de 500 inimigos nesta sessão.
+
+## Feedback de interação dos heróis
+
+IA defensiva e contorno aprovados manualmente pelo desenvolvedor. Hover de heróis reposicionáveis com cursor de mão e anel dourado nos pés; feedback removido ao sair, finalizar ou escolher cartas. Corrigidos warnings de declaração local em lightweight_enemy_group e ternário int/float em vertical_slice. Validação visual F5 pendente.

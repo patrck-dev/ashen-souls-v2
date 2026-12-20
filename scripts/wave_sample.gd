@@ -54,8 +54,8 @@ func _ready() -> void:
 		_horde_notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 		_horde_notice.offset_left = -300
 		_horde_notice.offset_right = 300
-		_horde_notice.offset_top = 42
-		_horde_notice.offset_bottom = 78
+		_horde_notice.offset_top = 76
+		_horde_notice.offset_bottom = 112
 	_sync_phase()
 
 

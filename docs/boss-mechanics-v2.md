@@ -58,3 +58,9 @@ Referência visual: https://codex-game-studio.vercel.app/ashen-souls/boss-encycl
 
 ## Curadoria pendente
 Air Explosion (Pimen), Gilded Blink, Abyssal Rift e portal espectral dos pacotes externos: inspeção visual e licença pendentes. Não publicar arquivos externos sem autorização. Dark Mist somente fullscreen; Doom Mark para inimigos fortalecidos; Toxic Explosion reservada ao Alquimista. Preservar E11/E08.1. Aprovação de direção não equivale a balanceamento, implementação ou teste. Demon Lord substitui direção histórica de fase única; parâmetros ainda pendentes. Validar um boss por vez, começando por Varkhan.
+
+## Varkhan — seleção visual aprovada 2026-12-20
+- Crimson Cleave: Scythe Reap.
+- Executioner's Instinct: Target Mark.
+- Blood Fury: Blood Nova na ativação + pulsação vermelha no boss durante o estado.
+- Demonstração animada na Boss Encyclopedia; timing, geometria, escala e reprodução ainda sujeitos a validação visual. Nenhuma alteração de runtime.

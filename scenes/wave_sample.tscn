@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/combat_sample.tscn" id="1"]
 [ext_resource type="Script" path="res://scripts/wave_sample.gd" id="2"]
-[ext_resource type="Resource" path="res://data/stages/first_stage.tres" id="3"]
+[ext_resource type="Resource" path="res://data/stages/baseline/first_stage.tres" id="3"]
 
 [node name="WaveSample" instance=ExtResource("1")]
 script = ExtResource("2")

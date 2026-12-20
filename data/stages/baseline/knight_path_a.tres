@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="StageDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/stages/stage_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/stages/wave_definition.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/stages/wave_entry.gd" id="3"]
+
+[sub_resource type="Resource" id="Entry00"]
+script = ExtResource("3")
+at_seconds = 0.0
+sector = 0
+count = 6
+species_id = &"skeleton_warrior"
+
+[sub_resource type="Resource" id="Entry01"]
+script = ExtResource("3")
+at_seconds = 6.0
+sector = 1
+count = 5
+species_id = &"goblin_warrior"
+
+[sub_resource type="Resource" id="Wave0"]
+script = ExtResource("2")
+duration = 16.0
+entries = Array[ExtResource("3")]([SubResource("Entry00"), SubResource("Entry01")])
+
+[sub_resource type="Resource" id="Entry10"]
+script = ExtResource("3")
+at_seconds = 0.0
+sector = 2
+count = 6
+species_id = &"skeleton_warrior"
+
+[sub_resource type="Resource" id="Entry11"]
+script = ExtResource("3")
+at_seconds = 6.0
+sector = 0
+count = 5
+species_id = &"spiked_toad"
+
+[sub_resource type="Resource" id="Entry12"]
+script = ExtResource("3")
+at_seconds = 6.0
+sector = 1
+count = 5
+species_id = &"goblin_warrior"
+
+[sub_resource type="Resource" id="Wave1"]
+script = ExtResource("2")
+duration = 18.0
+entries = Array[ExtResource("3")]([SubResource("Entry10"), SubResource("Entry11"), SubResource("Entry12")])
+
+[sub_resource type="Resource" id="Entry20"]
+script = ExtResource("3")
+at_seconds = 0.0
+sector = 1
+count = 6
+species_id = &"skeleton_warrior"
+
+[sub_resource type="Resource" id="Entry21"]
+script = ExtResource("3")
+at_seconds = 0.0
+sector = 2
+count = 6
+species_id = &"goblin_archer"
+
+[sub_resource type="Resource" id="Entry22"]
+script = ExtResource("3")
+at_seconds = 7.0
+sector = 0
+count = 8
+species_id = &"spiked_toad"
+
+[sub_resource type="Resource" id="Wave2"]
+script = ExtResource("2")
+duration = 20.0
+entries = Array[ExtResource("3")]([SubResource("Entry20"), SubResource("Entry21"), SubResource("Entry22")])
+
+[resource]
+script = ExtResource("1")
+id = &"knight_path_a"
+waves = Array[ExtResource("2")]([SubResource("Wave0"), SubResource("Wave1"), SubResource("Wave2")])

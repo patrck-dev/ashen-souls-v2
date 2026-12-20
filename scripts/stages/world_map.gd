@@ -162,7 +162,7 @@ func _select(index: int) -> void:
 	if not _can_enter(entry):
 		return
 	if entry.has("boss_id"):
-		var boss_stage := PathB.duplicate() as StageDefinition
+		var boss_stage := preload("res://data/stages/baseline/knight_path_b.tres").duplicate() as StageDefinition
 		boss_stage.id = &"boss_varkhan"
 		boss_stage.boss_id = &"varkhan"
 		stage_selected.emit(boss_stage, "Varkhan")

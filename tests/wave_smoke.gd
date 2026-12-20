@@ -2,8 +2,8 @@ extends Node
 
 const Arena := preload("res://scripts/wave_sample.gd")
 const Enemy := preload("res://scripts/combat/lightweight_enemy.gd")
-const PathA := preload("res://data/stages/knight_path_a.tres")
-const PathB := preload("res://data/stages/knight_path_b.tres")
+const PathA := preload("res://data/stages/baseline/knight_path_a.tres")
+const PathB := preload("res://data/stages/baseline/knight_path_b.tres")
 
 const BattleScene := preload("res://scenes/vertical_slice_battle.tscn")
 const Battle := preload("res://scripts/vertical_slice_battle.gd")
@@ -27,7 +27,7 @@ const Matrix := {
 		[2, 0.0, "RIGHT", "goblin_assassin", 7], [2, 7.0, "TOP", "skeleton_warrior", 9],
 	],
 }
-const First := preload("res://data/stages/first_stage.tres")
+const First := preload("res://data/stages/baseline/first_stage.tres")
 
 var _failures: int
 var _origins: Array[Vector2] = []

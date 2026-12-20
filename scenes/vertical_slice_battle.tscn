@@ -3,5 +3,8 @@
 [ext_resource type="PackedScene" path="res://scenes/composition_sample.tscn" id="1"]
 [ext_resource type="Script" path="res://scripts/vertical_slice_battle.gd" id="2"]
 
+[ext_resource type="Resource" path="res://data/stages/first_stage.tres" id="99_c2_stage"]
+
 [node name="VerticalSliceBattle" instance=ExtResource("1")]
+stage = ExtResource("99_c2_stage")
 script = ExtResource("2")

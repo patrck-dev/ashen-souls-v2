@@ -344,3 +344,77 @@ Desenvolvedor aprovou encerramento. Codex reportou 138 admissões, zero descarte
 ## V2-12.5C1 — Instrumentação inicial
 
 Telemetria opt-in via `--gameplay-baseline` após `--`: linha JSON GAMEPLAY_BASELINE ao fim da partida, sem alterar resultado persistido. Contadores de energia, essência descartada no teto, cartas efetivamente usadas, HP, baixas, admissões, pico amostrado por tick, duração ativa e tempo ativo sem inimigos. Tempo de escolha mede apenas bloqueio após intervalo; duração real e decisões/reposicionamentos devem ser registrados pelo roteiro. Pico amostrado pode subestimar eventos intratick. Nenhuma alteração de balanceamento. Runtime e coleta comparativa pendentes no Codex local; não avançar C2.
+
+## V2-12.5C1 — Aceite
+
+Desenvolvedor aprovou C1. Codex reportou 57 partidas isoladas, nove combinações Knight repetidas, ativo/tático venceram todas, passivo perdeu A/B; 70 essências descartadas no ativo, nove smokes aprovados. Evidência reportada, não reexecutada.
+
+## V2-12.5C2 — Candidato inicial publicado
+
+25/35/45 s, 75/90/105 inimigos, pulsos a cada 5 s, espécies e setores derivados das composições aprovadas. Distribuição por horda 18/25/32, 21/30/39, 24/35/46. Preservados intervalos, atributos, cartas e energia. Varkhan mantém configuração anterior de Path B (52), isolada em baseline para evitar calibrar boss antes de C3. Amostras técnicas mantêm fixtures antigas; teste de produção novo necessário. Validar F5 e telemetria antes de aceite. Nenhum runtime executado nesta sessão.
+
+| Fase | Horda | Segundo | Setor | Espécie | Quantidade |
+|---|---:|---:|---|---|---:|
+| first_stage | 1 | 0 | TOP | goblin_warrior | 3 |
+| first_stage | 1 | 5 | LEFT | goblin_warrior | 3 |
+| first_stage | 1 | 10 | TOP | goblin_warrior | 4 |
+| first_stage | 1 | 15 | LEFT | goblin_warrior | 4 |
+| first_stage | 1 | 20 | TOP | goblin_warrior | 4 |
+| first_stage | 2 | 0 | RIGHT | goblin_warrior | 3 |
+| first_stage | 2 | 5 | TOP | goblin_archer | 3 |
+| first_stage | 2 | 10 | LEFT | goblin_warrior | 3 |
+| first_stage | 2 | 15 | RIGHT | goblin_warrior | 4 |
+| first_stage | 2 | 20 | TOP | goblin_archer | 4 |
+| first_stage | 2 | 25 | LEFT | goblin_warrior | 4 |
+| first_stage | 2 | 30 | RIGHT | goblin_warrior | 4 |
+| first_stage | 3 | 0 | LEFT | skeleton_warrior | 3 |
+| first_stage | 3 | 5 | RIGHT | goblin_archer | 3 |
+| first_stage | 3 | 10 | TOP | goblin_warrior | 3 |
+| first_stage | 3 | 15 | LEFT | skeleton_warrior | 3 |
+| first_stage | 3 | 20 | RIGHT | goblin_archer | 4 |
+| first_stage | 3 | 25 | TOP | goblin_warrior | 4 |
+| first_stage | 3 | 30 | LEFT | skeleton_warrior | 4 |
+| first_stage | 3 | 35 | RIGHT | goblin_archer | 4 |
+| first_stage | 3 | 40 | TOP | goblin_warrior | 4 |
+| knight_path_a | 1 | 0 | TOP | skeleton_warrior | 4 |
+| knight_path_a | 1 | 5 | LEFT | goblin_warrior | 4 |
+| knight_path_a | 1 | 10 | TOP | skeleton_warrior | 4 |
+| knight_path_a | 1 | 15 | LEFT | goblin_warrior | 4 |
+| knight_path_a | 1 | 20 | TOP | skeleton_warrior | 5 |
+| knight_path_a | 2 | 0 | RIGHT | skeleton_warrior | 4 |
+| knight_path_a | 2 | 5 | TOP | spiked_toad | 4 |
+| knight_path_a | 2 | 10 | LEFT | goblin_warrior | 4 |
+| knight_path_a | 2 | 15 | RIGHT | skeleton_warrior | 4 |
+| knight_path_a | 2 | 20 | TOP | spiked_toad | 4 |
+| knight_path_a | 2 | 25 | LEFT | goblin_warrior | 5 |
+| knight_path_a | 2 | 30 | RIGHT | skeleton_warrior | 5 |
+| knight_path_a | 3 | 0 | LEFT | skeleton_warrior | 4 |
+| knight_path_a | 3 | 5 | RIGHT | goblin_archer | 4 |
+| knight_path_a | 3 | 10 | TOP | spiked_toad | 4 |
+| knight_path_a | 3 | 15 | LEFT | skeleton_warrior | 4 |
+| knight_path_a | 3 | 20 | RIGHT | goblin_archer | 4 |
+| knight_path_a | 3 | 25 | TOP | spiked_toad | 4 |
+| knight_path_a | 3 | 30 | LEFT | skeleton_warrior | 5 |
+| knight_path_a | 3 | 35 | RIGHT | goblin_archer | 5 |
+| knight_path_a | 3 | 40 | TOP | spiked_toad | 5 |
+| knight_path_b | 1 | 0 | TOP | goblin_warrior | 4 |
+| knight_path_b | 1 | 5 | LEFT | werewolf | 5 |
+| knight_path_b | 1 | 10 | TOP | goblin_warrior | 5 |
+| knight_path_b | 1 | 15 | LEFT | werewolf | 5 |
+| knight_path_b | 1 | 20 | TOP | goblin_warrior | 5 |
+| knight_path_b | 2 | 0 | RIGHT | goblin_assassin | 5 |
+| knight_path_b | 2 | 5 | TOP | goblin_archer | 5 |
+| knight_path_b | 2 | 10 | LEFT | werewolf | 5 |
+| knight_path_b | 2 | 15 | RIGHT | goblin_assassin | 5 |
+| knight_path_b | 2 | 20 | TOP | goblin_archer | 5 |
+| knight_path_b | 2 | 25 | LEFT | werewolf | 5 |
+| knight_path_b | 2 | 30 | RIGHT | goblin_assassin | 5 |
+| knight_path_b | 3 | 0 | LEFT | kobold_archer | 5 |
+| knight_path_b | 3 | 5 | RIGHT | goblin_assassin | 5 |
+| knight_path_b | 3 | 10 | TOP | skeleton_warrior | 5 |
+| knight_path_b | 3 | 15 | LEFT | kobold_archer | 5 |
+| knight_path_b | 3 | 20 | RIGHT | goblin_assassin | 5 |
+| knight_path_b | 3 | 25 | TOP | skeleton_warrior | 5 |
+| knight_path_b | 3 | 30 | LEFT | kobold_archer | 5 |
+| knight_path_b | 3 | 35 | RIGHT | goblin_assassin | 5 |
+| knight_path_b | 3 | 40 | TOP | skeleton_warrior | 6 |

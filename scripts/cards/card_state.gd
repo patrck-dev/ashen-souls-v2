@@ -9,6 +9,11 @@ var essence: int
 var hand: Array[BattleCard]
 var _playing := false
 var first_card_free := false
+var diagnostics_enabled := false
+var diagnostic_essence_wasted := 0
+var diagnostic_energy_generated := 0
+var diagnostic_energy_spent := 0
+var diagnostic_cards: Array[String] = []
 
 
 func _init(loadout: CardLoadout) -> void:
@@ -19,11 +24,15 @@ func _init(loadout: CardLoadout) -> void:
 
 func gain_essence() -> void:
 	if energy >= config.energy_limit:
+		if diagnostics_enabled:
+			diagnostic_essence_wasted += 1
 		return
 	essence += 1
 	if essence >= config.essence_per_energy:
 		essence = 0
 		energy += 1
+		if diagnostics_enabled:
+			diagnostic_energy_generated += 1
 	if not _playing:
 		changed.emit()
 
@@ -40,6 +49,10 @@ func play(slot: int, card: BattleCard, validate: Callable, apply: Callable) -> b
 		first_card_free = false
 	else:
 		energy -= card.cost
+		if diagnostics_enabled:
+			diagnostic_energy_spent += card.cost
+	if diagnostics_enabled:
+		diagnostic_cards.append(String(card.id))
 	hand.remove_at(slot)
 	apply.call(card)
 	_playing = false

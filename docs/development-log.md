@@ -340,3 +340,7 @@ A main foi sincronizada com origin no commit `48f7beb`. O teste conferiu as 24 e
 ## Aceite V2-12.5B
 
 Desenvolvedor aprovou encerramento. Codex reportou 138 admissões, zero descartes, picos 17/24/21, atraso máximo 150 ms, nove smokes e primeira fase renderizada aprovados; vitória/derrota/derrota no roteiro sem uso da mão, Varkhan validado controladamente. Evidências reportadas, não reexecutadas. V2-12.5C planejada no development-plan.md, aguardando autorização. Nenhum runtime alterado.
+
+## V2-12.5C1 — Instrumentação inicial
+
+Telemetria opt-in via `--gameplay-baseline` após `--`: linha JSON GAMEPLAY_BASELINE ao fim da partida, sem alterar resultado persistido. Contadores de energia, essência descartada no teto, cartas efetivamente usadas, HP, baixas, admissões, pico amostrado por tick, duração ativa e tempo ativo sem inimigos. Tempo de escolha mede apenas bloqueio após intervalo; duração real e decisões/reposicionamentos devem ser registrados pelo roteiro. Pico amostrado pode subestimar eventos intratick. Nenhuma alteração de balanceamento. Runtime e coleta comparativa pendentes no Codex local; não avançar C2.

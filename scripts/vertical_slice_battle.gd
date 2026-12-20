@@ -14,6 +14,12 @@ var _collection_snapshot: Dictionary = {}
 var _temporary_protagonist := ""
 
 var _run_seconds := 0.0
+var _diagnostics := false
+var _diagnostic_peak := 0
+var _diagnostic_empty_seconds := 0.0
+var _diagnostic_active_seconds := 0.0
+var _diagnostic_selection_seconds := 0.0
+var _diagnostic_initial_energy := 0
 var _kills: Dictionary = {}
 var _reported := false
 const BossDefinitions := preload("res://scripts/stages/boss_catalog.gd")
@@ -46,6 +52,9 @@ func _ready() -> void:
 	loadout.initial_hand = loadout.pool.slice(0, 2)
 	super()
 	cards.first_card_free = RelicStore.equipped().has(RelicStore.Id)
+	_diagnostics = "--gameplay-baseline" in OS.get_cmdline_user_args()
+	cards.diagnostics_enabled = _diagnostics
+	_diagnostic_initial_energy = cards.energy
 	_refresh_cards()
 	enemies.enemy_defeated.connect(_record_kill)
 	spawn_button.hide()
@@ -100,6 +109,13 @@ func _mastery_for(definition: HeroConfig) -> Dictionary:
 	return _mastery_snapshot.get(String(definition.id), {})
 
 func _physics_process(delta: float) -> void:
+	if _diagnostics and not _finished:
+		if _selection_holds_combat():
+			_diagnostic_selection_seconds += delta
+		elif director.phase == WaveDirector.Phase.ACTIVE:
+			_diagnostic_active_seconds += delta
+			if enemies.count() == 0:
+				_diagnostic_empty_seconds += delta
 	if not _finished and not _selection_holds_combat():
 		_run_seconds += delta
 	if not _finished and not _selection_holds_combat() and stage.boss_id == &"varkhan":
@@ -109,6 +125,8 @@ func _physics_process(delta: float) -> void:
 				return
 		_advance_boss_special(delta)
 	super(delta)
+	if _diagnostics:
+		_diagnostic_peak = maxi(_diagnostic_peak, enemies.count())
 
 func _spawn_reference_boss() -> void:
 	var definition := BossDefinitions.definition("varkhan")
@@ -197,6 +215,26 @@ func _end_battle() -> void:
 		"seconds": int(_run_seconds), "waves": waves_completed,
 		"wave_total": stage.waves.size(), "kills": _kills.duplicate(),
 		"souls": souls, "ashes": 20 if _round_won else 0}
+	if _diagnostics:
+		var hero_hp := {}
+		for key in roster:
+			var slot := roster[key]
+			hero_hp[String(key)] = {"hp": slot.actor.health.current, "max_hp": slot.actor.health.maximum, "rank": slot.rank}
+		print("GAMEPLAY_BASELINE ", JSON.stringify({
+			"stage": String(stage.id), "protagonist": String(protagonist.id),
+			"won": _round_won, "combat_seconds": _run_seconds,
+			"active_seconds": _diagnostic_active_seconds,
+			"selection_hold_seconds": _diagnostic_selection_seconds,
+			"empty_active_seconds": _diagnostic_empty_seconds,
+			"accepted": director.accepted, "skipped": director.skipped,
+			"peak_enemies": maxi(_diagnostic_peak, enemies.count()), "kills": _kills,
+			"tower_hp": _tower_health.current, "tower_max_hp": _tower_health.maximum,
+			"heroes": hero_hp, "initial_energy": _diagnostic_initial_energy,
+			"energy_generated": cards.diagnostic_energy_generated,
+			"energy_spent": cards.diagnostic_energy_spent,
+			"essence_wasted_at_cap": cards.diagnostic_essence_wasted,
+			"final_energy": cards.energy, "final_essence": cards.essence,
+			"cards_played": cards.diagnostic_cards}))
 	call_deferred("_emit_completed", result)
 
 func _emit_completed(result: Dictionary) -> void:

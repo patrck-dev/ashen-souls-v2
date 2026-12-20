@@ -37,3 +37,6 @@ res://scripts/stages/wave_entry.gd
 res://tests/foundation_progression_smoke.gd
 res://scenes/vertical_slice_battle.tscn
 res://scenes/wave_sample.tscn
+res://scripts/combat/hero_animation_player.gd
+res://scripts/combat/lightweight_enemy.gd
+res://scripts/combat/lightweight_enemy_group.gd

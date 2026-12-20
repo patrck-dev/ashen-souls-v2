@@ -29,3 +29,9 @@ res://data/enemies/species_catalog.tres
 res://scripts/wave_sample.gd
 res://resources/ui/ashen_theme.tres
 res://scenes/ui/shell/app_shell.tscn
+res://data/stages/first_stage.tres
+res://data/stages/knight_path_a.tres
+res://data/stages/knight_path_b.tres
+res://scripts/stages/wave_director.gd
+res://scripts/stages/wave_entry.gd
+res://tests/foundation_progression_smoke.gd

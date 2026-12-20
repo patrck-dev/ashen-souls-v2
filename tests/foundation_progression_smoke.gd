@@ -104,12 +104,15 @@ func _ready() -> void:
 	for count: int in result["kills"].values():
 		reported_kills += count
 	_check(result["won"] and result["stage"] == "boss_varkhan" and result["waves"] == 3
-		and reported_kills == 52 and not result["kills"].has("varkhan"), "single eligible kill per enemy")
+		and reported_kills == 52 and result["kills"] == {
+			"goblin_warrior": 7, "werewolf": 10, "goblin_assassin": 14,
+			"goblin_archer": 5, "kobold_archer": 7, "skeleton_warrior": 9
+		}, "single eligible kill per enemy")
 	_check(Ledger.totals()["victories"] == 1 and Ledger.totals()["ashes"] == 20
 		and Mastery.snapshot()["balances"]["knight"] == 1 and game._new_relic and Relics.unlocked(),
 		"victory persists one reward and unlocks Ember Crown")
 	_check(Ledger.commit_run(game._run_id, result) == OK and Ledger.totals()["victories"] == 1
-		and Bestiary.snapshot()["kills"]["goblin_warrior"] == 869, "replayed result is idempotent")
+		and Bestiary.snapshot()["kills"]["goblin_warrior"] == 858, "replayed result is idempotent")
 	_finish()
 
 

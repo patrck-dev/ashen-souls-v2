@@ -321,3 +321,18 @@ Entradas com species_id explícito, fallback legado, aviso de admissões perdida
 | knight_path_b | 3 | 0.0 | LEFT | kobold_archer | 7 |
 | knight_path_b | 3 | 0.0 | RIGHT | goblin_assassin | 7 |
 | knight_path_b | 3 | 7.0 | TOP | skeleton_warrior | 9 |
+
+### Validação técnica local — 20/12/2026
+
+A main foi sincronizada com origin no commit `48f7beb`. O teste conferiu as 24 entradas da matriz acima e repetiu cada fase duas vezes na arena oficial a 60 ticks/s. As duas rodadas por fase tiveram a mesma ordem, instante e posição das admissões, o mesmo pico de inimigos vivos e o mesmo desfecho. Os setores TOP, LEFT e RIGHT corresponderam à matriz, e o maior atraso entre o instante configurado e a admissão foi de 0,150 s em cada fase.
+
+| Fase | Admitidos | Descartados | Pico simultâneo | Desfecho do roteiro |
+|---|---:|---:|---:|---|
+| First Stage | 39 | 0 | 17 | Vitória após a limpeza |
+| Knight Path A | 47 | 0 | 24 | Derrota por queda da torre |
+| Knight Path B | 52 | 0 | 21 | Derrota por queda da torre |
+
+- O roteiro usou o Cavaleiro inicial, escolheu a primeira oferta nos dois intervalos de 4 s de cada fase e deixou o combate agir automaticamente, sem jogar cartas da mão. Conferiu o bloqueio durante a escolha pendente, a entrada da carta na mão e a retomada da horda. Os picos pertencem a esse roteiro.
+- Varkhan: o smoke integrado confirmou o requisito de quatro pontos de energia, a mesma composição de Knight Path B, 52 admissões, zero descartes, dois intervalos, entrada do chefe antes da vitória, aviso e dano do golpe e crédito único das recompensas. Essa rodada controlou as baixas para isolar o encontro final.
+- Correções restritas aos testes: o contador do smoke de ondas passou a incrementar por espécie e a incluir inimigos admitidos antes da conexão do observador. A expectativa do smoke de Varkhan passou da rotação legada para a distribuição publicada. A matriz ganhou verificação de setores, instantes, contagens e determinismo no fluxo de combate, sem alteração de dados ou balanceamento.
+- Reprodução com `python tools/validate.py`, perfil descartável por processo e limite de 30 s por execução. A cena principal abriu em janela a 1280 × 720 e segue disponível pelo F5. O smoke renderizado da primeira fase passou e a captura do primeiro intervalo foi inspecionada. A V2-12.5B aguarda aceite do desenvolvedor.

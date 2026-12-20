@@ -21,6 +21,7 @@ def main() -> int:
         ("composition", ["--fixed-fps", "60", "res://scenes/composition_sample.tscn", "--", "--studio-validate"]),
         ("hero_lab", ["--fixed-fps", "60", "--", "--studio-validate"]),
         ("thematic_cards", ["--fixed-fps", "60", "--", "--studio-validate", "--thematic-cards"]),
+        ("horde_matrix", ["--fixed-fps", "60", "--", "--studio-validate", "--horde-matrix"]),
         ("foundation_progression", ["--fixed-fps", "60", "--", "--studio-validate", "--foundation-progression"]),
     ):
         with tempfile.TemporaryDirectory(prefix="ashen-v2-qa-") as isolated:

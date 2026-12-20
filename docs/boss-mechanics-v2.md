@@ -121,3 +121,12 @@ Serializar ataques especiais; preservar básicos e posturas independentes. Holy 
 - Profane Silence: hex-sigil + silenced. Proposta: raio 64 px; aviso 2 s; duração 5 s; recovery 0,75 s; cooldown 22 s; sem dano; básicos, movimento, buffs existentes e contagem de cooldown preservados. Não encadear imediatamente com Inquisition.
 - Dark Blessing: dark-mist + doom-mark. Proposta: até 8 comuns; ATK +25%, velocidade +15%, HP inalterado; duração 10 s; cooldown 24 s; sem acúmulo, sem bosses, sem prioridade obrigatória. Modificadores simples no Lightweight Enemy System. Dark Mist fullscreen na ativação; Doom Mark persistente.
 Laboratório ilustrativo: Dark Blessing usa 1 s de manifestação visual antes dos 10 s ativos; esse tempo é proposta de apresentação. Recoloração apenas no preview. Reprodução pendente de validação visual. Sem alteração de runtime.
+
+## Demon Lord — seleção visual aprovada 2026-12-20
+- Abyssal Meteor: ash-drift + meteor-strike. Baseline: raio 128 px; dano 3,5; aviso 1,5 s; recovery 0,75 s; cooldown 10 s. Não seleciona herói; sem dano residual.
+- Abyssal Burst: lava-burst. Baseline: raio 112 px; dano 3; aviso 1,5 s; recovery 0,75 s; cooldown 12 s.
+- Abyssal Dominion: burning-aura. Proposta: fases II–III; raio 72 px; aviso 1,5 s; duração 8 s; dano 1 por segundo; cooldown 20 s; sem queimadura residual.
+- Hellgate: void-rift + portal-idle. Proposta: fases II–III; aviso 2 s; portal 6 s; três ondas de dois reforços a cada 2 s; cooldown 26 s; máximo dois portais e 12 reforços por confronto; sem reset entre fases. Reforços ilustrativos; classe infernal a definir. Recoloração infernal no preview; esqueletos apenas placeholders de reforços.
+- Infernal Attraction: void-implosion. Proposta: fase III; raio 160 px; aviso 1,5 s; deslocamento máximo 64 px em 0,5 s; cooldown 18 s; sem dano; excluir protegidos por escudo; destinos válidos; recovery 0,5 s e mais 1 s antes de eventual Burst.
+- Demonic Ascension: boss-roar-wave + enrage-flare. Fases aprovadas a 60% e 25% HP; sem cura, invulnerabilidade, dano de transição ou reset de cooldown. Fase II libera Dominion e Hellgate; fase III libera Attraction e fúria proposta: ATK +20%, ATK SPD +25%, MOV SPD +15%, Skill CDR normal. Tempos e perda de HP ilustrativos.
+Escala de referência 3× preservada; especiais serializados; limites de invocação compartilhados entre fases. Laboratório ilustrativo, sem alteração de runtime. Curadoria visual dos nove bosses concluída; validação visual do último laboratório e revisão consolidada pendentes.

@@ -159,6 +159,7 @@ func _map_shell(active_tab: int = 0) -> void:
 	add_child(_screen)
 	var shell := AppShell.instantiate()
 	_screen.add_child(shell)
+	_apply_shell_background(shell, active_tab)
 	_content = shell.get_node("%Content") as VBoxContainer
 	_footer = shell.get_node("%Footer") as HBoxContainer
 	var nav := shell.get_node("%Navigation") as HBoxContainer
@@ -178,6 +179,37 @@ func _map_shell(active_tab: int = 0) -> void:
 	menu.custom_minimum_size.y = 36
 	menu.pressed.connect(_show_main_menu)
 	_footer.add_child(menu)
+
+func _apply_shell_background(shell: Control, active_tab: int) -> void:
+	var backgrounds: Dictionary = {
+		2: preload("res://assets/runtime/ui/backgrounds/heroes-background.png"),
+		3: preload("res://assets/runtime/ui/backgrounds/mastery-tree-background.png"),
+		4: preload("res://assets/runtime/ui/backgrounds/bestiary-background.png"),
+		5: preload("res://assets/runtime/ui/backgrounds/relics-background.png"),
+	}
+	if not backgrounds.has(active_tab):
+		return
+	var artwork := TextureRect.new()
+	artwork.name = "ScreenBackground"
+	artwork.texture = backgrounds[active_tab]
+	artwork.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	artwork.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	artwork.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	artwork.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shell.add_child(artwork)
+	shell.move_child(artwork, 0)
+	artwork.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var shade := ColorRect.new()
+	shade.color = Color(0.035, 0.04, 0.05, 0.48)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	artwork.add_child(shade)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var panel := shell.get_node("Margins/Layout/Panel") as PanelContainer
+	var original := panel.get_theme_stylebox("panel")
+	var translucent := original.duplicate() as StyleBox
+	if translucent is StyleBoxTexture:
+		translucent.modulate_color = Color(1, 1, 1, 0.38)
+	panel.add_theme_stylebox_override("panel", translucent)
 
 func _show_hero_lab() -> void:
 	var return_focus: Control = _footer.get_child(0)

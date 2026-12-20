@@ -12,12 +12,13 @@ var _completed: Dictionary = {}
 var _class_buttons: Array[Button] = []
 var _class_index := -1
 var _grid: GridContainer
-var _detail: AcceptDialog
 var _card_modal: CanvasLayer
 var _previous_focus: Control
 var _discovery_filter: OptionButton
 var _cost_filter: OptionButton
 var _type_filter: OptionButton
+var _debug_status: Label
+var _inspect_all := false
 
 
 func _ready() -> void:
@@ -65,23 +66,33 @@ func _ready() -> void:
 	var filters := HBoxContainer.new()
 	center.add_child(filters)
 	if refined_visual:
-		for child in filters.get_children():
-			child.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if refined_visual:
 		filters.add_theme_constant_override("separation", 8)
 	_discovery_filter = _filter(filters, ["COL_ALL", "COL_UNLOCKED", "COL_LOCKED"])
 	_type_filter = _filter(filters, ["THEME_ANY_TYPE", "THEME_OFFENSE", "THEME_SUPPORT"])
 	_cost_filter = _filter(filters, ["THEME_ANY_COST"])
-	for energy in range(1, 11):
-		_cost_filter.add_item(tr("CARD_ENERGY_COST") % energy)
+	var costs: Array[int] = []
+	for card in Catalog.Definitions.field_cards:
+		if not costs.has(card.cost):
+			costs.append(card.cost)
+	costs.sort()
+	for energy in costs:
+		_cost_filter.add_item(tr("CARD_ENERGY_COST") % energy, energy)
 	var count := Label.new()
 	var total := 0
 	for hero_id in Catalog.Classes:
 		total += Catalog.unlocked_rank(hero_id, _completed)
-	count.text = tr("COL_COUNT") % [total, Catalog.Definitions.cards.size()]
+	count.text = tr("COL_COUNT") % [total, Catalog.Definitions.field_cards.size()]
 	if refined_visual:
 		count.add_theme_font_size_override("font_size", 14)
-	center.add_child(count)
+	var summary := HBoxContainer.new()
+	summary.add_theme_constant_override("separation", 12)
+	center.add_child(summary)
+	summary.add_child(count)
+	_debug_status = Label.new()
+	_debug_status.text = tr("COL_DEBUG_ALL")
+	_debug_status.add_theme_font_size_override("font_size", 14)
+	_debug_status.hide()
+	summary.add_child(_debug_status)
 	_grid = GridContainer.new()
 	_grid.columns = Ranks.size()
 	_grid.add_theme_constant_override("h_separation", 12)
@@ -93,9 +104,6 @@ func _ready() -> void:
 	gallery.add_child(_grid)
 	if refined_visual:
 		_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_detail = AcceptDialog.new()
-	_detail.title = tr("COL_TITLE")
-	add_child(_detail)
 	_refresh()
 
 
@@ -122,10 +130,10 @@ func _matches(card: BattleCard, unlocked: bool) -> bool:
 	if _discovery_filter.selected == 1 and not unlocked or _discovery_filter.selected == 2 and unlocked:
 		return false
 	if _type_filter.selected != 0:
-		if not unlocked or card.is_offensive() != (_type_filter.selected == 1):
+		if not (unlocked or _inspect_all) or card.is_offensive() != (_type_filter.selected == 1):
 			return false
 	if _cost_filter.selected != 0:
-		if not unlocked or card.cost != _cost_filter.selected:
+		if not (unlocked or _inspect_all) or card.cost != _cost_filter.get_selected_id():
 			return false
 	return true
 
@@ -142,10 +150,10 @@ func _refresh() -> void:
 		var hero_id: String = Catalog.Classes[index]
 		var limit := Catalog.unlocked_rank(hero_id, _completed)
 		for rank in range(1, Ranks.size() + 1):
-			var card := Catalog.definition(hero_id, rank)
+			var card := Catalog.field_definition(hero_id, rank)
 			var unlocked := rank <= limit
 			if _matches(card, unlocked):
-				_add_card(card, unlocked)
+				_add_card(card, unlocked or _inspect_all)
 
 
 func _add_card(card: BattleCard, unlocked: bool) -> void:
@@ -179,7 +187,11 @@ func _add_card(card: BattleCard, unlocked: bool) -> void:
 	var marker := Label.new()
 	marker.text = "THEME_NEW"
 	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	marker.position = Vector2(7, 5)
+	marker.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	marker.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	marker.offset_left = 24
+	marker.offset_right = -7
+	marker.offset_top = 3
 	marker.add_theme_color_override("font_color", Color("#ffd172"))
 	marker.add_theme_color_override("font_outline_color", Color("#151216"))
 	marker.add_theme_constant_override("outline_size", 5)
@@ -192,16 +204,6 @@ func _add_card(card: BattleCard, unlocked: bool) -> void:
 
 
 func _show_detail(card: BattleCard) -> void:
-	if refined_visual:
-		_show_refined_detail(card)
-		return
-	var category := tr("THEME_OFFENSE") if card.is_offensive() else tr("THEME_SUPPORT")
-	_detail.dialog_text = "%s · %s\n%s\n\n%s" % [tr(HeroConfig.name_key(card.hero_id)),
-		tr("THEME_RANK") % Ranks[card.rank - 1], tr("CARD_COST") % [card.display_title(), card.cost],
-		category + "\n" + card.display_description()]
-	_detail.popup_centered(Vector2i(480, 260))
-
-func _show_refined_detail(card: BattleCard) -> void:
 	if is_instance_valid(_card_modal):
 		return
 	_previous_focus = get_viewport().gui_get_focus_owner()
@@ -246,7 +248,9 @@ func _show_refined_detail(card: BattleCard) -> void:
 	info.add_theme_constant_override("separation", 10)
 	row.add_child(info)
 	var details := Label.new()
-	details.text = "%s · %s\n%s\n%s" % [tr(HeroConfig.name_key(card.hero_id)), tr("THEME_RANK") % Ranks[card.rank - 1], tr("CARD_ENERGY_COST") % card.cost, tr("THEME_OFFENSE") if card.is_offensive() else tr("THEME_SUPPORT")]
+	details.text = "%s · %s\n%s" % [tr(HeroConfig.name_key(card.hero_id)),
+		tr("THEME_RANK") % Ranks[card.rank - 1],
+		tr("THEME_OFFENSE") if card.is_offensive() else tr("THEME_SUPPORT")]
 	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_child(details)
 	var description := Label.new()
@@ -271,6 +275,21 @@ func _show_refined_detail(card: BattleCard) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if (OS.has_feature("editor") and is_visible_in_tree() and event is InputEventKey
+			and event.keycode == KEY_K and event.ctrl_pressed and event.alt_pressed
+			and not event.shift_pressed and not event.meta_pressed):
+		get_viewport().set_input_as_handled()
+		if event.pressed and not event.echo:
+			_close_card_modal()
+			_inspect_all = not _inspect_all
+			_debug_status.visible = _inspect_all
+			if _inspect_all:
+				_class_index = -1
+				_discovery_filter.select(0)
+				_type_filter.select(0)
+				_cost_filter.select(0)
+			_refresh()
+		return
 	if is_instance_valid(_card_modal) and event is InputEventKey and event.keycode != KEY_ESCAPE:
 		get_viewport().set_input_as_handled()
 		return

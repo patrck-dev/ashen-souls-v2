@@ -610,3 +610,13 @@ UPGRADE identifica a classe existente no roster, anima ao canto inferior direito
 
 ## 2026-12-20 — Planejamento CARDS-01 a CARDS-04
 Plano oficial criado em [card-implementation-plan.md](card-implementation-plan.md). Próxima etapa CARDS-01; implementação e validação pendentes. Codex deve atualizar progresso e relatórios a cada etapa.
+
+## 2026-12-20 — CARDS-01 implementada, validação manual pendente
+
+Registradas 70 cartas de campo com IDs e desbloqueios legados preservados, localização EN/PT-BR, custos 1/1/2/3/3 e dados experimentais de efeitos e alvos. Inventário local com 14 ícones de classe e 70 referências VFX distintas presentes. Collections usa as definições de campo, o componente visual compartilhado mostra o selo único de energia e F8, no editor, permite inspeção sem mudar o save. Híbridos com dano entram no filtro Ofensiva. O pool de combate mantém as definições legadas.
+
+Arquivos de runtime: catálogo `data/cards/thematic_catalog.tres`, scripts `field_card.gd`, `theme_card_catalog.gd`, `collection_catalog.gd`, `card_button.gd` e `collection_view.gd`, traduções `en.po` e `pt_BR.po`. Progresso registrado no plano oficial, plano de desenvolvimento, hub e [relatório CARDS-01](reports/cards-01.md).
+
+Revisão estática. Próxima ação: F5 → Jogar → Coleções, conferir desbloqueios, alternar F8, navegar pelos graus e filtros, abrir e fechar o modal e conferir idiomas e selo na mão de combate. Carregamento e legibilidade em execução aguardam verificação. CARDS-02 depende de aceite e autorização explícitos.
+
+Correção antes do aceite: Ctrl+Alt+K substitui F8, que encerra a execução no editor. Atalho atualizado na interface em EN/PT-BR, no plano oficial e no roteiro do relatório. Conferência manual pendente.

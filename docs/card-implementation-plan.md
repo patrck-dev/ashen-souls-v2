@@ -1,21 +1,21 @@
 # Ashen Souls V2 — Plano de implementação das cartas
-Aprovado para planejamento em 2026-12-20. Implementação e aceite ainda pendentes.
+Aprovado para planejamento em 2026-12-20. Consulte a tabela para o estado de implementação e aceite.
 Fonte normativa: [thematic-card-field-skills.md](thematic-card-field-skills.md), seção aprovada em 19/12/2026 (70 cartas, 14 classes, graus I–V). Valores mecânicos experimentais são baseline configurável para testes, não balanceamento definitivo.
 
 ## Progresso oficial
 | Etapa | Estado | Aceite |
 |---|---|---|
-| CARDS-01 — Catálogo e Collections | Planejada | Pendente |
+| CARDS-01 — Catálogo e Collections | Implementada — aguardando validação manual | Pendente |
 | CARDS-02 — Mecânicas e VFX | Planejada | Pendente |
 | CARDS-03 — Hero Lab | Planejada | Pendente |
 | CARDS-04 — Gameplay | Planejada | Pendente |
 
-Próxima etapa: CARDS-01. Executar uma etapa completa por autorização; não dividir em entregas por classe ou carta.
+Próxima ação: validação manual da CARDS-01 pelo F5, conforme o [relatório](reports/cards-01.md). CARDS-02 depende de aceite e autorização explícitos. Executar uma etapa completa por autorização; não dividir em entregas por classe ou carta.
 
 ## CARDS-01 — Catálogo e Collections
 Cadastrar as 70 cartas em catálogo único orientado a dados, reutilizando arquitetura existente: IDs estáveis, classe, grau, título e descrição EN/PT-BR (fallback EN), ícone, custo, ativação, alvos, parâmetros e referências VFX. Preservar IDs e desbloqueios legados; não inventar regras definitivas de desbloqueio. Mapear assets locais em res://assets/runtime/cards/icons/ e card-effects/; registrar ausências sem substituições arbitrárias.
 Atualizar Collections e modal preservando layout aprovado, margens e legibilidade. Compartilhar componente visual com Hero Lab e gameplay: moldura atual, título, ícone, descrição, energia no canto superior esquerdo usando res://assets/runtime/cards/energy-bg.png com número centralizado; remover energia duplicada abaixo do ícone. Custos experimentais I–V: 1/1/2/3/3.
-Toggle debug F8 (se livre; caso contrário registrar alternativa) para exibir e inspecionar todas as cartas sem desbloqueio; desligado por padrão, não persistente, exclusivo de desenvolvimento, sem alterar save.
+Atalho de desenvolvimento Ctrl+Alt+K em Collections para exibir e inspecionar todas as cartas sem desbloqueio. Começa desligado, funciona somente em execução pelo editor e não grava no save. O F8 originalmente previsto encerra a execução no Godot.
 Entrega: catálogo completo e Collections disponível pelo F5 para aceite visual manual.
 
 ## CARDS-02 — Mecânicas e VFX

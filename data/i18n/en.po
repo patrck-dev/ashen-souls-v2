@@ -1023,6 +1023,9 @@ msgstr "Objective"
 msgid "PREP_ENERGY"
 msgstr "%d energy"
 
+msgid "COL_DEBUG_ALL"
+msgstr "Ctrl+Alt+K · Inspecting all cards"
+
 msgid "COL_CLOSE"
 msgstr "Close"
 

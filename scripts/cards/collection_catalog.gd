@@ -6,6 +6,14 @@ const Classes := ["alchemist", "archer", "assassin", "barbarian", "bard", "cleri
 const LastRank := 5
 
 static var _by_id: Dictionary[StringName, BattleCard] = {}
+static var _field_by_id: Dictionary[StringName, FieldCard] = {}
+
+
+static func field_definition(hero_id: String, rank: int) -> FieldCard:
+	if _field_by_id.is_empty():
+		for card in Definitions.field_cards:
+			_field_by_id[card.id] = card
+	return _field_by_id.get(StringName(hero_id + "_card_" + str(rank)))
 
 
 static func definition(hero_id: String, rank: int) -> BattleCard:

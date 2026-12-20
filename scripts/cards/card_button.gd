@@ -3,6 +3,7 @@ extends BaseButton
 const Front := preload("res://assets/runtime/cards/card_front.png")
 const Back := preload("res://assets/runtime/cards/card_back.png")
 const Atlas := preload("res://assets/runtime/cards/cards-illustrations.png")
+const EnergyBadge := preload("res://assets/runtime/cards/energy-bg.png")
 const TitleFont := preload("res://assets/runtime/ui/fonts/Cinzel.ttf")
 const BodyFont := preload("res://assets/runtime/ui/fonts/Alegreya.ttf")
 const PixelArt := preload("res://scripts/ui/card_pixel_art.gdshader")
@@ -21,14 +22,12 @@ var _description: Label
 var _cost: Label
 var _illustration: TextureRect
 var _hover: Tween
-var _compact := false
 var hand_mode := false
 var hand_angle := 0.0
 var hand_home := Vector2.ZERO
 
 
 func build(compact: bool, display_scale := 0.0, collection_typography := false) -> void:
-	_compact = compact
 	var face_size := Style.face_size()
 	var zoom := display_scale if display_scale > 0.0 else (0.30 if compact else 1.0)
 	custom_minimum_size = face_size * zoom
@@ -61,22 +60,22 @@ func build(compact: bool, display_scale := 0.0, collection_typography := false) 
 	_texture(front, Front, Rect2(Vector2.ZERO, face_size))
 	var title_region := Style.title_region
 	var illustration_region := Style.illustration_region
-	var tag_region := Style.tag_region
 	if compact:
 		title_region = Rect2(0.0, 0.06, 1.0, 0.29)
 		illustration_region = Rect2(0.0, 0.39, 1.0, 0.43)
-		tag_region = Rect2(0.0, 0.83, 1.0, 0.13)
-	_title = _label(_region(title_region), TitleFont, 30 if compact else Style.title_font_size, Color("#f5deb0"))
+	var energy_rect := Rect2(12, 12, 40, 40)
+	var title_rect := _region(title_region)
+	title_rect.position.y = maxf(title_rect.position.y, energy_rect.end.y)
+	_title = _label(title_rect, TitleFont, 30 if compact else Style.title_font_size, Color("#f5deb0"))
 	if collection_typography:
 		_title.add_theme_font_override("font", preload("res://assets/runtime/ui/fonts/NotoSans.ttf"))
 		_title.texture_filter = TEXTURE_FILTER_LINEAR
 	_illustration = _texture(front, null, _region(illustration_region))
 	if not compact:
 		_description = _label(_region(Style.description_region), BodyFont, Style.body_font_size, Color("#f0e6d4"))
-	_cost = _label(_region(tag_region), BodyFont, 32 if compact else Style.tag_font_size, Color("#e9c475"))
-	if collection_typography:
-		_cost.add_theme_font_override("font", preload("res://assets/runtime/ui/fonts/NotoSans.ttf"))
-		_cost.texture_filter = TEXTURE_FILTER_LINEAR
+	_texture(front, EnergyBadge, energy_rect)
+	_cost = _label(energy_rect, preload("res://assets/runtime/ui/fonts/NotoSans.ttf"), 24, Color.WHITE)
+	_cost.texture_filter = TEXTURE_FILTER_LINEAR
 	back = _texture(visual, Back, Rect2(Vector2.ZERO, face_size))
 	show_front(compact)
 	_center_art()
@@ -96,8 +95,11 @@ func set_card(card: BattleCard) -> void:
 	tooltip_text = card.display_description()
 	if _description != null:
 		_description.text = tooltip_text
-	_cost.text = str(card.cost) if _compact or hand_mode else tr("CARD_ENERGY_COST") % card.cost
+	_cost.text = str(card.cost)
 	_illustration.texture = _art_for(card)
+	if card is FieldCard:
+		_illustration.material = null
+		return
 	var pixel_material := ShaderMaterial.new()
 	pixel_material.shader = PixelArt
 	var atlas := _illustration.texture as AtlasTexture
@@ -120,17 +122,6 @@ func build_hand() -> void:
 	_description.add_theme_font_override("font", preload("res://assets/runtime/ui/fonts/NotoSans.ttf"))
 	_description.add_theme_font_size_override("font_size", 19)
 	_description.hide()
-	_cost.position = Vector2(12, 12)
-	_cost.size = Vector2(40, 40)
-	_cost.add_theme_font_size_override("font_size", 24)
-	_cost.add_theme_color_override("font_color", Color.WHITE)
-	var energy_badge := StyleBoxFlat.new()
-	energy_badge.bg_color = Color("#348cde")
-	energy_badge.border_color = Color("#78baff")
-	energy_badge.set_border_width_all(2)
-	energy_badge.set_corner_radius_all(20)
-	energy_badge.set_content_margin_all(0.0)
-	_cost.add_theme_stylebox_override("normal", energy_badge)
 	var soft := StyleBoxFlat.new()
 	soft.bg_color = Color(0, 0, 0, 0)
 	soft.shadow_color = Color(1.0, 0.76, 0.28, 0.07)
@@ -220,6 +211,8 @@ func _highlight(active: bool) -> void:
 
 
 func _art_for(card: BattleCard) -> Texture2D:
+	if card is FieldCard:
+		return card.icon
 	if card is CompositionCard:
 		return card.hero_class.texture
 	var index := 13

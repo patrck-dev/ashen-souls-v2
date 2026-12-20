@@ -3,10 +3,14 @@ extends BattleCard
 
 enum Activation { MANUAL, RANDOM, GLOBAL, PRIORITY }
 
+const ICON_SIZE := 64
+const ICON_COLUMNS := 5
+
 @export var title_en: String
 @export var title_pt_br: String
 @export_multiline var description_en: String
 @export_multiline var description_pt_br: String
+## Horizontal class atlas, with one cell per rank.
 @export var icon: Texture2D
 @export var activation: Activation
 @export var field_targets: Array[StringName]
@@ -16,6 +20,25 @@ enum Activation { MANUAL, RANDOM, GLOBAL, PRIORITY }
 @export var effects: Array[Dictionary]
 @export var vfx: Array[Dictionary]
 @export var offensive := false
+
+static var _icons_by_class_rank: Dictionary[StringName, AtlasTexture] = {}
+
+
+func display_icon() -> AtlasTexture:
+	if icon == null or rank < 1 or rank > ICON_COLUMNS:
+		return null
+	if icon.get_size() != Vector2(ICON_SIZE * ICON_COLUMNS, ICON_SIZE):
+		return null
+	var key := StringName("%s:%d" % [hero_id, rank])
+	var cached: AtlasTexture = _icons_by_class_rank.get(key)
+	if cached != null and cached.atlas == icon:
+		return cached
+	var region_texture := AtlasTexture.new()
+	region_texture.atlas = icon
+	region_texture.region = Rect2((rank - 1) * ICON_SIZE, 0, ICON_SIZE, ICON_SIZE)
+	region_texture.filter_clip = true
+	_icons_by_class_rank[key] = region_texture
+	return region_texture
 
 
 func display_title() -> String:

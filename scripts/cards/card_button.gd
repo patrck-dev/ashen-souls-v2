@@ -212,7 +212,7 @@ func _highlight(active: bool) -> void:
 
 func _art_for(card: BattleCard) -> Texture2D:
 	if card is FieldCard:
-		return card.icon
+		return card.display_icon()
 	if card is CompositionCard:
 		return card.hero_class.texture
 	var index := 13

@@ -245,3 +245,7 @@ Objetivo: consolidar experiência inicial, sem expandir mapa. Manter três horda
 - C4 — consolidação: comparar baseline/candidato com mesma configuração e roteiros; registrar resultados e parâmetros finais, F5 para experiência orgânica, manter testes focais e regressões de persistência/recompensa. Não iniciar 12.5D sem aceite.
 
 Critérios qualitativos: primeira fase acessível sem grind, rotas seguintes vencíveis com decisões competentes sem exigir classe específica, uso de cartas e reposicionamento com benefício observável, ausência de períodos mortos prolongados, derrota compreensível, pressão crescente sem picos injustos, Varkhan legível. Não fixar taxa de vitória estatística com amostra pequena. Métricas: tempo real/ativo, admitidos/skipped, pico, HP, energia, cartas, baixas, resultado; zero descartes nos roteiros de referência e nenhuma regressão de transição/recompensa. Limite 30 s por processo automatizado quando aplicável (acelerar simulação sem alterar regras; sessões manuais não limitadas). Sem certificação 500/60 FPS neste gate. Nenhum runtime alterado no planejamento.
+
+
+## Plano de implementação das cartas de campo
+Consultar [card-implementation-plan.md](card-implementation-plan.md) para CARDS-01 (Collections), CARDS-02 (mecânicas/VFX), CARDS-03 (Hero Lab) e CARDS-04 (gameplay). Status inicial: planejadas; próxima etapa CARDS-01. Validação manual pelo desenvolvedor.

@@ -176,7 +176,9 @@ func _show_map() -> void:
 
 # Shared visibility transition for UI panels; the latest request wins.
 func _fade_visibility(control: Control, reveal: bool) -> void:
-	var previous: Tween = control.get_meta("visibility_tween", null)
+	var previous: Tween = null
+	if control.has_meta("visibility_tween"):
+		previous = control.get_meta("visibility_tween") as Tween
 	if previous != null and previous.is_valid():
 		previous.kill()
 	if reveal:

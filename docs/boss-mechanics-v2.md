@@ -64,3 +64,12 @@ Air Explosion (Pimen), Gilded Blink, Abyssal Rift e portal espectral dos pacotes
 - Executioner's Instinct: Target Mark.
 - Blood Fury: Blood Nova na ativação + pulsação vermelha no boss durante o estado.
 - Demonstração animada na Boss Encyclopedia; timing, geometria, escala e reprodução ainda sujeitos a validação visual. Nenhuma alteração de runtime.
+
+## Padrão obrigatório de demonstrações visuais
+Primeira pose estática de boss e heróis reais, vista superior esquemática, barras de HP reativas, telegraph coerente com impacto, etapas e tempos explícitos, VFX animados, controles individuais de pausa/reinício. Deslocamento apenas quando exigido pela mecânica. Separar aprovação de asset de validação de roteiro e runtime.
+
+### Roteiro Varkhan
+- Crimson Cleave: seleção/orientação, telegraph 1,5 s, corte Scythe Reap carmesim (recoloração de preview), dano único 2 em 100 × 80 px, hit flash, recovery 0,75 s, cooldown 9 s (baseline).
+- Executioner's Instinct: menor HP percentual, Target Mark, alvo fixo, perseguição e básicos, encerra se alvo morrer; duração 6 s e cooldown 18 s propostos, sem bônus de dano/velocidade.
+- Blood Fury: cruza 50% HP uma vez, Blood Nova sem dano, pulsação vermelha discreta, +25% ATK SPD básico por 10 s propostos, Skill CDR inalterado, encerra efeito e restaura atributos.
+Tempos e HP da demonstração são ilustrativos; validação visual pendente. Nenhuma alteração de runtime.

@@ -121,7 +121,7 @@ func _refresh(reacting: bool) -> void:
 			action_frame = _action_first_index + posmod(action_frame - _action_first_index, 4 - _action_first_index)
 		_show_pose(_action_pose, mini(action_frame, 3))
 	else:
-		var fps := profile.run_fps if _locomotion == Pose.RUN else profile.idle_fps
+		var fps := profile.run_fps * 1.25 if _locomotion == Pose.RUN else profile.idle_fps
 		_show_pose(_locomotion, posmod(floori(_locomotion_time * fps + TOLERANCE), 4))
 
 

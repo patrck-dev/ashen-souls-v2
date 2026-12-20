@@ -194,3 +194,5 @@ waves = Array[ExtResource("2")]([SubResource("Wave0"), SubResource("Wave1"), Sub
 
 kill_driven = true
 intermission_seconds = 2.0
+
+hero_limit = 1

@@ -10,3 +10,7 @@ extends Resource
 
 ## Opt-in: scheduled enemies must all be defeated before advancing.
 @export var kill_driven := false
+
+## Zero preserves legacy roster rules.
+@export_range(0, 3) var hero_limit := 0
+@export var recruit_candidates: Array[HeroConfig] = []

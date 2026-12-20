@@ -539,3 +539,7 @@ Importação e nove smokes aprovados. Reprodução focal com `python tools/gamep
 ## V2-12.5C2.1 — Horde-Driven Gameplay
 
 C2 técnica reportada aprovada, avaliação manual identificou ritmo lento. Desenvolvedor autorizou revisão exclusiva First Stage. Opt-in kill_driven: 24/36/48 (108), últimos grupos em 13/13/14 s, intervalo 2 s + escolha. Barra por baixas, retry sem descarte temporal, transições localizadas. Demais fases e Varkhan preservam modo temporal. Atributos e economia intactos. Validação Godot e F5 pendentes. Risco: spawn permanentemente inválido bloqueia progressão; validar catálogo e admissão. 
+
+## C2.1 — Aceite manual e refinamento
+
+First Stage aprovada quanto à direção de hordas. Corrida usa quatro frames (atlas 4–7, módulo 4); cadência e velocidade base multiplicadas por 1,25. First Stage limite 1 sem recrutas; Path A (Knight 2) limite 2, Archer recrutável por carta, 36/48/60 inimigos, progressão por baixas e intervalo 2 s. Sem gate artificial de mastery, alterações de HP/dano/economia. Path B e Varkhan preservados. Validação manual F5, sem solicitação de testes Codex.

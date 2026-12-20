@@ -92,7 +92,7 @@ func setup(definition: HeroConfig, rank: int, regeneration: float, group: Group,
 	_base_hp = hp_override if hp_override > 0.0 else baseline_hp
 	_base_power = power_override if power_override > 0.0 \
 		else float(HeroConfig.TIER_ATK[config.tier - 1] + config.attack_points)
-	_speed = config.move_speed * (1.0 + config.move_speed_points * config.percent_per_point)
+	_speed = config.move_speed * 1.25 * (1.0 + config.move_speed_points * config.percent_per_point)
 	_regeneration = regeneration
 	visual = HeroAnimationPlayer.new()
 	add_child(visual)

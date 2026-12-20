@@ -37,6 +37,14 @@ func _start_studio_validation() -> void:
 	add_child.call_deferred(suite)
 
 
+func _hero_limit() -> int:
+	return stage.hero_limit if stage.hero_limit > 0 else MaximumHeroes
+
+
+func _recruit_candidates() -> Array[HeroConfig]:
+	return stage.recruit_candidates if stage.hero_limit > 0 else Candidates
+
+
 func _offers_for_interval() -> Array[BattleCard]:
 	var offers: Array[BattleCard] = []
 	for slot in roster.values():
@@ -49,11 +57,12 @@ func _offers_for_interval() -> Array[BattleCard]:
 			evolution = slot
 			break
 	var recruit_limit := 3 if evolution == null else 2
-	for index in Candidates.size():
+	var candidates := _recruit_candidates()
+	for index in candidates.size():
 		if offers.size() >= recruit_limit:
 			break
-		var candidate := Candidates[(director.wave_index + index) % Candidates.size()]
-		if roster.size() < MaximumHeroes and not roster.has(candidate.id):
+		var candidate := candidates[(director.wave_index + index) % candidates.size()]
+		if roster.size() < _hero_limit() and not roster.has(candidate.id):
 			_append_offer(offers, candidate, CompositionCard.Action.RECRUIT)
 	if evolution != null:
 		_append_offer(offers, evolution.definition, CompositionCard.Action.UPGRADE)
@@ -101,7 +110,7 @@ func _offer_is_valid(card: BattleCard) -> bool:
 	var slot: Slot = roster.get(card.hero_class.id)
 	match card.action:
 		CompositionCard.Action.RECRUIT:
-			return Candidates.has(card.hero_class) and slot == null and roster.size() < MaximumHeroes
+			return _recruit_candidates().has(card.hero_class) and slot == null and roster.size() < _hero_limit()
 		CompositionCard.Action.UPGRADE:
 			return slot != null and slot.alive() and slot.rank < MaximumLevel
 		CompositionCard.Action.REVIVE:
@@ -159,7 +168,7 @@ func _update_hud() -> void:
 	elif _finished:
 		summary += " · " + tr("COMBAT_DEFEAT")
 	counters.text = summary
-	var lines := PackedStringArray([tr("COMPOSE_ROSTER") % [roster.size(), MaximumHeroes]])
+	var lines := PackedStringArray([tr("COMPOSE_ROSTER") % [roster.size(), _hero_limit()]])
 	for slot in roster.values():
 		var class_name_text := tr(HeroConfig.name_key(slot.definition.id))
 		var status := tr("COMPOSE_HP") % ceili(slot.actor.health.current) if slot.alive() else tr("COMPOSE_FALLEN")

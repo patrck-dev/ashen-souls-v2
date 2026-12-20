@@ -1,6 +1,8 @@
 extends Control
 
 signal aim_changed(slot: int)
+signal cast_started
+signal cast_finished(success: bool)
 var evaluate: Callable
 var play: Callable
 var preview: Callable
@@ -20,8 +22,10 @@ func _input(event: InputEvent) -> void:
 		if drag_active:
 			if not blocks_target.call(event.position) and evaluate.call(_payload.slot, _payload.definition, event.position):
 				var payload := _payload.duplicate()
+				cast_started.emit()
+				var success: bool = play.call(payload.slot, payload.definition, event.position)
 				cancel_drag()
-				play.call(payload.slot, payload.definition, event.position)
+				cast_finished.emit(success)
 			get_viewport().set_input_as_handled()
 		else:
 			_payload = find_card_at.call(event.position)

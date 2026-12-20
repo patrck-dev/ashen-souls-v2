@@ -20,6 +20,7 @@ const Style: SoulCardStyle = preload("res://data/ui/soul_card_style.tres")
 @onready var drop: DropSurface = $DropSurface
 
 var _motion: Tween
+var _burn_view: CardView
 var _reward_origin := Transform2D.IDENTITY
 var _reward_slot := -1
 var _hovered_hand: CardView
@@ -38,6 +39,8 @@ func _ready() -> void:
 	drop.find_card_at = _find_card_at
 	drop.blocks_target = func(point: Vector2) -> bool: return _hand_at(point) != null or $Energy.get_global_rect().has_point(point) or get_viewport().gui_get_hovered_control() != null
 	drop.aim_changed.connect(_aim_changed)
+	drop.cast_started.connect(_capture_cast)
+	drop.cast_finished.connect(_finish_cast)
 	choice_row.add_theme_constant_override("separation", int(Style.spacing))
 
 
@@ -58,6 +61,37 @@ func _find_card_at(point: Vector2) -> Dictionary:
 	if button != null and button.drag_enabled:
 		return {"slot": button.slot, "definition": button.definition}
 	return {}
+
+
+func _capture_cast() -> void:
+	if not is_instance_valid(_aimed_hand) or DisplayServer.get_name() == "headless":
+		return
+	var source := _aimed_hand
+	var pose := source.visual.get_global_transform_with_canvas()
+	_burn_view = CardView.new()
+	add_child(_burn_view)
+	_burn_view.build_hand()
+	_burn_view.set_card(source.definition)
+	_burn_view.aim_pose(_hand_viewport_width, true)
+	_burn_view.visual.scale = pose.get_scale()
+	_burn_view.visual.rotation = pose.get_rotation()
+	_burn_view.position = pose.origin - _burn_view.visual.position - _burn_view.visual.pivot_offset + pose.basis_xform(_burn_view.visual.pivot_offset)
+	_burn_view.hide()
+
+
+func _finish_cast(success: bool) -> void:
+	if not is_instance_valid(_burn_view):
+		return
+	var view := _burn_view
+	_burn_view = null
+	if not success:
+		view.queue_free()
+		return
+	view.show()
+	view.burn()
+	var cleanup := create_tween()
+	cleanup.tween_interval(Style.burn_duration + 0.1)
+	cleanup.tween_callback(view.queue_free)
 
 
 func _aim_changed(slot: int) -> void:

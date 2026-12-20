@@ -582,3 +582,7 @@ Hover com margem inferior 6, escala 0,70 e sombra dourada discreta sem borda. Cl
 ## Aquisição visual de cartas
 
 Removida queima na seleção de recompensa. Rejeitadas mantêm saída original; carta adquirida anima da posição da oferta até slot real da mão, com reorganização do leque. Mão cheia preserva escolha de substituição. Regras de aquisição intactas. Validação F5 pendente.
+
+## Consumo visual de cartas
+
+Ashen Burn reutilizado no canto inferior direito após uso confirmado. Cópia visual independente da mão preserva animação durante atualização do estado; cancelamento e alvo inválido não queimam. F5 pendente.

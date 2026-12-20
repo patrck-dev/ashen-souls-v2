@@ -84,3 +84,10 @@ Tempos e HP da demonstração são ilustrativos; validação visual pendente. Ne
 - Corrupted Ground: Ash Drift + Quicksand recolorida verde-oliva no preview. Proposta: raio 48 px; aviso 1,5 s; duração 6 s; dano 1 por segundo; cooldown 16 s; uma área; sem veneno residual.
 - Rooted Form: Vine Snare + Petrified. Proposta: uma ativação; redução de dano 35%; duração 8 s; movimento zero; básicos e especiais mantidos.
 - Laboratório segue padrão Varkhan/Ghorvak; HP ilustrativo, parâmetros novos pendentes de balanceamento e reprodução pendente de validação visual. Sem alteração de runtime.
+
+## Zyrax — seleção visual aprovada 2026-12-20
+- Abyssal Sting: spear-thrust.png. Timing ilustrativo: aviso 1,5 s; recovery 0,75 s. Perfuração frontal sem deslocamento; dano e dimensões a calibrar.
+- Venom Pool: ash-drift.png + acid-splash.png + poison-cloud.png. Proposta: raio 40 px; aviso 1,5 s; duração 8 s; dano 1/s; cooldown 14 s; uma poça; sem dano residual.
+- Toxic Aura: poisoned.png. Proposta: aviso 1 s; duração 5 s; raio 48 px; dano 1/s; cooldown 20 s; sem debuff residual.
+- Burrow: dig-dirt-clods.png + ash-drift.png. Proposta: preparação 0,75 s; subterrâneo 1,5 s; aviso de destino 1 s dentro desse intervalo; recovery 0,75 s; cooldown 22 s. Não ativa durante Toxic Aura.
+Spear Thrust recolorida verde tóxico apenas no preview; Toxic Aura com indicador circular. Laboratório segue padrão anterior. Parâmetros novos sujeitos a balanceamento; reprodução pendente de validação visual. Sem alteração de runtime.

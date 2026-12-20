@@ -118,6 +118,13 @@ func _offer_is_valid(card: BattleCard) -> bool:
 	return false
 
 
+func _automatic_upgrade_target(card: BattleCard) -> Variant:
+	if card is not CompositionCard or card.action != CompositionCard.Action.UPGRADE or not _offer_is_valid(card):
+		return null
+	var slot: Slot = roster.get(card.hero_class.id)
+	return get_canvas_transform() * slot.actor.global_position
+
+
 func _target_valid(card: BattleCard, point: Vector2) -> bool:
 	if card is not CompositionCard:
 		return super(card, point)
@@ -125,7 +132,7 @@ func _target_valid(card: BattleCard, point: Vector2) -> bool:
 		return false
 	if card.action == CompositionCard.Action.UPGRADE:
 		var slot := roster[card.hero_class.id]
-		return _hero_at(point) == slot.actor
+		return point.is_equal_approx(slot.actor.global_position) or _hero_at(point) == slot.actor
 	return enemies.is_spawn_clear(point)
 
 

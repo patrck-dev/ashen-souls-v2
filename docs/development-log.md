@@ -602,3 +602,7 @@ HUD contextual abaixo das hordas, visível durante mira, sem bloquear mouse. EN/
 ## Legibilidade dos avisos de combate
 
 Instruções de mira, aviso de horda e título da oferta usam Noto Sans e filtro linear local, sem sombra/contorno pesado. Aviso de horda deslocado para faixa superior (42–78), separado do título da oferta, preservando layout das cartas. Validação visual F5 pendente.
+
+## Uso automático de cartas de evolução
+
+UPGRADE identifica a classe existente no roster, anima ao canto inferior direito por 240 ms e executa pelo resolver normal com alvo atualizado. Ashen Burn somente após sucesso; energia e limite de nível preservados. Sem mira manual; ESC durante transição cancela. Alvo indisponível cancela sem consumo. Demais cartas inalteradas. F5 pendente.

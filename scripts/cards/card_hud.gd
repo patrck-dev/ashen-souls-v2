@@ -109,6 +109,8 @@ func _aim_changed(slot: int) -> void:
 			_hovered_hand.hand_pose(false)
 		_hovered_hand = null
 		_aimed_hand.aim_pose(_hand_viewport_width)
+		if drop.auto_pending:
+			return
 		_aim_prompt.text = _target_instruction(_aimed_hand.definition)
 		_aim_cancel.text = tr("CARD_AIM_CANCEL")
 		_aim_prompt.show()
@@ -175,7 +177,7 @@ func _process(_delta: float) -> void:
 			next.hand_pose(true)
 	var cursor_active := drop.drag_active or is_instance_valid(next)
 	if cursor_active:
-		Input.set_default_cursor_shape(Input.CURSOR_CROSS if drop.drag_active else Input.CURSOR_POINTING_HAND)
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW if drop.auto_pending else (Input.CURSOR_CROSS if drop.drag_active else Input.CURSOR_POINTING_HAND))
 	elif _cursor_owned:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 	_cursor_owned = cursor_active

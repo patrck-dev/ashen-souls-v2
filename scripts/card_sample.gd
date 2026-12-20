@@ -23,6 +23,8 @@ func _ready() -> void:
 	card_hud.drop.evaluate = _can_drop_card
 	card_hud.drop.play = _play_card
 	card_hud.drop.preview = _preview
+	if has_method("_automatic_upgrade_target"):
+		card_hud.drop.automatic_target = Callable(self, "_automatic_upgrade_target")
 	_refresh_cards()
 
 

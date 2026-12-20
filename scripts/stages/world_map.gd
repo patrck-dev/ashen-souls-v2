@@ -3,6 +3,8 @@ extends Control
 const PrototypeTheme := preload("res://scripts/ui/prototype_theme.gd")
 
 signal stage_selected(stage: StageDefinition, title_key: String)
+signal stage_inspected(index: int)
+signal selection_cleared
 
 const BossCatalog := preload("res://scripts/stages/boss_catalog.gd")
 const First := preload("res://data/stages/first_stage.tres")
@@ -151,6 +153,16 @@ func _inspect(index: int) -> void:
 		detail.text += "\n\n" + tr("BOSS_PREVIEW")
 	if enter != null:
 		enter.disabled = not _can_enter(entry)
+	stage_inspected.emit(index)
+
+func clear_selection() -> void:
+	selected_index = -1
+	for button in node_buttons.values():
+		button.set_pressed_no_signal(false)
+	if enter != null:
+		enter.disabled = true
+	queue_redraw()
+	selection_cleared.emit()
 
 func confirm_selection() -> void:
 	_select(selected_index)

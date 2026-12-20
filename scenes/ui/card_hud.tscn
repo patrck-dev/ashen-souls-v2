@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/cards/card_hud.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/cards/card_drop_surface.gd" id="2"]
+[ext_resource type="FontFile" path="res://assets/runtime/ui/fonts/NotoSans.ttf" id="3"]
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
 bg_color = Color(0.055, 0.065, 0.075, 0.96)
@@ -93,7 +94,10 @@ layout_mode = 2
 theme_override_constants/separation = 9
 
 [node name="Prompt" type="Label" parent="Selection/Stack"]
+texture_filter = 2
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_constants/outline_size = 0
 horizontal_alignment = 1
 
 [node name="Options" type="HBoxContainer" parent="Selection/Stack"]

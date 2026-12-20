@@ -598,3 +598,7 @@ Exibir instrução localizada abaixo da barra de hordas apenas durante mira, com
 ## Instruções de mira — implementação
 
 HUD contextual abaixo das hordas, visível durante mira, sem bloquear mouse. EN/PT-BR: alvo aliado, torre, área, recrutamento, ressurreição e evolução da classe específica; ESC para cancelar. Oculta ao desarmar. Sem alteração de regras. F5 pendente.
+
+## Legibilidade dos avisos de combate
+
+Instruções de mira, aviso de horda e título da oferta usam Noto Sans e filtro linear local, sem sombra/contorno pesado. Aviso de horda deslocado para faixa superior (42–78), separado do título da oferta, preservando layout das cartas. Validação visual F5 pendente.

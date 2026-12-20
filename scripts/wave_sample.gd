@@ -45,16 +45,17 @@ func _ready() -> void:
 		_horde_notice = Label.new()
 		_horde_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_horde_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_horde_notice.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_horde_notice.add_theme_font_override("font", preload("res://assets/runtime/ui/fonts/NotoSans.ttf"))
 		_horde_notice.add_theme_font_size_override("font_size", 24)
 		_horde_notice.add_theme_color_override("font_color", Color("#e6c68a"))
-		_horde_notice.add_theme_color_override("font_outline_color", Color("#171717"))
-		_horde_notice.add_theme_constant_override("outline_size", 5)
+		_horde_notice.add_theme_constant_override("outline_size", 0)
 		$HUD.add_child(_horde_notice)
 		_horde_notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 		_horde_notice.offset_left = -300
 		_horde_notice.offset_right = 300
-		_horde_notice.offset_top = 120
-		_horde_notice.offset_bottom = 155
+		_horde_notice.offset_top = 42
+		_horde_notice.offset_bottom = 78
 	_sync_phase()
 
 

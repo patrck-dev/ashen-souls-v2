@@ -133,8 +133,8 @@ func build_hand() -> void:
 	_cost.add_theme_stylebox_override("normal", energy_badge)
 	var soft := StyleBoxFlat.new()
 	soft.bg_color = Color(0, 0, 0, 0)
-	soft.shadow_color = Color(1.0, 0.76, 0.28, 0.22)
-	soft.shadow_size = 18
+	soft.shadow_color = Color(1.0, 0.76, 0.28, 0.07)
+	soft.shadow_size = 9
 	soft.set_corner_radius_all(12)
 	glow.add_theme_stylebox_override("panel", soft)
 	glow.show()

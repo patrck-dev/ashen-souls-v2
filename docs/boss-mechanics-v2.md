@@ -73,3 +73,8 @@ Primeira pose estática de boss e heróis reais, vista superior esquemática, ba
 - Executioner's Instinct: menor HP percentual, Target Mark, alvo fixo, perseguição e básicos, encerra se alvo morrer; duração 6 s e cooldown 18 s propostos, sem bônus de dano/velocidade.
 - Blood Fury: cruza 50% HP uma vez, Blood Nova sem dano, pulsação vermelha discreta, +25% ATK SPD básico por 10 s propostos, Skill CDR inalterado, encerra efeito e restaura atributos.
 Tempos e HP da demonstração são ilustrativos; validação visual pendente. Nenhuma alteração de runtime.
+
+## Ghorvak — seleção visual aprovada 2026-12-20
+- Ravenous Charge: Dash Dust durante a investida + Ground Slam visual na finalização, sem dano adicional. Telegraph 1,8 s, trajeto 120 × 40 px, velocidade 160 px/s, dano único 2, recovery 0,75 s, cooldown 10 s (baseline).
+- Bone Gate: Portal Summon → Portal Idle → Grave Rise a cada invocação. Proposta: conjuração 1,5 s, portal 6 s, um esqueleto a cada 2 s, três por portal, máximo dois portais por confronto, cooldown 20 s. Sem dano do portal. Reforços permanecem ativos e utilizam Lightweight Enemy System.
+- Laboratório visual reutiliza estrutura de Varkhan; parâmetros, escala e reprodução sujeitos a validação. Sem alteração de runtime.

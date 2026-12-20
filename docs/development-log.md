@@ -336,3 +336,7 @@ A main foi sincronizada com origin no commit `48f7beb`. O teste conferiu as 24 e
 - Varkhan: o smoke integrado confirmou o requisito de quatro pontos de energia, a mesma composição de Knight Path B, 52 admissões, zero descartes, dois intervalos, entrada do chefe antes da vitória, aviso e dano do golpe e crédito único das recompensas. Essa rodada controlou as baixas para isolar o encontro final.
 - Correções restritas aos testes: o contador do smoke de ondas passou a incrementar por espécie e a incluir inimigos admitidos antes da conexão do observador. A expectativa do smoke de Varkhan passou da rotação legada para a distribuição publicada. A matriz ganhou verificação de setores, instantes, contagens e determinismo no fluxo de combate, sem alteração de dados ou balanceamento.
 - Reprodução com `python tools/validate.py`, perfil descartável por processo e limite de 30 s por execução. A cena principal abriu em janela a 1280 × 720 e segue disponível pelo F5. O smoke renderizado da primeira fase passou e a captura do primeiro intervalo foi inspecionada. A V2-12.5B aguarda aceite do desenvolvedor.
+
+## Aceite V2-12.5B
+
+Desenvolvedor aprovou encerramento. Codex reportou 138 admissões, zero descartes, picos 17/24/21, atraso máximo 150 ms, nove smokes e primeira fase renderizada aprovados; vitória/derrota/derrota no roteiro sem uso da mão, Varkhan validado controladamente. Evidências reportadas, não reexecutadas. V2-12.5C planejada no development-plan.md, aguardando autorização. Nenhum runtime alterado.

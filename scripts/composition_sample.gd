@@ -125,6 +125,14 @@ func _automatic_upgrade_target(card: BattleCard) -> Variant:
 	return get_canvas_transform() * slot.actor.global_position
 
 
+func _field_roster() -> Array[BattleHero]:
+	var living: Array[BattleHero] = []
+	for slot in roster.values():
+		if slot.alive():
+			living.append(slot.actor)
+	return living
+
+
 func _target_valid(card: BattleCard, point: Vector2) -> bool:
 	if card is not CompositionCard:
 		return super(card, point)

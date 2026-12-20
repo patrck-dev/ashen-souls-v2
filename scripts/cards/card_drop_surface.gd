@@ -39,7 +39,9 @@ func _input(event: InputEvent) -> void:
 				return
 			drag_active = true
 			var card: BattleCard = _payload.definition
-			auto_pending = card is CompositionCard and card.action == CompositionCard.Action.UPGRADE and automatic_target.is_valid()
+			auto_pending = automatic_target.is_valid() and (
+				(card is CompositionCard and card.action == CompositionCard.Action.UPGRADE)
+				or (card is FieldCard and card.activation != FieldCard.Activation.MANUAL))
 			aim_changed.emit(_payload.slot)
 			if auto_pending:
 				_auto_cast(_aim_generation)

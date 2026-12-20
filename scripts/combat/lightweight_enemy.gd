@@ -143,9 +143,17 @@ func _clear_freeze() -> void:
 
 ## Retorna o dano efetivo. Pode ser chamado por produtores de dano durante a física.
 func take_damage(amount: float) -> float:
+	return _apply_damage(amount, _freeze_damage)
+
+
+func execute_common() -> bool:
+	return species.kind == EnemySpecies.Kind.COMMON and _apply_damage(_hp, 1.0) > 0.0
+
+
+func _apply_damage(amount: float, multiplier: float) -> float:
 	if not is_targetable() or not is_finite(amount) or amount <= 0.0:
 		return 0.0
-	var applied := minf(amount * _freeze_damage, _hp)
+	var applied := minf(amount * multiplier, _hp)
 	_hp -= applied
 	damaged.emit()
 	if _hp == 0.0:

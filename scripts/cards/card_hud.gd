@@ -141,6 +141,8 @@ func _create_aim_prompt() -> void:
 
 
 func _target_instruction(card: BattleCard) -> String:
+	if card is FieldCard:
+		return tr("CARD_AIM_AREA")
 	if card is CompositionCard:
 		match card.action:
 			CompositionCard.Action.RECRUIT:

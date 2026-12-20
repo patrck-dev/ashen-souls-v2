@@ -8,6 +8,8 @@ var energy: int
 var essence: int
 var hand: Array[BattleCard]
 var _playing := false
+var _essence_batch_depth := 0
+var _essence_batch_changed := false
 var first_card_free := false
 var diagnostics_enabled := false
 var diagnostic_essence_wasted := 0
@@ -33,7 +35,22 @@ func gain_essence() -> void:
 		energy += 1
 		if diagnostics_enabled:
 			diagnostic_energy_generated += 1
-	if not _playing:
+	if _playing:
+		return
+	if _essence_batch_depth > 0:
+		_essence_batch_changed = true
+	else:
+		changed.emit()
+
+
+func begin_essence_batch() -> void:
+	_essence_batch_depth += 1
+
+
+func end_essence_batch() -> void:
+	_essence_batch_depth -= 1
+	if _essence_batch_depth == 0 and _essence_batch_changed:
+		_essence_batch_changed = false
 		changed.emit()
 
 

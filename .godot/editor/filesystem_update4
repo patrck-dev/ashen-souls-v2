@@ -64,3 +64,4 @@ res://data/cards/thematic_catalog.tres
 res://data/stages/baseline/knight_path_b.tres
 res://scripts/cards/theme_card_catalog.gd
 res://scripts/cards/field_card.gd
+res://scripts/combat/health.gd

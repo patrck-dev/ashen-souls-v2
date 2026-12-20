@@ -50,6 +50,7 @@ var _windup_fps: float
 var _locked_point: Vector2
 var _cue_generation: int
 var lifetime := -1.0
+var field_summon := false
 var _group: Group
 var _effects: DeathEffects
 var _bounds: Rect2
@@ -169,7 +170,10 @@ func advance(delta: float) -> void:
 	if lifetime >= 0.0:
 		lifetime = maxf(0.0, lifetime - delta)
 		if lifetime <= 0.0:
-			health.take_damage(health.maximum)
+			if field_summon:
+				expire_field_summon()
+			else:
+				health.take_damage(health.maximum)
 			return
 	visual.tick(delta, false)
 	if _guard_left > 0.0:
@@ -253,17 +257,25 @@ func _try_action(action: HeroSkill) -> bool:
 
 func effective_basic_interval() -> float:
 	var frequency := 1.0 + (_anthem.magnitude if _anthem != null else 0.0)
+	if health.field_card_status != null:
+		frequency *= 1.0 + health.field_card_status.attack_speed_bonus
 	return _resolved.value(AttributeResolver.Scope.ATTRIBUTE, &"attack_interval") / frequency
 
 
 func effective_primary_interval() -> float:
-	return _resolved.value(AttributeResolver.Scope.SKILL, &"cooldown")
+	var interval := _resolved.value(AttributeResolver.Scope.SKILL, &"cooldown")
+	if health.field_card_status != null:
+		interval *= 1.0 - clampf(health.field_card_status.cooldown_reduction, 0.0, 1.0)
+	return interval
 
 func _skill_scale(action: HeroSkill) -> float:
 	return _resolved.value(AttributeResolver.Scope.SKILL, &"power") if action == _skill else 1.0
 
 func effective_power() -> float:
-	return power * (1.0 + (_blessing.magnitude if _blessing != null else 0.0))
+	var factor := 1.0 + (_blessing.magnitude if _blessing != null else 0.0)
+	if health.field_card_status != null:
+		factor *= 1.0 + health.field_card_status.attack_bonus
+	return power * factor
 
 
 func effective_stats() -> Dictionary:
@@ -654,16 +666,23 @@ func clear_actions() -> void:
 	queue_redraw()
 
 
-func _die() -> void:
+func _die(show_death := true) -> void:
 	_group.unregister_target(ally_target)
 	set_deferred("collision_layer", 0)
 	set_deferred("collision_mask", 0)
 	_action = null
 	_pulses.clear()
-	visual.show_faint()
-	_effects.play_hero(visual, null, config.animation.faint_hold)
+	if show_death:
+		visual.show_faint()
+		_effects.play_hero(visual, null, config.animation.faint_hold)
 	hide()
 	departed.emit(self)
+
+
+func expire_field_summon(show_death := true) -> void:
+	if field_summon and health.is_alive():
+		health.current = 0.0
+		_die(show_death)
 
 
 func set_hover_feedback(enabled: bool) -> void:

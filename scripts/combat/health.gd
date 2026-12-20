@@ -19,6 +19,7 @@ var passive_reduction := 0.0
 var damage_reduction_cap := 1.0
 var healing_received_bonus := 0.0
 var intercept_fatal_damage: Callable
+var field_card_status: FieldCardStatus
 
 
 func _ready() -> void:
@@ -54,7 +55,15 @@ func take_damage(amount: float, source: int = 0, kind: StringName = &"damage") -
 	shield -= absorbed
 	if absorbed > 0.0:
 		resolved.emit(&"absorb", absorbed, shield_source)
+	var field_reduction := 0.0
+	if field_card_status != null:
+		var card_absorbed := field_card_status.absorb(amount - absorbed)
+		field_reduction = clampf(field_card_status.damage_reduction, 0.0, 1.0)
+		if card_absorbed > 0.0:
+			absorbed += card_absorbed
+			resolved.emit(&"absorb", card_absorbed, 0)
 	var lost := minf(maxf(0.0, current - diagnostic_hp_floor), (amount - absorbed) * (1.0 - residual_damage_reduction)
+		* (1.0 - field_reduction)
 		* (1.0 - minf(damage_reduction_cap, guardian_reduction + passive_reduction)))
 	current -= lost
 	var fatal := current <= 0.000001

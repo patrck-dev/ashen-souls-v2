@@ -599,8 +599,8 @@ field_targets = Array[StringName]([&"living_heroes"])
 arena_percent = 0
 reference_duration_seconds = 6
 effects = Array[Dictionary]([
-{"kind": "attack_buff", "increase_percent": 15, "duration_seconds": 6, "targets": ["living_heroes"]},
-{"kind": "attack_speed_buff", "increase_percent": 10, "duration_seconds": 6, "targets": ["living_heroes"]}
+{"kind": "attack_buff", "increase_percent": 15, "duration_seconds": 6, "delay_seconds": 0.65, "targets": ["living_heroes"]},
+{"kind": "attack_speed_buff", "increase_percent": 10, "duration_seconds": 6, "delay_seconds": 0.65, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/acid-splash.png", "rotation_degrees": 0},
@@ -624,7 +624,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 130, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 130, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/cluster-bomb.png", "rotation_degrees": 0}
@@ -647,7 +647,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 75
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 160, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 160, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/toxic-explosion.png", "rotation_degrees": 0}
@@ -670,7 +670,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 25
 reference_duration_seconds = 1
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 100, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 100, "wave_count": 2, "first_wave_seconds": 0.36, "wave_interval_seconds": 0.5, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arrow-flight.png", "rotation_degrees": 90, "motion": "vertical_fall"},
@@ -694,7 +694,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 25
 reference_duration_seconds = 1
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 140, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 140, "wave_count": 2, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shrapnel-blast.png", "rotation_degrees": 0}
@@ -765,7 +765,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 100
 reference_duration_seconds = 3
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 150, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 150, "wave_count": 3, "first_wave_seconds": 0.612, "wave_interval_seconds": 0.85, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arrow-flight.png", "rotation_degrees": 90, "motion": "vertical_fall"},
@@ -858,7 +858,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 75
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 130, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 130, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shadow-spikes.png", "rotation_degrees": 0}
@@ -1329,7 +1329,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 75
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 140, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 140, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/earth-spike.png", "rotation_degrees": 0}
@@ -1422,7 +1422,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 150, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 150, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/fire-pillar.png", "rotation_degrees": 0}
@@ -1468,7 +1468,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 75
 reference_duration_seconds = 3
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 200, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 200, "wave_count": 3, "first_wave_seconds": 0.35, "wave_interval_seconds": 0.85, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/meteor-shadow.png", "rotation_degrees": 0},
@@ -1655,7 +1655,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 130, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 130, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/holy-sword-fall.png", "rotation_degrees": 0, "experimental_recolor": true}
@@ -1678,7 +1678,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 75
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 140, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 140, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/spin-slash.png", "rotation_degrees": 0},
@@ -1702,7 +1702,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 100
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 150, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 150, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/holy-sword-fall.png", "rotation_degrees": 0, "experimental_recolor": true},
@@ -1749,7 +1749,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 25
 reference_duration_seconds = 1.5
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 140, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 140, "wave_count": 2, "first_wave_seconds": 0.612, "wave_interval_seconds": 0.85, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/spear-thrust.png", "rotation_degrees": 90, "motion": "vertical_fall"}
@@ -1772,7 +1772,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 150, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 150, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/crater-impact.png", "rotation_degrees": 0}
@@ -1865,7 +1865,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 130, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 130, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/lightning-strike.png", "rotation_degrees": 0},
@@ -1889,7 +1889,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 150, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 150, "wave_count": 3, "first_wave_seconds": 0.255, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/magic-circle.png", "rotation_degrees": 0},
@@ -1937,7 +1937,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 75
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 180, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 180, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/void-implosion.png", "rotation_degrees": 0}
@@ -2147,7 +2147,7 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 75
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 160, "targets": ["enemies_in_area"]}
+{"kind": "damage", "attack_percent": 160, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/holy-sword-fall.png", "rotation_degrees": 0}

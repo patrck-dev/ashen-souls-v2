@@ -248,4 +248,4 @@ Critérios qualitativos: primeira fase acessível sem grind, rotas seguintes ven
 
 
 ## Plano de implementação das cartas de campo
-Consultar [card-implementation-plan.md](card-implementation-plan.md) para CARDS-01 (Collections), CARDS-02 (mecânicas/VFX), CARDS-03 (Hero Lab) e CARDS-04 (gameplay). CARDS-01 implementada e aguardando validação manual pelo F5. CARDS-02 a CARDS-04 permanecem planejadas. O [relatório da CARDS-01](reports/cards-01.md) contém o roteiro de aceite. CARDS-02 depende de aceite e autorização explícitos.
+Consultar [card-implementation-plan.md](card-implementation-plan.md) para CARDS-01 (Collections), CARDS-02 (mecânicas/VFX), CARDS-03 (Hero Lab) e CARDS-04 (gameplay). CARDS-01 implementada com a correção do ícone individual por grau e aguardando validação manual pelo F5. CARDS-02 a CARDS-04 permanecem planejadas. O [relatório da CARDS-01](reports/cards-01.md) contém o roteiro de aceite. CARDS-02 depende de aceite e autorização explícitos.

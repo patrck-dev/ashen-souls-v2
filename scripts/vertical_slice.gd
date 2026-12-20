@@ -40,6 +40,8 @@ func _ready() -> void:
 	if "--studio-validate" in OS.get_cmdline_user_args():
 		var path := "res://tests/thematic_cards_smoke.gd" if "--thematic-cards" in OS.get_cmdline_user_args() \
 			else "res://tests/hero_lab_smoke.gd"
+		if "--foundation-progression" in OS.get_cmdline_user_args():
+			path = "res://tests/foundation_progression_smoke.gd"
 		var suite: Node = load(path).new()
 		add_child.call_deferred(suite)
 

@@ -277,3 +277,13 @@ Decisão do desenvolvedor: R07.3 aceita, ciclo estrutural pré-batalha encerrado
 - Corrigida a leitura das seis categorias de Hero Mastery no ledger (commit `5d9fe7bf9f2311bbe8f85c009c5ecf742ff9e37f`); sem migração de saves ou alteração de balanceamento.
 - Testes Godot não executados: ambiente sem executável Godot e sem acesso Git direto. Validar em perfil isolado: compra/releitura das seis categorias, saldo, limites e efeitos reais; Bestiary nos limiares cumulativos 100/350/850, idempotência, bônus, hordas e Varkhan. Reutilizar smokes existentes quando aplicáveis.
 - Gate aberto: V2-12.4B e V2-12.5A não encerradas; não avançar para V2-12.5B sem evidência e aceite.
+
+### Validação técnica local — 20/12/2026
+
+- A main foi conferida após atualização de origin. A baseline é `464a962` e inclui a correção `5d9fe7b` das seis categorias de Hero Mastery. A validação usa o Godot 4.7.2, perfis temporários em APPDATA e limite de 30 s por processo.
+- Hero Mastery: 30 compras persistidas do nível 1 ao 5 nas seis categorias. Custos de 10/20/35/55/80, saldo por herói, rejeição por falta de saldo, pré-requisito de três pontos e teto de nível conferidos. A arena leu os níveis do ledger e aplicou os modificadores a HP, dano, cadência, alcance, recuperação e potência da habilidade.
+- Bestiary: limites cumulativos de 100/350/850, contabilização na derrota e na vitória, exclusão de Varkhan, idempotência da transação e aplicação dos três atributos em combate. O teste combina o bônus de espécie original com o bônus de meia taxa.
+- Inimigos: 30 comuns instanciados com seus atributos de catálogo, sendo 21 corpo a corpo e 9 à distância. A amostra verificou alcance, aproximação, alvo, dano e cooldown. Os testes existentes cobrem colisão mútua, invalidação lógica e Ashen Fade.
+- Hordas: 39 admissões e dois intervalos no smoke inicial. Os caminhos A e B preservaram 47 e 52 admissões na simulação do cronograma. Na arena oficial, a rota de Varkhan exercitou 52 admissões, dois intervalos com escolha, limpeza final, aviso e dano do golpe, vitória e desbloqueio da Coroa de Brasa. O resultado concedeu 20 cinzas e uma alma do Cavaleiro uma única vez. A derrota registrou a baixa elegível e concedeu zero cinzas e almas.
+- Reprodução: `python tools/validate.py`. O F5 do projeto V2 continua abrindo o menu oficial. A rodada renderizada usa a mesma cena principal e automatiza as escolhas e baixas para isolar as transições.
+- Pendência: aceite manual do desenvolvedor pelo F5, incluindo uma partida de Varkhan com combate e escolhas manuais. Próxima tarefa condicionada ao aceite e à autorização do desenvolvedor.

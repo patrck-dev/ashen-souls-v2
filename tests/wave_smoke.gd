@@ -2,6 +2,8 @@ extends Node
 
 const Arena := preload("res://scripts/wave_sample.gd")
 const Enemy := preload("res://scripts/combat/lightweight_enemy.gd")
+const PathA := preload("res://data/stages/knight_path_a.tres")
+const PathB := preload("res://data/stages/knight_path_b.tres")
 
 var _failures: int
 var _origins: Array[Vector2] = []
@@ -19,6 +21,8 @@ func _ready() -> void:
 	var simulated_a := _simulate(arena.stage)
 	var simulated_b := _simulate(arena.stage)
 	_check(simulated_a == simulated_b and simulated_a.size() == 39, "deterministic schedule and population")
+	_check(_simulate(PathA).size() == 47 and _simulate(PathB).size() == 52,
+		"existing map paths preserve their scheduled populations")
 	_check(arena.bars.size() == 3 and arena.segments.get_theme_constant("separation") > 0,
 		"three visible progress segments separated by two gaps")
 	arena.enemies.enemy_added.connect(_on_admitted)
@@ -100,7 +104,7 @@ func _simulate(stage: StageDefinition) -> Array[Vector3i]:
 	var record := func(sector: WaveEntry.Sector, sequence: int) -> bool:
 		entries.append(Vector3i(current_tick[0], sector, sequence))
 		return true
-	for tick in 4500:
+	for tick in 6000:
 		current_tick[0] = tick
 		director.advance(1.0 / 60.0, 0, record)
 	return entries

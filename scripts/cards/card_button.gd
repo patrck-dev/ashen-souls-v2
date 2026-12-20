@@ -96,7 +96,7 @@ func set_card(card: BattleCard) -> void:
 	tooltip_text = card.display_description()
 	if _description != null:
 		_description.text = tooltip_text
-	_cost.text = str(card.cost) if _compact else tr("CARD_ENERGY_COST") % card.cost
+	_cost.text = str(card.cost) if _compact or hand_mode else tr("CARD_ENERGY_COST") % card.cost
 	_illustration.texture = _art_for(card)
 	var pixel_material := ShaderMaterial.new()
 	pixel_material.shader = PixelArt
@@ -120,6 +120,18 @@ func build_hand() -> void:
 	_description.add_theme_font_override("font", preload("res://assets/runtime/ui/fonts/NotoSans.ttf"))
 	_description.add_theme_font_size_override("font_size", 19)
 	_description.hide()
+	_cost.position = Vector2(12, 12)
+	_cost.size = Vector2(40, 40)
+	_cost.add_theme_font_size_override("font_size", 24)
+	_cost.add_theme_color_override("font_color", Color.WHITE)
+	var energy_badge := StyleBoxFlat.new()
+	energy_badge.bg_color = Color("#348cde")
+	energy_badge.border_color = Color("#78baff")
+	energy_badge.set_border_width_all(2)
+	energy_badge.set_corner_radius_all(20)
+	energy_badge.set_content_margin_all(0.0)
+	_cost.add_theme_stylebox_override("normal", energy_badge)
+	glow.hide()
 	show_front(true)
 
 
@@ -131,7 +143,7 @@ func hand_pose(active: bool, immediate := false) -> void:
 	stop_highlight()
 	z_index = 50 if active else slot
 	_description.visible = active
-	var target_scale := Vector2.ONE * (0.86 if active else 0.55)
+	var target_scale := Vector2.ONE * (0.70 if active else 0.55)
 	var target_position := hand_home - Vector2(0, 145.0 if active else 0.0)
 	var target_angle := 0.0 if active else hand_angle
 	if immediate:
@@ -144,7 +156,6 @@ func hand_pose(active: bool, immediate := false) -> void:
 	_hover.tween_property(self, "position", target_position, 0.19)
 	_hover.tween_property(visual, "rotation", target_angle, 0.19)
 	_hover.tween_property(visual, "scale", target_scale, 0.19)
-	_hover.tween_property(glow, "modulate:a", 0.65 if active else 0.0, 0.19)
 
 
 func show_front(value: bool) -> void:

@@ -570,3 +570,7 @@ Hover/arraste aprovados; destino válido verde, inválido vermelho. HUD superior
 ## Refinamento visual da mão de combate
 
 Energia retorna ao canto inferior esquerdo, sem painel e sem texto de relíquia. HP da torre 84×5 com margens de estilo zeradas. Mão de cartas com layout em leque adaptativo, escala 0,55 em repouso e 0,86 em hover, inclinação máxima 9°, transição 190 ms, Noto Sans e filtro linear. Descrição oficial exibida no hover; hit test pela transformação visual preserva arraste. Seleção de recompensas e regras de cartas preservadas. Validação F5 pendente.
+
+## Ajuste fino da mão de combate
+
+Leque, descrição e transições aprovados manualmente. Hover reduzido de 0,86 para 0,70, sem glow. Custo nominal da carta em círculo azul de 40 unidades no canto superior esquerdo, número branco Noto Sans; acompanha a transformação da carta. Demais apresentações preservadas. F5 pendente.

@@ -48,7 +48,7 @@ func _ready() -> void:
 
 
 func _hand_at(point: Vector2) -> CardView:
-	if selection.visible:
+	if not visible or selection.visible:
 		return null
 	if is_instance_valid(_hovered_hand) and _hovered_hand.hand_contains(point):
 		return _hovered_hand
@@ -203,7 +203,7 @@ func _layout_hand(animate := false) -> void:
 
 
 func refresh(state: CardState, allow_cards: bool) -> void:
-	energy_label.text = tr("HUD_ENERGY")
+	energy_label.text = "%s  ∞" % tr("HUD_ENERGY") if state.energy_unlimited else tr("HUD_ENERGY")
 	if _energy_count != state.energy or _energy_capacity != state.config.energy_limit:
 		_energy_count = state.energy
 		_energy_capacity = state.config.energy_limit

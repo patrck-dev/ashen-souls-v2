@@ -144,19 +144,8 @@ func _sample_diagnostic_peak(_enemy: Enemy) -> void:
 	_diagnostic_peak = maxi(_diagnostic_peak, enemies.count())
 
 func _spawn_reference_boss() -> void:
-	var definition := BossDefinitions.definition("varkhan")
-	var stats := EnemyStats.new()
-	stats.max_hp = int(definition["hp"])
-	stats.attack_damage = float(definition["attack"])
-	stats.attack_interval = float(definition["interval"])
-	stats.move_speed = float(definition["speed"])
-	stats.attack_reach = float(definition["reach"])
-	var species := EnemySpecies.new()
-	species.id = &"varkhan"
-	species.kind = EnemySpecies.Kind.BOSS
-	species.runtime = EnemySpecies.Runtime.PROVISIONAL_BOSS
-	species.legacy_sheet = preload("res://assets/runtime/bosses/varkhan.png")
-	species.visual_scale = 1.5
+	var species := BossDefinitions.varkhan_species()
+	var stats := species.catalog_stats
 	for point in [Vector2(640,120), Vector2(420,120), Vector2(860,120)]:
 		_boss = enemies.spawn(species, enemies.to_local(point), 3, stats)
 		if _boss != null:
@@ -259,4 +248,6 @@ func _end_battle() -> void:
 	call_deferred("_emit_completed", result)
 
 func _emit_completed(result: Dictionary) -> void:
+	if _field_vfx != null and _field_vfx.has_animations():
+		await _field_vfx.drained
 	completed.emit(result)

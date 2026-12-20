@@ -72,6 +72,11 @@ func current_hp() -> float:
 	return _hp
 
 
+func limit_health_for_setup(fraction: float) -> void:
+	var target := stats.max_hp * clampf(fraction, 0.01, 1.0)
+	_apply_damage(_hp - target, 1.0)
+
+
 func is_targetable() -> bool:
 	return not approaching and _hp > 0.0 and is_inside_tree()
 

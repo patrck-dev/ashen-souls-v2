@@ -43,6 +43,8 @@ O desenvolvedor informou que adicionou localmente `res://assets/runtime/cards/ca
 
 Correção incorporada. A inspeção do PNG local confirmou uma grade de 8×3, com 24 células ocupadas de 96×62 px. A prévia anima a 12 fps e ajusta a área alfa de cada quadro ao centro e aos eixos resolvidos pelo executor. Aceite visual pendente.
 
+Após a conferência do desenvolvedor, o indicador animado foi substituído por um preenchimento vermelho translúcido. A prévia mantém o centro e os eixos usados pelo executor.
+
 ## CARDS-03 — Hero Lab
 Módulo Card Testing com seletor das 14 classes e cinco graus, Add Card à mão, acesso a todas as 70 independentemente do save. Usar componente visual e executor reais, incluindo seleção de alvo, energia, consumo e VFX. Energia infinita opcional, reposição de energia, spawn de inimigos e chefes, preparação de HP dos heróis, reset de cooldowns, limpeza de efeitos e reset da arena; reutilizar controles existentes. Permitir repetir cada carta sob demanda e preparar alvos apropriados. Isolar completamente saves e progressão permanente. Não criar executor exclusivo de demonstração.
 Entrega: todas as cartas acessíveis pelo F5, instruções de uso e validação manual pelo desenvolvedor. Aceite funcional e visual das cartas antes de CARDS-04.

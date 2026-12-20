@@ -42,6 +42,7 @@ texture_filter = 2
 y_sort_enabled = true
 
 [node name="Tower" type="StaticBody2D" parent="Actors"]
+y_sort_enabled = true
 position = Vector2(640, 510)
 collision_layer = 4
 collision_mask = 0
@@ -50,10 +51,10 @@ collision_mask = 0
 shape = SubResource("Footprint")
 
 [node name="Sprite2D" type="Sprite2D" parent="Actors/Tower"]
-position = Vector2(0, -4)
+position = Vector2(0, 16)
 scale = Vector2(1.25, 1.25)
 texture = ExtResource("5")
-offset = Vector2(0, -47)
+offset = Vector2(0, -63)
 
 [node name="HeroPreview" type="Sprite2D" parent="Actors"]
 position = Vector2(742, 504)

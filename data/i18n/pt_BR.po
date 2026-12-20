@@ -444,6 +444,81 @@ msgstr "Recompensas"
 msgid "LAB_TITLE"
 msgstr "Laboratório de Heróis"
 
+msgid "LAB_EXIT_SHORT"
+msgstr "Sair"
+
+msgid "LAB_TARGETS"
+msgstr "Alvos"
+
+msgid "LAB_ATTRIBUTES"
+msgstr "Atributos"
+
+msgid "LAB_ACTIONS"
+msgstr "Modo de combate"
+
+msgid "LAB_HAND"
+msgstr "Mão"
+
+msgid "LAB_ENEMIES"
+msgstr "Inimigos"
+
+msgid "LAB_HEALTH"
+msgstr "Preparação de PV"
+
+msgid "LAB_HERO_ACTIONS"
+msgstr "Herói"
+
+msgid "LAB_CARD_TESTING"
+msgstr "Teste de Cartas"
+
+msgid "LAB_CARD_ADD"
+msgstr "Adicionar à mão"
+
+msgid "LAB_CARD_EMPTY_HAND"
+msgstr "Limpar mão"
+
+msgid "LAB_CARD_UNLIMITED"
+msgstr "Energia infinita"
+
+msgid "LAB_CARD_REFILL"
+msgstr "Repor energia"
+
+msgid "LAB_CARD_BOSS"
+msgstr "Gerar Varkhan"
+
+msgid "LAB_CARD_SETUP_HP"
+msgstr "Preparar PV"
+
+msgid "LAB_CARD_HP_HERO"
+msgstr "Herói"
+
+msgid "LAB_CARD_HP_ALLY"
+msgstr "Aliado"
+
+msgid "LAB_CARD_HP_TOWER"
+msgstr "Torre"
+
+msgid "LAB_CARD_WEAKEN_ENEMIES"
+msgstr "Reduzir PV dos inimigos"
+
+msgid "LAB_CARD_TOWER_DAMAGE"
+msgstr "Permitir dano à torre"
+
+msgid "LAB_CARD_COOLDOWNS"
+msgstr "Zerar recargas"
+
+msgid "LAB_CARD_CLEAR_EFFECTS"
+msgstr "Limpar efeitos"
+
+msgid "LAB_CARD_READOUT"
+msgstr "PV do aliado: %s\nPV da torre: %.1f/%.1f"
+
+msgid "LAB_CARD_ADDED"
+msgstr "%s adicionada à mão."
+
+msgid "LAB_CARD_HAND_FULL"
+msgstr "Mão cheia. Use uma carta ou limpe a mão."
+
 msgid "LAB_LEVEL"
 msgstr "Nível %d"
 

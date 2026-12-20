@@ -24,13 +24,6 @@ func contains(point: Vector2) -> bool:
 	return axes.x > 0.0 and axes.y > 0.0 and GroundArea.ellipse_distance_squared(point - center, axes) <= 1.0
 
 
-func outline() -> PackedVector2Array:
-	var points := PackedVector2Array()
-	for index in 65:
-		points.append(center + Vector2.from_angle(TAU * index / 64.0) * axes)
-	return points
-
-
 func distributed_points(count: int, phase := 0.0) -> PackedVector2Array:
 	var points := PackedVector2Array()
 	if count <= 0:

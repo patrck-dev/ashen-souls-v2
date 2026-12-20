@@ -1,4 +1,4 @@
-extends "res://scripts/combat_sample.gd"
+extends "res://scripts/field_card_combat.gd"
 
 const LaneCount := 14
 const EntryMargin := 25.0

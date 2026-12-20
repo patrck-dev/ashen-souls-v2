@@ -444,6 +444,81 @@ msgstr "Rewards"
 msgid "LAB_TITLE"
 msgstr "Hero Lab"
 
+msgid "LAB_EXIT_SHORT"
+msgstr "Exit"
+
+msgid "LAB_TARGETS"
+msgstr "Targets"
+
+msgid "LAB_ATTRIBUTES"
+msgstr "Attributes"
+
+msgid "LAB_ACTIONS"
+msgstr "Combat mode"
+
+msgid "LAB_HAND"
+msgstr "Hand"
+
+msgid "LAB_ENEMIES"
+msgstr "Enemies"
+
+msgid "LAB_HEALTH"
+msgstr "Health setup"
+
+msgid "LAB_HERO_ACTIONS"
+msgstr "Hero"
+
+msgid "LAB_CARD_TESTING"
+msgstr "Card Testing"
+
+msgid "LAB_CARD_ADD"
+msgstr "Add to hand"
+
+msgid "LAB_CARD_EMPTY_HAND"
+msgstr "Clear hand"
+
+msgid "LAB_CARD_UNLIMITED"
+msgstr "Unlimited energy"
+
+msgid "LAB_CARD_REFILL"
+msgstr "Refill energy"
+
+msgid "LAB_CARD_BOSS"
+msgstr "Spawn Varkhan"
+
+msgid "LAB_CARD_SETUP_HP"
+msgstr "Set HP"
+
+msgid "LAB_CARD_HP_HERO"
+msgstr "Hero"
+
+msgid "LAB_CARD_HP_ALLY"
+msgstr "Ally"
+
+msgid "LAB_CARD_HP_TOWER"
+msgstr "Tower"
+
+msgid "LAB_CARD_WEAKEN_ENEMIES"
+msgstr "Lower enemy HP"
+
+msgid "LAB_CARD_TOWER_DAMAGE"
+msgstr "Tower can take damage"
+
+msgid "LAB_CARD_COOLDOWNS"
+msgstr "Reset cooldowns"
+
+msgid "LAB_CARD_CLEAR_EFFECTS"
+msgstr "Clear effects"
+
+msgid "LAB_CARD_READOUT"
+msgstr "Ally HP: %s\nTower HP: %.1f/%.1f"
+
+msgid "LAB_CARD_ADDED"
+msgstr "Added %s to hand."
+
+msgid "LAB_CARD_HAND_FULL"
+msgstr "Hand is full. Play a card or clear the hand."
+
 msgid "LAB_LEVEL"
 msgstr "Level %d"
 

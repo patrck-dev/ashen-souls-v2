@@ -2,7 +2,7 @@ class_name FieldCardExecutor
 extends RefCounted
 
 const EnemyGroup := preload("res://scripts/combat/lightweight_enemy_group.gd")
-const Status := FieldCardStatus
+const Status := preload("res://scripts/cards/field_card_status.gd")
 
 class Cast:
 	var card: FieldCard
@@ -12,6 +12,9 @@ class Cast:
 	var summon_points: PackedVector2Array
 	var phase: float
 	var hits := 0
+	var indicator: FieldCardAimIndicator
+	var minimum_indicator_time := 0.35
+	var pending_area_effects := 0
 
 class Pulse:
 	var cast: Cast
@@ -22,6 +25,7 @@ class Pulse:
 
 class Trap:
 	var card: FieldCard
+	var cast: Cast
 	var point: Vector2
 	var remaining: float
 	var marker: int
@@ -43,6 +47,7 @@ var _pulses: Array[Pulse] = []
 var _traps: Array[Trap] = []
 var _recipients: Array[CombatHealth] = []
 var _summons: Array[BattleHero] = []
+var _active_areas: Array[Cast] = []
 
 
 func _init(enemies: EnemyGroup, roster: Callable, tower: CombatHealth, tower_actor: Node2D,
@@ -59,7 +64,7 @@ func _init(enemies: EnemyGroup, roster: Callable, tower: CombatHealth, tower_act
 
 func can_confirm(card: FieldCard, point: Vector2, bounds: Rect2) -> bool:
 	var heroes: Array[BattleHero] = _get_roster.call()
-	if _caster(card, heroes) == null:
+	if card.arena_percent <= 0 and _caster(card, heroes) == null:
 		return false
 	if card.activation == FieldCard.Activation.MANUAL and not bounds.has_point(point):
 		return false
@@ -73,7 +78,7 @@ func prepare(card: FieldCard, point: Vector2, bounds: Rect2) -> Cast:
 		return null
 	var heroes: Array[BattleHero] = _get_roster.call()
 	var caster := _caster(card, heroes)
-	if caster == null:
+	if card.arena_percent <= 0 and caster == null:
 		return null
 	var attempts := 12 if card.activation == FieldCard.Activation.RANDOM else 1
 	for attempt in attempts:
@@ -84,7 +89,7 @@ func prepare(card: FieldCard, point: Vector2, bounds: Rect2) -> Cast:
 			area.center = Vector2(rng.randf_range(minimum.x, maximum.x), rng.randf_range(minimum.y, maximum.y))
 		var cast := _make_cast(card, area, heroes, rng.randf_range(0.0, TAU))
 		if _has_effect(cast, heroes):
-			cast.attack = caster.effective_power()
+			cast.attack = caster.effective_power() if caster != null else _class_base_attack(card.hero_id)
 			return cast
 	return null
 
@@ -123,7 +128,17 @@ func _caster(card: FieldCard, heroes: Array[BattleHero]) -> BattleHero:
 	return null
 
 
+func _class_base_attack(hero_id: StringName) -> float:
+	var definition := load("res://data/heroes/%s.tres" % hero_id) as HeroConfig
+	return definition.base_attack() if definition != null else 0.0
+
+
 func _has_effect(cast: Cast, heroes: Array[BattleHero]) -> bool:
+	if cast.card.arena_percent > 0:
+		for effect in cast.card.effects:
+			if effect.kind == "summon_skeletons" and cast.summon_points.size() != int(effect.count):
+				return false
+		return true
 	var eligible := false
 	for effect in cast.card.effects:
 		match effect.kind:
@@ -177,6 +192,9 @@ func execute(cast: Cast) -> void:
 					_summons.append(skeleton)
 			_:
 				_resolve(cast, effect, heroes)
+	if cast.card.arena_percent > 0:
+		cast.indicator = _vfx.mark_active_area(cast.area)
+		_active_areas.append(cast)
 	_vfx.cast(cast.card, cast.area, heroes, _tower_actor, cast.priority, cast.summon_points, cast.phase)
 
 
@@ -188,6 +206,7 @@ func _schedule(cast: Cast, effect: Dictionary, interval: float, count: int, firs
 	pulse.until_next = first_delay if first_delay >= 0.0 else pulse.interval
 	pulse.count = count
 	_pulses.append(pulse)
+	cast.pending_area_effects += 1
 
 
 func _resolve(cast: Cast, effect: Dictionary, heroes: Array[BattleHero]) -> void:
@@ -270,11 +289,13 @@ func _set_traps(cast: Cast, effect: Dictionary) -> void:
 	for point in cast.area.distributed_points(int(effect.count), cast.phase):
 		var trap := Trap.new()
 		trap.card = cast.card
+		trap.cast = cast
 		trap.point = point
 		trap.damage = cast.attack * float(effect.attack_percent_per_detonation) * 0.01
 		trap.remaining = float(effect.duration_seconds)
 		trap.marker = _vfx.trap_marker(cast.card, point, trap.remaining)
 		_traps.append(trap)
+		cast.pending_area_effects += 1
 
 
 func advance(delta: float) -> void:
@@ -294,14 +315,21 @@ func advance(delta: float) -> void:
 			pulse.count -= 1
 			pulse.until_next += pulse.interval
 		if pulse.count == 0:
+			pulse.cast.pending_area_effects -= 1
 			_pulses.remove_at(index)
 	for index in range(_traps.size() - 1, -1, -1):
 		var trap := _traps[index]
 		trap.remaining -= delta
 		if trap.remaining > 0.000001 and not _detonate_on_contact(trap):
 			continue
-		_vfx.remove_marker(trap.marker)
+		_vfx.finish_marker(trap.marker)
+		trap.cast.pending_area_effects -= 1
 		_traps.remove_at(index)
+	for index in range(_active_areas.size() - 1, -1, -1):
+		var cast := _active_areas[index]
+		cast.minimum_indicator_time -= delta
+		if cast.pending_area_effects == 0 and cast.minimum_indicator_time <= 0.0:
+			_remove_active_area(index)
 	for index in range(_summons.size() - 1, -1, -1):
 		if not is_instance_valid(_summons[index]) or not _summons[index].health.is_alive():
 			_summons.remove_at(index)
@@ -321,7 +349,16 @@ func _detonate_on_contact(trap: Trap) -> bool:
 	return false
 
 
-func clear() -> void:
+func _remove_active_area(index: int) -> void:
+	var indicator := _active_areas[index].indicator
+	indicator.hide()
+	indicator.queue_free()
+	_active_areas.remove_at(index)
+
+
+func clear(finish_visuals := false) -> void:
+	for index in range(_active_areas.size() - 1, -1, -1):
+		_remove_active_area(index)
 	_pulses.clear()
 	_traps.clear()
 	for health in _recipients:
@@ -332,4 +369,7 @@ func clear() -> void:
 		if is_instance_valid(actor):
 			actor.expire_field_summon(false)
 	_summons.clear()
-	_vfx.clear()
+	if finish_visuals:
+		_vfx.finish_started()
+	else:
+		_vfx.clear()

@@ -9,6 +9,8 @@ const BodyFont := preload("res://assets/runtime/ui/fonts/Alegreya.ttf")
 const PixelArt := preload("res://scripts/ui/card_pixel_art.gdshader")
 const Style: SoulCardStyle = preload("res://data/ui/soul_card_style.tres")
 
+static var _energy_font: FontVariation
+
 var slot: int
 var definition: BattleCard
 var drag_enabled := false
@@ -53,7 +55,7 @@ func build(compact: bool, display_scale := 0.0, collection_typography := false) 
 	rim.set_corner_radius_all(11)
 	rim.border_color = Color("#e9b669")
 	rim.shadow_color = Color("#e1a7467d")
-	rim.shadow_size = 10
+	rim.shadow_size = 4
 	glow.add_theme_stylebox_override("panel", rim)
 	glow.modulate.a = 0.0
 	front.add_child(glow)
@@ -63,18 +65,24 @@ func build(compact: bool, display_scale := 0.0, collection_typography := false) 
 	if compact:
 		title_region = Rect2(0.0, 0.06, 1.0, 0.29)
 		illustration_region = Rect2(0.0, 0.39, 1.0, 0.43)
-	var energy_rect := Rect2(12, 12, 40, 40)
+	var energy_rect := Rect2(6, 6, 46, 46)
 	var title_rect := _region(title_region)
 	title_rect.position.y = maxf(title_rect.position.y, energy_rect.end.y)
+	_illustration = _texture(front, null, _region(illustration_region))
 	_title = _label(title_rect, TitleFont, 30 if compact else Style.title_font_size, Color("#f5deb0"))
+	_title.add_theme_constant_override("line_spacing", -5)
 	if collection_typography:
 		_title.add_theme_font_override("font", preload("res://assets/runtime/ui/fonts/NotoSans.ttf"))
 		_title.texture_filter = TEXTURE_FILTER_LINEAR
-	_illustration = _texture(front, null, _region(illustration_region))
 	if not compact:
 		_description = _label(_region(Style.description_region), BodyFont, Style.body_font_size, Color("#f0e6d4"))
-	_texture(front, EnergyBadge, energy_rect)
-	_cost = _label(energy_rect, preload("res://assets/runtime/ui/fonts/NotoSans.ttf"), 24, Color.WHITE)
+	var energy_background := _texture(front, EnergyBadge, energy_rect.grow(4.0))
+	energy_background.texture_filter = TEXTURE_FILTER_LINEAR
+	if _energy_font == null:
+		_energy_font = FontVariation.new()
+		_energy_font.base_font = preload("res://assets/runtime/ui/fonts/NotoSans.ttf")
+		_energy_font.variation_embolden = 0.8
+	_cost = _label(energy_rect, _energy_font, 24, Color.WHITE)
 	_cost.texture_filter = TEXTURE_FILTER_LINEAR
 	back = _texture(visual, Back, Rect2(Vector2.ZERO, face_size))
 	show_front(compact)
@@ -125,8 +133,12 @@ func build_hand() -> void:
 	var soft := StyleBoxFlat.new()
 	soft.bg_color = Color(0, 0, 0, 0)
 	soft.shadow_color = Color(1.0, 0.76, 0.28, 0.07)
-	soft.shadow_size = 9
+	soft.shadow_size = 1
 	soft.set_corner_radius_all(12)
+	# Keep the shadow inside the PNG padding around the visible frame.
+	var face_size := Style.face_size()
+	glow.position = face_size * Vector2(0.035, 0.04)
+	glow.size = face_size * Vector2(0.93, 0.92)
 	glow.add_theme_stylebox_override("panel", soft)
 	glow.show()
 	show_front(true)

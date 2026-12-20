@@ -37,6 +37,10 @@ static func name_key(class_id: StringName) -> StringName:
 	return StringName("HERO_%s_NAME" % String(class_id).to_upper())
 
 
+func base_attack() -> float:
+	return float(TIER_ATK[tier - 1] + attack_points)
+
+
 func tier_label() -> String:
 	return "Tier %d" % tier
 

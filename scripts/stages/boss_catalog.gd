@@ -18,3 +18,21 @@ static func definition(id: String) -> Dictionary:
 		if entry["id"] == id:
 			return entry.duplicate(true)
 	return {}
+
+
+static func varkhan_species() -> EnemySpecies:
+	var entry := definition("varkhan")
+	var stats := EnemyStats.new()
+	stats.max_hp = int(entry["hp"])
+	stats.attack_damage = float(entry["attack"])
+	stats.attack_interval = float(entry["interval"])
+	stats.move_speed = float(entry["speed"])
+	stats.attack_reach = float(entry["reach"])
+	var species := EnemySpecies.new()
+	species.id = &"varkhan"
+	species.kind = EnemySpecies.Kind.BOSS
+	species.runtime = EnemySpecies.Runtime.PROVISIONAL_BOSS
+	species.legacy_sheet = preload("res://assets/runtime/bosses/varkhan.png")
+	species.visual_scale = float(entry["visual_scale"])
+	species.catalog_stats = stats
+	return species

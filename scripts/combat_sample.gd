@@ -270,7 +270,11 @@ func _hero_health_changed(_current: float, _maximum: float) -> void:
 func _tower_died() -> void:
 	_end_battle()
 	tower.set_deferred("collision_layer", 0)
-	$Actors/Tower/Sprite2D.texture = preload("res://assets/runtime/tower/tower_destroyed.png")
+	var tower_sprite: Sprite2D = $Actors/Tower/Sprite2D
+	tower_sprite.texture = preload("res://assets/runtime/tower/tower_destroyed.png")
+	# Moves the render pivot to the rubble's foot while preserving its placement.
+	tower_sprite.position.y = 32.25
+	tower_sprite.offset.y = -76.0
 	_update_hud()
 
 

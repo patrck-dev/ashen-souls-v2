@@ -11,6 +11,7 @@ var _playing := false
 var _essence_batch_depth := 0
 var _essence_batch_changed := false
 var first_card_free := false
+var energy_unlimited := false
 var diagnostics_enabled := false
 var diagnostic_essence_wasted := 0
 var diagnostic_energy_generated := 0
@@ -55,19 +56,21 @@ func end_essence_batch() -> void:
 
 
 func can_pay(slot: int, card: BattleCard) -> bool:
-	return slot >= 0 and slot < hand.size() and card != null and hand[slot] == card and (first_card_free or energy >= card.cost)
+	return slot >= 0 and slot < hand.size() and card != null and hand[slot] == card \
+		and (energy_unlimited or first_card_free or energy >= card.cost)
 
 
 func play(slot: int, card: BattleCard, validate: Callable, apply: Callable) -> bool:
 	if _playing or not can_pay(slot, card) or not validate.call(card):
 		return false
 	_playing = true
-	if first_card_free:
-		first_card_free = false
-	else:
-		energy -= card.cost
-		if diagnostics_enabled:
-			diagnostic_energy_spent += card.cost
+	if not energy_unlimited:
+		if first_card_free:
+			first_card_free = false
+		else:
+			energy -= card.cost
+			if diagnostics_enabled:
+				diagnostic_energy_spent += card.cost
 	if diagnostics_enabled:
 		diagnostic_cards.append(String(card.id))
 	hand.remove_at(slot)
@@ -75,6 +78,12 @@ func play(slot: int, card: BattleCard, validate: Callable, apply: Callable) -> b
 	_playing = false
 	changed.emit()
 	return true
+
+
+func refill_energy() -> void:
+	energy = config.energy_limit
+	essence = 0
+	changed.emit()
 
 
 func offers(intermission: int) -> Array[BattleCard]:

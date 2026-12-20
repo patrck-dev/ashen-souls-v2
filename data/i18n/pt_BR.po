@@ -1091,3 +1091,24 @@ msgstr "Horda Eliminada"
 
 msgid "HUD_ENERGY"
 msgstr "ENERGIA"
+
+msgid "CARD_AIM_HERO"
+msgstr "Selecione um herói aliado"
+
+msgid "CARD_AIM_TOWER"
+msgstr "Selecione a torre"
+
+msgid "CARD_AIM_AREA"
+msgstr "Selecione uma área-alvo"
+
+msgid "CARD_AIM_RECRUIT"
+msgstr "Selecione um local de recrutamento"
+
+msgid "CARD_AIM_REVIVE"
+msgstr "Selecione um local de ressurreição"
+
+msgid "CARD_AIM_UPGRADE"
+msgstr "Selecione %s para evoluir"
+
+msgid "CARD_AIM_CANCEL"
+msgstr "ESC — Cancelar"

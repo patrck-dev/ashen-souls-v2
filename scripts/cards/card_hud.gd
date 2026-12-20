@@ -20,6 +20,8 @@ const Style: SoulCardStyle = preload("res://data/ui/soul_card_style.tres")
 @onready var drop: DropSurface = $DropSurface
 
 var _motion: Tween
+var _aim_prompt: Label
+var _aim_cancel: Label
 var _burn_view: CardView
 var _reward_origin := Transform2D.IDENTITY
 var _reward_slot := -1
@@ -33,6 +35,7 @@ var _energy_capacity := 0
 
 
 func _ready() -> void:
+	_create_aim_prompt()
 	_energy_pips.draw.connect(_draw_energy_pips)
 	_energy_pips.resized.connect(_energy_pips.queue_redraw)
 	back.pressed.connect(func() -> void: selection_back.emit())
@@ -95,6 +98,8 @@ func _finish_cast(success: bool) -> void:
 
 
 func _aim_changed(slot: int) -> void:
+	_aim_prompt.hide()
+	_aim_cancel.hide()
 	if is_instance_valid(_aimed_hand):
 		_aimed_hand.hand_pose(false)
 	_aimed_hand = null
@@ -104,6 +109,49 @@ func _aim_changed(slot: int) -> void:
 			_hovered_hand.hand_pose(false)
 		_hovered_hand = null
 		_aimed_hand.aim_pose(_hand_viewport_width)
+		_aim_prompt.text = _target_instruction(_aimed_hand.definition)
+		_aim_cancel.text = tr("CARD_AIM_CANCEL")
+		_aim_prompt.show()
+		_aim_cancel.show()
+
+
+func _create_aim_prompt() -> void:
+	for index in 2:
+		var label := Label.new()
+		add_child(label)
+		label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+		label.offset_left = 12.0
+		label.offset_right = -12.0
+		label.offset_top = 54.0 if index == 0 else 80.0
+		label.offset_bottom = label.offset_top + 24.0
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.add_theme_font_size_override("font_size", 18 if index == 0 else 12)
+		label.add_theme_color_override("font_color", Color("#f1eee5") if index == 0 else Color("#aebbb4"))
+		label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+		label.add_theme_constant_override("shadow_offset_y", 1)
+		label.hide()
+		if index == 0:
+			_aim_prompt = label
+		else:
+			_aim_cancel = label
+
+
+func _target_instruction(card: BattleCard) -> String:
+	if card is CompositionCard:
+		match card.action:
+			CompositionCard.Action.RECRUIT:
+				return tr("CARD_AIM_RECRUIT")
+			CompositionCard.Action.REVIVE:
+				return tr("CARD_AIM_REVIVE")
+			CompositionCard.Action.UPGRADE:
+				return tr("CARD_AIM_UPGRADE") % tr(HeroConfig.name_key(card.hero_class.id))
+	match card.target:
+		BattleCard.Target.HERO:
+			return tr("CARD_AIM_HERO")
+		BattleCard.Target.TOWER:
+			return tr("CARD_AIM_TOWER")
+	return tr("CARD_AIM_AREA")
 
 
 func _exit_tree() -> void:

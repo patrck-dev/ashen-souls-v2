@@ -594,3 +594,7 @@ Desenvolvedor aprovou o fluxo de aquisição, seleção, mira, cancelamento e co
 ### Próxima proposta — instruções de mira (aguarda aceite)
 
 Exibir instrução localizada abaixo da barra de hordas apenas durante mira, com ESC — Cancel / ESC — Cancelar. Tipos base atuais BattleCard: HERO — Select an allied hero / Selecione um herói aliado; ENEMY_AREA — Select a target area / Selecione uma área-alvo; TOWER — Select the tower / Selecione a torre. Verificar tipos especializados antes de implementar; não criar novas mecânicas. Chaves de localização e fallback inglês.
+
+## Instruções de mira — implementação
+
+HUD contextual abaixo das hordas, visível durante mira, sem bloquear mouse. EN/PT-BR: alvo aliado, torre, área, recrutamento, ressurreição e evolução da classe específica; ESC para cancelar. Oculta ao desarmar. Sem alteração de regras. F5 pendente.

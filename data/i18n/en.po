@@ -1091,3 +1091,24 @@ msgstr "Horde Cleared"
 
 msgid "HUD_ENERGY"
 msgstr "ENERGY"
+
+msgid "CARD_AIM_HERO"
+msgstr "Select an allied hero"
+
+msgid "CARD_AIM_TOWER"
+msgstr "Select the tower"
+
+msgid "CARD_AIM_AREA"
+msgstr "Select a target area"
+
+msgid "CARD_AIM_RECRUIT"
+msgstr "Select a deployment location"
+
+msgid "CARD_AIM_REVIVE"
+msgstr "Select a revival location"
+
+msgid "CARD_AIM_UPGRADE"
+msgstr "Select %s to upgrade"
+
+msgid "CARD_AIM_CANCEL"
+msgstr "ESC — Cancel"

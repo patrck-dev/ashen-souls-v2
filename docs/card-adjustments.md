@@ -23,36 +23,36 @@ Registrar apenas alterações solicitadas, preservando os detalhes e valores inf
 | I | Arrow Rain | Três ondas de 6 flechas cada (18 no total), em vez de 3 por onda; distribuir uniformemente na área de dano. | Preservar dano total, cadência e área. | Pendente |
 | II | Explosive Arrows | Reutilizar queda de Arrow Rain em duas ondas de 4 flechas; no frame de impacto de cada flecha, gerar explosão na mesma posição. Posições aleatórias bem distribuídas dentro da área; 8 flechas e 8 explosões no total. | Preservar dano total, duas ondas e área; VFX adicionais não multiplicam dano. | Pendente |
 | III | Hunter's Trap | Aumentar para 8 animações repetidas, distribuídas na área reduzida. Quantidade final explícita de 8 prevalece sobre a contagem intermediária informada. | Reduzir área (percentual pendente de definição); preservar dano e duração. Quantidade de armadilhas mecânicas não alterada sem autorização. | Pendente |
-| IV | Endless Rain | — | — | Sem registro |
-| V | Skyfall | — | — | Sem registro |
+| IV | Endless Rain | Aumentar significativamente quantidade e frequência de flechas; disparos individuais dessincronizados, com intervalos e posições de impacto aleatórios dentro da área, formando chuva contínua. Quantidade e intervalo exatos pendentes. | Preservar seleção aleatória da área, dano total e duração. | Pendente |
+| V | Skyfall | Aumentar quantidade de flechas acima de Endless Rain; disparos dessincronizados em posições aleatórias, com trajetórias diagonais ↘ e ↙, sprites rotacionadas conforme movimento. Distribuição aproximadamente equilibrada; quantidade, frequência e ângulo exatos pendentes. | Preservar cobertura integral da arena, dano total e duração. | Pendente |
 
 ## Assassin
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Shadow Blades | — | — | Sem registro |
-| II | Veil of Shadows | — | — | Sem registro |
-| III | Mass Execution | — | — | Sem registro |
-| IV | Phantom Field | — | — | Sem registro |
-| V | Death's Judgment | — | — | Sem registro |
+| I | Shadow Blades | Reduzir moderadamente escala; substituir duas ondas de três cortes por sequência única de cinco cortes, com intervalos mínimos, sobreposição permitida e posições aleatórias dentro da área a cada ativação. | Preservar dano total e área; quantidade de VFX independente do dano. | Pendente |
+| II | Veil of Shadows | Aumentar escala em 20–25%, renderizar à frente dos heróis, elevar ligeiramente no eixo Y, acompanhar heróis e sincronizar com buff. | Duração do buff: 15 segundos; preservar demais atributos. | Pendente |
+| III | Mass Execution | Aumentar de 5 para 8 VFX circulares uniformemente distribuídos na área; preservar velocidade, escala e duração. | Preservar dano e demais parâmetros. | Pendente |
+| IV | Phantom Field | Sincronizar término de todas as animações com fim da área de dano; quantidade e distribuição aprovadas. | Preservar mecânica. | Pendente |
+| V | Death's Judgment | Substituir duas ondas por cinco grupos de quatro VFX (20 total), intervalos curtos (referência 0,2 s), posições aleatórias na arena e sobreposição; sincronizar fim dos VFX e área. | Preservar dano total inicialmente; reavaliar duração da área se insuficiente para a sequência. | Pendente |
 
 ## Barbarian
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Savage Impact | — | — | Sem registro |
-| II | War Cry | — | — | Sem registro |
-| III | Raging Pulse | — | — | Sem registro |
-| IV | Earthbreaker | — | — | Sem registro |
-| V | Cataclysm | — | — | Sem registro |
+| I | Savage Impact | Aumentar de 3 para 5 impactos simultâneos uniformemente distribuídos na área circular; preservar escala e duração. | Preservar área média e dano total. | Pendente |
+| II | War Cry | Aumentar escala em aproximadamente 10%; sincronizar animação com buff. | Definir duração do buff em 12 segundos; preservar demais atributos. | Pendente |
+| III | Raging Pulse | Aumentar de 3 para 6 animações distribuídas uniformemente na área circular. | Preservar área média, dano e duração. | Pendente |
+| IV | Earthbreaker | Aumentar de aproximadamente 5 para 8 animações de terremoto, ligeiramente maiores, distribuídas pela área. | Substituir posição aleatória pelo centro fixo da arena, sem alternância; preservar área, dano e duração. | Pendente |
+| V | Cataclysm | Adicionar 4 VFX à quantidade atual; substituir duas ondas sincronizadas por grupos variáveis de 1 a 3 efeitos, intervalos de aproximadamente 0,1–0,2 s, posições aleatórias em toda a arena, sequência mais rápida e dessincronizada; sincronizar término com área de dano. | Preservar dano total, duração e cobertura integral da arena. | Pendente |
 
 ## Bard
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Song of Courage | — | — | Sem registro |
-| II | Quick Tempo | — | — | Sem registro |
-| III | Resonant Pulse | — | — | Sem registro |
+| I | Song of Courage | Aumentar escala do brilho em 40% (1,4×), mantendo atrás do herói. | Preservar duração e atributos do buff. | Pendente |
+| II | Quick Tempo | Aumentar escala da sprite em 20% (1,2×); sincronizar VFX com nova duração do buff. | Acrescentar 3 segundos à duração atual do buff; preservar demais atributos. | Pendente |
+| III | Resonant Pulse | Aumentar de 5 para 8 animações distribuídas pela área; sincronizar término das animações com término da área de dano. | Preservar dano total, área e duração mecânica; ajustar VFX para sincronização. | Pendente |
 | IV | Anthem of Valor | — | — | Sem registro |
 | V | Symphony of War | — | — | Sem registro |
 

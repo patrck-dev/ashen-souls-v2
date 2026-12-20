@@ -555,3 +555,7 @@ IA defensiva e contorno aprovados manualmente pelo desenvolvedor. Hover de heró
 ## Refinamento de interação — arraste intencional
 
 Hover aprovado manualmente. Reposicionamento por mouse exige pressão mínima de 300 ms e deslocamento de 8 unidades de viewport entre pressionar e soltar. Cliques e microdeslocamentos não chamam reposition nem iniciam recovery. Cancelamento quando interação indisponível ou botão solto fora do fluxo. Validação manual F5 pendente.
+
+## Prévia de reposicionamento
+
+Pressão mínima reduzida a 100 ms, sem distância mínima. Sprite espectral reutiliza textura/frame do herói, acompanha mouse com marcador de destino dourado ou vermelho para posição inválida. Herói real continua combatendo até soltura válida. Validação manual pendente.

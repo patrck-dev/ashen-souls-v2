@@ -10,11 +10,10 @@ var bestiary_hero_attack_bonus := 0.0
 var global_tower_hp_multiplier := 1.0
 var global_tower_attack_multiplier := 1.0
 var _tower_health: CombatHealth
-const HeroDragHoldMs := 300
-const HeroDragMinPixels := 8.0
+const HeroDragHoldMs := 100
 var _dragging_hero: BattleHero
 var _hero_press_ms: int
-var _hero_press_screen: Vector2
+var _hero_drag_ghost: Sprite2D
 var _hovered_hero: BattleHero
 var _hero_cursor_active := false
 var _area: HeroActionArea
@@ -151,6 +150,7 @@ func _hero_hover_allowed() -> bool:
 func _process(_delta: float) -> void:
 	if not _hero_hover_allowed() or not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		_dragging_hero = null
+	_update_hero_drag_preview()
 	var hovered: BattleHero
 	if _hero_hover_allowed() and get_viewport().gui_get_hovered_control() == null:
 		hovered = _dragging_hero if is_instance_valid(_dragging_hero) else _hero_at(get_global_mouse_position())
@@ -166,6 +166,32 @@ func _process(_delta: float) -> void:
 		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if active else Input.CURSOR_ARROW)
 
 
+func _update_hero_drag_preview() -> void:
+	var active := is_instance_valid(_dragging_hero) and Time.get_ticks_msec() - _hero_press_ms >= HeroDragHoldMs
+	if not active:
+		if is_instance_valid(_hero_drag_ghost) and _hero_drag_ghost.visible:
+			_hero_drag_ghost.hide()
+			queue_redraw()
+		return
+	if not is_instance_valid(_hero_drag_ghost):
+		_hero_drag_ghost = Sprite2D.new()
+		_hero_drag_ghost.z_index = 100
+		add_child(_hero_drag_ghost)
+	var source := _dragging_hero.visual
+	var point := get_global_mouse_position()
+	_hero_drag_ghost.texture = source.texture
+	_hero_drag_ghost.offset = source.offset
+	_hero_drag_ghost.centered = source.centered
+	_hero_drag_ghost.flip_h = source.flip_h
+	_hero_drag_ghost.texture_filter = source.texture_filter
+	_hero_drag_ghost.global_scale = source.global_scale
+	_hero_drag_ghost.global_position = point + source.global_position - _dragging_hero.global_position
+	var valid := BattleBounds.has_point(point) and enemies.is_spawn_clear(point) and get_viewport().gui_get_hovered_control() == null
+	_hero_drag_ghost.modulate = Color(1.0, 1.0, 1.0, 0.48) if valid else Color(1.0, 0.45, 0.45, 0.48)
+	_hero_drag_ghost.show()
+	queue_redraw()
+
+
 func _exit_tree() -> void:
 	if _hero_cursor_active:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
@@ -178,13 +204,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.pressed:
 		_dragging_hero = _hero_at(point) if _hero_hover_allowed() else null
 		_hero_press_ms = Time.get_ticks_msec()
-		_hero_press_screen = event.position
 	else:
 		if is_instance_valid(_dragging_hero) and _hero_hover_allowed() \
-				and Time.get_ticks_msec() - _hero_press_ms >= HeroDragHoldMs \
-				and event.position.distance_squared_to(_hero_press_screen) >= HeroDragMinPixels * HeroDragMinPixels:
+				and Time.get_ticks_msec() - _hero_press_ms >= HeroDragHoldMs:
 			_dragging_hero.reposition(point)
 		_dragging_hero = null
+		_update_hero_drag_preview()
 
 
 func _hero_at(point: Vector2) -> BattleHero:
@@ -248,6 +273,11 @@ func _restart() -> void:
 
 
 func _draw() -> void:
+	if is_instance_valid(_hero_drag_ghost) and _hero_drag_ghost.visible:
+		var point := to_local(get_global_mouse_position())
+		var tint := Color(0.94, 0.79, 0.48, 0.9) if _hero_drag_ghost.modulate.g > 0.9 else Color(1.0, 0.3, 0.3, 0.9)
+		draw_arc(point, 12.0, 0.0, TAU, 32, tint, 2.0, true)
+		draw_circle(point, 3.0, tint)
 	if _area_left > 0.0:
 		var points := _area.outline()
 		if points.size() > 2:

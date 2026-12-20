@@ -14,7 +14,7 @@ Registrar apenas alterações solicitadas, preservando os detalhes e valores inf
 | II | Toxic Cloud | Aumentar de 3 para 6 nuvens de fumaça, distribuídas uniformemente pela região circular de dano. Sincronizar o término de todas as animações de fumaça com o término do círculo de dano; nenhuma fumaça deve permanecer visível após o fim da área ativa. | Preservar dano, alcance, pulsos e duração mecânica atuais; ajustar somente o VFX. | Pendente |
 | III | Combat Elixir | Substituir a gota única no centro da arena por uma gota de acid-splash na posição de cada herói vivo beneficiado. Preservar o efeito visual de buff power-up-aura já aprovado e a sequência existente. | Nenhuma alteração mecânica; preservar o buff coletivo, sem multiplicar sua aplicação pela quantidade de gotas. | Pendente |
 | IV | Chain Reaction | Sincronizar o término da animação com o término da área de dano. Atualmente a área termina muito antes do VFX; ajustar o VFX para que ambos terminem simultaneamente. Preservar os demais aspectos visuais. | Nenhuma alteração mecânica solicitada; preservar a duração da área de dano e os demais parâmetros. | Pendente |
-| V | Chemical Catastrophe | — | — | Sem registro |
+| V | Chemical Catastrophe | Sincronizar o término das últimas animações com o término da área de dano. Atualmente a área termina muito antes dos VFX finais; ajustar a sequência visual para que nenhum efeito permaneça após o fim da área ativa. Preservar os demais aspectos visuais. | Nenhuma alteração mecânica solicitada; preservar a duração da área de dano e os demais parâmetros. | Pendente |
 
 ## Archer
 

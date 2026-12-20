@@ -8,165 +8,189 @@
 script = ExtResource("3")
 at_seconds = 0.0
 sector = 0
-count = 3
+count = 4
 species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Entry0_1"]
 script = ExtResource("3")
-at_seconds = 5.0
+at_seconds = 2.0
 sector = 1
-count = 3
+count = 4
 species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Entry0_2"]
 script = ExtResource("3")
-at_seconds = 10.0
+at_seconds = 5.0
 sector = 0
-count = 4
-species_id = &"goblin_warrior"
+count = 2
+species_id = &"skeleton_warrior"
 
 [sub_resource type="Resource" id="Entry0_3"]
 script = ExtResource("3")
-at_seconds = 15.0
-sector = 1
-count = 4
+at_seconds = 8.0
+sector = 2
+count = 6
 species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Entry0_4"]
 script = ExtResource("3")
-at_seconds = 20.0
-sector = 0
+at_seconds = 11.0
+sector = 1
+count = 4
+species_id = &"goblin_warrior"
+
+[sub_resource type="Resource" id="Entry0_5"]
+script = ExtResource("3")
+at_seconds = 13.0
+sector = 2
 count = 4
 species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Wave0"]
 script = ExtResource("2")
 duration = 25.0
-entries = Array[ExtResource("3")]([SubResource("Entry0_0"), SubResource("Entry0_1"), SubResource("Entry0_2"), SubResource("Entry0_3"), SubResource("Entry0_4")])
+entries = Array[ExtResource("3")]([SubResource("Entry0_0"), SubResource("Entry0_1"), SubResource("Entry0_2"), SubResource("Entry0_3"), SubResource("Entry0_4"), SubResource("Entry0_5")])
 
 [sub_resource type="Resource" id="Entry1_0"]
 script = ExtResource("3")
 at_seconds = 0.0
-sector = 2
-count = 3
+sector = 0
+count = 4
 species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Entry1_1"]
 script = ExtResource("3")
-at_seconds = 5.0
-sector = 0
-count = 3
-species_id = &"goblin_archer"
+at_seconds = 0.0
+sector = 2
+count = 4
+species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Entry1_2"]
 script = ExtResource("3")
-at_seconds = 10.0
+at_seconds = 3.0
 sector = 1
-count = 3
-species_id = &"goblin_warrior"
+count = 4
+species_id = &"goblin_archer"
 
 [sub_resource type="Resource" id="Entry1_3"]
 script = ExtResource("3")
-at_seconds = 15.0
-sector = 2
+at_seconds = 5.0
+sector = 0
 count = 4
 species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Entry1_4"]
 script = ExtResource("3")
-at_seconds = 20.0
-sector = 0
-count = 4
-species_id = &"goblin_archer"
+at_seconds = 7.0
+sector = 2
+count = 6
+species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Entry1_5"]
 script = ExtResource("3")
-at_seconds = 25.0
+at_seconds = 9.0
 sector = 1
 count = 4
 species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Entry1_6"]
 script = ExtResource("3")
-at_seconds = 30.0
-sector = 2
+at_seconds = 11.0
+sector = 0
 count = 4
+species_id = &"goblin_archer"
+
+[sub_resource type="Resource" id="Entry1_7"]
+script = ExtResource("3")
+at_seconds = 13.0
+sector = 2
+count = 6
 species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Wave1"]
 script = ExtResource("2")
 duration = 35.0
-entries = Array[ExtResource("3")]([SubResource("Entry1_0"), SubResource("Entry1_1"), SubResource("Entry1_2"), SubResource("Entry1_3"), SubResource("Entry1_4"), SubResource("Entry1_5"), SubResource("Entry1_6")])
+entries = Array[ExtResource("3")]([SubResource("Entry1_0"), SubResource("Entry1_1"), SubResource("Entry1_2"), SubResource("Entry1_3"), SubResource("Entry1_4"), SubResource("Entry1_5"), SubResource("Entry1_6"), SubResource("Entry1_7")])
 
 [sub_resource type="Resource" id="Entry2_0"]
 script = ExtResource("3")
 at_seconds = 0.0
-sector = 1
-count = 3
-species_id = &"skeleton_warrior"
+sector = 0
+count = 6
+species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Entry2_1"]
 script = ExtResource("3")
-at_seconds = 5.0
-sector = 2
-count = 3
-species_id = &"goblin_archer"
+at_seconds = 0.0
+sector = 1
+count = 4
+species_id = &"skeleton_warrior"
 
 [sub_resource type="Resource" id="Entry2_2"]
 script = ExtResource("3")
-at_seconds = 10.0
-sector = 0
-count = 3
-species_id = &"goblin_warrior"
-
-[sub_resource type="Resource" id="Entry2_3"]
-script = ExtResource("3")
-at_seconds = 15.0
-sector = 1
-count = 3
-species_id = &"skeleton_warrior"
-
-[sub_resource type="Resource" id="Entry2_4"]
-script = ExtResource("3")
-at_seconds = 20.0
+at_seconds = 2.0
 sector = 2
 count = 4
 species_id = &"goblin_archer"
 
-[sub_resource type="Resource" id="Entry2_5"]
+[sub_resource type="Resource" id="Entry2_3"]
 script = ExtResource("3")
-at_seconds = 25.0
+at_seconds = 4.0
+sector = 1
+count = 6
+species_id = &"goblin_warrior"
+
+[sub_resource type="Resource" id="Entry2_4"]
+script = ExtResource("3")
+at_seconds = 6.0
 sector = 0
 count = 4
+species_id = &"skeleton_warrior"
+
+[sub_resource type="Resource" id="Entry2_5"]
+script = ExtResource("3")
+at_seconds = 8.0
+sector = 2
+count = 6
 species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Entry2_6"]
 script = ExtResource("3")
-at_seconds = 30.0
+at_seconds = 10.0
 sector = 1
-count = 4
-species_id = &"skeleton_warrior"
-
-[sub_resource type="Resource" id="Entry2_7"]
-script = ExtResource("3")
-at_seconds = 35.0
-sector = 2
 count = 4
 species_id = &"goblin_archer"
 
+[sub_resource type="Resource" id="Entry2_7"]
+script = ExtResource("3")
+at_seconds = 12.0
+sector = 0
+count = 6
+species_id = &"goblin_warrior"
+
 [sub_resource type="Resource" id="Entry2_8"]
 script = ExtResource("3")
-at_seconds = 40.0
-sector = 0
+at_seconds = 14.0
+sector = 2
+count = 4
+species_id = &"skeleton_warrior"
+
+[sub_resource type="Resource" id="Entry2_9"]
+script = ExtResource("3")
+at_seconds = 14.0
+sector = 1
 count = 4
 species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Wave2"]
 script = ExtResource("2")
 duration = 45.0
-entries = Array[ExtResource("3")]([SubResource("Entry2_0"), SubResource("Entry2_1"), SubResource("Entry2_2"), SubResource("Entry2_3"), SubResource("Entry2_4"), SubResource("Entry2_5"), SubResource("Entry2_6"), SubResource("Entry2_7"), SubResource("Entry2_8")])
+entries = Array[ExtResource("3")]([SubResource("Entry2_0"), SubResource("Entry2_1"), SubResource("Entry2_2"), SubResource("Entry2_3"), SubResource("Entry2_4"), SubResource("Entry2_5"), SubResource("Entry2_6"), SubResource("Entry2_7"), SubResource("Entry2_8"), SubResource("Entry2_9")])
 
 [resource]
 script = ExtResource("1")
 id = &"first_stage"
 waves = Array[ExtResource("2")]([SubResource("Wave0"), SubResource("Wave1"), SubResource("Wave2")])
+
+kill_driven = true
+intermission_seconds = 2.0

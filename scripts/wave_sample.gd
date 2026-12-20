@@ -15,6 +15,8 @@ var bars: Array[ProgressBar] = []
 var _lane_cursors := PackedInt32Array([0, 0, 0])
 var _last_interval_second := -1
 var _round_won := false
+var _horde_notice: Label
+var _horde_notice_tween: Tween
 
 
 func _ready() -> void:
@@ -38,7 +40,45 @@ func _ready() -> void:
 		bar.add_theme_stylebox_override("fill", fill)
 		segments.add_child(bar)
 		bars.append(bar)
+	if stage.kill_driven:
+		enemies.enemy_defeated.connect(_on_wave_enemy_defeated)
+		_horde_notice = Label.new()
+		_horde_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_horde_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_horde_notice.add_theme_font_size_override("font_size", 24)
+		_horde_notice.add_theme_color_override("font_color", Color("#e6c68a"))
+		_horde_notice.add_theme_color_override("font_outline_color", Color("#171717"))
+		_horde_notice.add_theme_constant_override("outline_size", 5)
+		$HUD.add_child(_horde_notice)
+		_horde_notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+		_horde_notice.offset_left = -300
+		_horde_notice.offset_right = 300
+		_horde_notice.offset_top = 120
+		_horde_notice.offset_bottom = 155
 	_sync_phase()
+
+
+func _on_wave_enemy_defeated(_enemy: Enemy) -> void:
+	if _finished:
+		return
+	director.record_kill()
+	bars[director.wave_index].value = director.progress_for(director.wave_index)
+	if director.phase == WaveDirector.Phase.ACTIVE:
+		_update_kill_label()
+
+
+func _update_kill_label() -> void:
+	phase_label.text = tr("HORDE_KILLS") % [director.wave_index + 1, bars.size(), director.wave_kills, director.wave_target]
+
+
+func _show_horde_notice(key: String) -> void:
+	if _horde_notice_tween != null:
+		_horde_notice_tween.kill()
+	_horde_notice.text = tr(key)
+	_horde_notice.modulate.a = 1.0
+	_horde_notice_tween = create_tween()
+	_horde_notice_tween.tween_interval(0.8)
+	_horde_notice_tween.tween_property(_horde_notice, "modulate:a", 0.0, 0.35)
 
 
 func _start_demo() -> void:
@@ -118,8 +158,14 @@ func _route(sector: WaveEntry.Sector, fraction: float, field: Rect2) -> PackedVe
 func _sync_phase() -> void:
 	match director.phase:
 		WaveDirector.Phase.ACTIVE:
-			phase_label.text = tr("WAVE_ACTIVE") % [director.wave_index + 1, bars.size()]
+			if stage.kill_driven:
+				_update_kill_label()
+				_show_horde_notice(["HORDE_START", "HORDE_SECOND", "HORDE_FINAL"][mini(director.wave_index, 2)])
+			else:
+				phase_label.text = tr("WAVE_ACTIVE") % [director.wave_index + 1, bars.size()]
 		WaveDirector.Phase.INTERMISSION:
+			if stage.kill_driven and _last_interval_second != ceili(director.interval_left) and is_equal_approx(director.interval_left, stage.intermission_seconds):
+				_show_horde_notice("HORDE_CLEARED")
 			_last_interval_second = ceili(director.interval_left)
 			phase_label.text = tr("WAVE_INTERVAL") % _last_interval_second
 		WaveDirector.Phase.CLEANUP:

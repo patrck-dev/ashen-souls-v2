@@ -1073,3 +1073,18 @@ msgstr "Não foi possível salvar as configurações."
 
 msgid "UI_BACK_MENU"
 msgstr "Menu principal"
+
+msgid "HORDE_KILLS"
+msgstr "Horda %d / %d · %d / %d"
+
+msgid "HORDE_START"
+msgstr "A Horda se Aproxima"
+
+msgid "HORDE_SECOND"
+msgstr "A Ofensiva se Intensifica"
+
+msgid "HORDE_FINAL"
+msgstr "A Ofensiva Final"
+
+msgid "HORDE_CLEARED"
+msgstr "Horda Eliminada"

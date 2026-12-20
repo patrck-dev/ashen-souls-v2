@@ -1073,3 +1073,18 @@ msgstr "Could not save settings."
 
 msgid "UI_BACK_MENU"
 msgstr "Main menu"
+
+msgid "HORDE_KILLS"
+msgstr "Horde %d / %d · %d / %d"
+
+msgid "HORDE_START"
+msgstr "The Horde Approaches"
+
+msgid "HORDE_SECOND"
+msgstr "The Onslaught Intensifies"
+
+msgid "HORDE_FINAL"
+msgstr "The Final Onslaught"
+
+msgid "HORDE_CLEARED"
+msgstr "Horde Cleared"

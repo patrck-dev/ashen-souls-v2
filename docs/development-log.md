@@ -535,3 +535,7 @@ Foram seis replays C1 e 12 partidas C2 com Knight sem melhorias permanentes, per
 - **Varkhan.** O recurso baseline de Path B é idêntico ao recurso de produção anterior. O teste integrado confirmou 52 admissões, dois intervalos, zero descartes, entrada do chefe e vitória com recompensa única.
 
 Importação e nove smokes aprovados. Reprodução focal com `python tools/gameplay_baseline.py --candidate caminho-do-relatorio.json`, com perfis descartáveis e limite de 30 s por processo. Os contadores de baixas, HP, energia, essência e ações foram reconciliados. Avaliação manual pelo F5 pendente. V2-12.5C3 aguarda autorização.
+
+## V2-12.5C2.1 — Horde-Driven Gameplay
+
+C2 técnica reportada aprovada, avaliação manual identificou ritmo lento. Desenvolvedor autorizou revisão exclusiva First Stage. Opt-in kill_driven: 24/36/48 (108), últimos grupos em 13/13/14 s, intervalo 2 s + escolha. Barra por baixas, retry sem descarte temporal, transições localizadas. Demais fases e Varkhan preservam modo temporal. Atributos e economia intactos. Validação Godot e F5 pendentes. Risco: spawn permanentemente inválido bloqueia progressão; validar catálogo e admissão. 

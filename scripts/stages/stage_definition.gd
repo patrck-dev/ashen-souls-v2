@@ -7,3 +7,6 @@ extends Resource
 @export_range(0.0, 5.0, 0.05) var hero_hp_per_second := 0.35
 
 @export var boss_id: StringName
+
+## Opt-in: scheduled enemies must all be defeated before advancing.
+@export var kill_driven := false

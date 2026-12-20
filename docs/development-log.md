@@ -586,3 +586,11 @@ Removida queima na seleção de recompensa. Rejeitadas mantêm saída original; 
 ## Consumo visual de cartas
 
 Ashen Burn reutilizado no canto inferior direito após uso confirmado. Cópia visual independente da mão preserva animação durante atualização do estado; cancelamento e alvo inválido não queimam. F5 pendente.
+
+## Aceite manual — interação e HUD de combate
+
+Desenvolvedor aprovou o fluxo de aquisição, seleção, mira, cancelamento e consumo Ashen Burn. Estado visual consolidado: mão em leque 0,55, hover 0,70 com margem inferior 6 e glow dourado reduzido (opacidade 0,07, extensão 9), carta armada 0,65 no canto inferior direito, custo em círculo azul, descrição no hover, energia inferior esquerda sem painel, HP local da torre 84×5, arena integral e indicador de destino verde/vermelho. Aceite manual não equivale a benchmark ou regressão automatizada.
+
+### Próxima proposta — instruções de mira (aguarda aceite)
+
+Exibir instrução localizada abaixo da barra de hordas apenas durante mira, com ESC — Cancel / ESC — Cancelar. Tipos base atuais BattleCard: HERO — Select an allied hero / Selecione um herói aliado; ENEMY_AREA — Select a target area / Selecione uma área-alvo; TOWER — Select the tower / Selecione a torre. Verificar tipos especializados antes de implementar; não criar novas mecânicas. Chaves de localização e fallback inglês.

@@ -12,7 +12,7 @@ Registrar apenas alterações solicitadas, preservando os detalhes e valores inf
 |---|---|---|---|---|
 | I | Acid Rain | Aumentar de 3 para 8 gotas (adicionar 5), distribuídas uniformemente por toda a região circular de dano. Efeito atual percebido como curto; preservar a área aprovada. | Sem alteração solicitada no dano, alcance ou duração mecânica. | Pendente |
 | II | Toxic Cloud | Aumentar de 3 para 6 nuvens de fumaça, distribuídas uniformemente pela região circular de dano. Sincronizar o término de todas as animações de fumaça com o término do círculo de dano; nenhuma fumaça deve permanecer visível após o fim da área ativa. | Preservar dano, alcance, pulsos e duração mecânica atuais; ajustar somente o VFX. | Pendente |
-| III | Combat Elixir | — | — | Sem registro |
+| III | Combat Elixir | Substituir a gota única no centro da arena por uma gota de acid-splash na posição de cada herói vivo beneficiado. Preservar o efeito visual de buff power-up-aura já aprovado e a sequência existente. | Nenhuma alteração mecânica; preservar o buff coletivo, sem multiplicar sua aplicação pela quantidade de gotas. | Pendente |
 | IV | Chain Reaction | — | — | Sem registro |
 | V | Chemical Catastrophe | — | — | Sem registro |
 

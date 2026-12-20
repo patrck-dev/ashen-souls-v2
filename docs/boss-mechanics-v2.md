@@ -105,3 +105,11 @@ Laboratório com quatro cenas independentes, barra de barreira própria e transi
 - Soul Attraction: gravity-well + spectral-chains. Proposta: raio 120 px; aviso 1,5 s; deslocamento máximo 48 px em 0,4 s; cooldown 18 s; sem dano; escudos excluem alvos; destinos válidos, sem atravessar torre; recovery 0,5 s. Não encadear Soul Chains imediatamente após atração.
 - Soul Protection: soul-drain. Proposta: passiva condicional; 10% de redução por reforço próprio vivo, máximo 40%; sem cooldown. Baixas ilustrativas; sem cura ou barreira. Pulsação espectral enquanto houver reforços.
 Prison of the Damned: baseline histórico de aviso 2 s e cooldown 16 s permanece registrado; novos tempos são proposta. Reforços usam Lightweight Enemy System; validar aquisição autônoma de alvos. Laboratório ilustrativo, recoloração apenas no preview, reprodução pendente de validação visual. Sem alteração de runtime.
+
+## Aureth — seleção visual aprovada 2026-12-20
+- Fallen Judgment: holy-sword-fall. Baseline: 150 × 90 px; dano 3,5; aviso 2 s; recovery 0,75 s; cooldown 11 s. Espada vertical no centro da área.
+- Sacred Rupture: ash-drift + holy-smite. Baseline: até três círculos de raio 36 px; dano 2 por explosão; aviso 2,2 s; intervalo 1,5 s; recovery 0,75 s; cooldown 16 s.
+- Broken Halo: aoe-ring-donut + holy-nova. Baseline: raios 40 e 112 px; dano 3; aviso 2 s; recovery 0,75 s; cooldown 13 s. Holy Nova recortada ao anel no preview.
+- Divine Translocation: blink-out + teleport-in. Proposta: preparação 0,75 s; transição 0,5 s; recovery 0,75 s; cooldown 20 s; sem dano; não sobrepor especiais nem ocupar torre ou heróis.
+- Divine Stance: phoenix-burst + purify. Proposta: posturas de 12 s, transição 1 s, sem acúmulo. Wrath: ATK +30%, ATK SPD +20%, dano recebido +15%. Sanctuary: ATK normal, ATK SPD −20%, dano recebido −35%. Skill CDR inalterado.
+Serializar ataques especiais; preservar básicos e posturas independentes. Holy Nova recortada ao anel apenas na demonstração, PNG original preservado. Laboratório ilustrativo, reprodução pendente de validação visual. Sem alteração de runtime.

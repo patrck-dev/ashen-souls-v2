@@ -38,7 +38,7 @@ static func totals() -> Dictionary:
 			var hero_id := String(result["mastery_hero"])
 			var category_id := String(result.get("mastery_category", ""))
 			var level := int(result.get("mastery_level", 0))
-			if category_id in ["attack", "vitality"] and level >= 1 and level <= 5:
+			if category_id in ["attack", "vitality", "attack_speed", "skill_recovery", "attack_range", "skill_power"] and level >= 1 and level <= 5:
 				if not output["mastery"].has(hero_id):
 					output["mastery"][hero_id] = {}
 				var levels: Dictionary = output["mastery"][hero_id]

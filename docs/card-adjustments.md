@@ -1,0 +1,147 @@
+# Ashen Souls V2 — Registro de ajustes das cartas de campo
+
+Criado em 2026-12-20 durante a validação manual CARDS-02/CARDS-03 no Hero Lab.
+
+Registro exclusivo de ajustes visuais (VFX) e mecânicos (poder, dano, cura, duração, área e demais parâmetros) solicitados pelo desenvolvedor, por classe e carta. Referência: [catálogo oficial](thematic-card-field-skills.md).
+
+Registrar apenas alterações solicitadas, preservando os detalhes e valores informados. Quando houver ambiguidade, marcar como pendente de definição. Estados por ajuste: Pendente, Implementado, Validado. Uma carta sem registro não significa que foi aprovada. Este documento não autoriza implementação automática nem substitui o catálogo normativo; incorporar as alterações aprovadas à documentação oficial após validação.
+
+## Alchemist
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Acid Rain | — | — | Sem registro |
+| II | Toxic Cloud | — | — | Sem registro |
+| III | Combat Elixir | — | — | Sem registro |
+| IV | Chain Reaction | — | — | Sem registro |
+| V | Chemical Catastrophe | — | — | Sem registro |
+
+## Archer
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Arrow Rain | — | — | Sem registro |
+| II | Explosive Arrows | — | — | Sem registro |
+| III | Hunter's Trap | — | — | Sem registro |
+| IV | Endless Rain | — | — | Sem registro |
+| V | Skyfall | — | — | Sem registro |
+
+## Assassin
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Shadow Blades | — | — | Sem registro |
+| II | Veil of Shadows | — | — | Sem registro |
+| III | Mass Execution | — | — | Sem registro |
+| IV | Phantom Field | — | — | Sem registro |
+| V | Death's Judgment | — | — | Sem registro |
+
+## Barbarian
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Savage Impact | — | — | Sem registro |
+| II | War Cry | — | — | Sem registro |
+| III | Raging Pulse | — | — | Sem registro |
+| IV | Earthbreaker | — | — | Sem registro |
+| V | Cataclysm | — | — | Sem registro |
+
+## Bard
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Song of Courage | — | — | Sem registro |
+| II | Quick Tempo | — | — | Sem registro |
+| III | Resonant Pulse | — | — | Sem registro |
+| IV | Anthem of Valor | — | — | Sem registro |
+| V | Symphony of War | — | — | Sem registro |
+
+## Cleric
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Prayer of Healing | — | — | Sem registro |
+| II | Divine Blessing | — | — | Sem registro |
+| III | Sacred Ground | — | — | Sem registro |
+| IV | Greater Restoration | — | — | Sem registro |
+| V | Divine Grace | — | — | Sem registro |
+
+## Druid
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Thorn Field | — | — | Sem registro |
+| II | Nature's Embrace | — | — | Sem registro |
+| III | Wild Growth | — | — | Sem registro |
+| IV | Wrath of Nature | — | — | Sem registro |
+| V | Ancient Awakening | — | — | Sem registro |
+
+## Fire Mage
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Flame Burst | — | — | Sem registro |
+| II | Burning Ground | — | — | Sem registro |
+| III | Pillars of Fire | — | — | Sem registro |
+| IV | Inferno | — | — | Sem registro |
+| V | Meteor Storm | — | — | Sem registro |
+
+## Guardian
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Shared Guard | — | — | Sem registro |
+| II | Bubble Shield | — | — | Sem registro |
+| III | Tower Bastion | — | — | Sem registro |
+| IV | Guardian's Oath | — | — | Sem registro |
+| V | Unbreakable Bastion | — | — | Sem registro |
+
+## Knight
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Blade Circle | — | — | Sem registro |
+| II | Rallying Guard | — | — | Sem registro |
+| III | Sword Storm | — | — | Sem registro |
+| IV | Royal Bladestorm | — | — | Sem registro |
+| V | King's Judgment | — | — | Sem registro |
+
+## Lancer
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Spear Eruption | — | — | Sem registro |
+| II | Spear Formation | — | — | Sem registro |
+| III | Piercing Impact | — | — | Sem registro |
+| IV | Lance Storm | — | — | Sem registro |
+| V | Phalanx | — | — | Sem registro |
+
+## Mage
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Arcane Burst | — | — | Sem registro |
+| II | Thunder Field | — | — | Sem registro |
+| III | Arcane Convergence | — | — | Sem registro |
+| IV | Arcane Rain | — | — | Sem registro |
+| V | Arcane Singularity | — | — | Sem registro |
+
+## Necromancer
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Bone Field | — | — | Sem registro |
+| II | Raise Dead | — | — | Sem registro |
+| III | Soul Harvest | — | — | Sem registro |
+| IV | Army of the Dead | — | — | Sem registro |
+| V | Death's Dominion | — | — | Sem registro |
+
+## Paladin
+
+| Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
+|---|---|---|---|---|
+| I | Sacred Strike | — | — | Sem registro |
+| II | Divine Protection | — | — | Sem registro |
+| III | Sacred Explosion | — | — | Sem registro |
+| IV | Divine Judgment | — | — | Sem registro |
+| V | Heaven's Wrath | — | — | Sem registro |

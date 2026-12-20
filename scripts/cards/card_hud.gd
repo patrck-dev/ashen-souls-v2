@@ -21,6 +21,8 @@ const Style: SoulCardStyle = preload("res://data/ui/soul_card_style.tres")
 
 var _motion: Tween
 var _hovered_hand: CardView
+var _aimed_hand: CardView
+var _cursor_owned := false
 var _hand_viewport_width := 0.0
 var _energy_count := 0
 var _energy_capacity := 0
@@ -32,6 +34,8 @@ func _ready() -> void:
 	_energy_pips.resized.connect(_energy_pips.queue_redraw)
 	back.pressed.connect(func() -> void: selection_back.emit())
 	drop.find_card_at = _find_card_at
+	drop.blocks_target = func(point: Vector2) -> bool: return _hand_at(point) != null or $Energy.get_global_rect().has_point(point) or get_viewport().gui_get_hovered_control() != null
+	drop.aim_changed.connect(_aim_changed)
 	choice_row.add_theme_constant_override("separation", int(Style.spacing))
 
 
@@ -54,6 +58,23 @@ func _find_card_at(point: Vector2) -> Dictionary:
 	return {}
 
 
+func _aim_changed(slot: int) -> void:
+	if is_instance_valid(_aimed_hand):
+		_aimed_hand.hand_pose(false)
+	_aimed_hand = null
+	if slot >= 0 and slot < hand_row.get_child_count():
+		_aimed_hand = hand_row.get_child(slot) as CardView
+		if is_instance_valid(_hovered_hand) and _hovered_hand != _aimed_hand:
+			_hovered_hand.hand_pose(false)
+		_hovered_hand = null
+		_aimed_hand.aim_pose(_hand_viewport_width)
+
+
+func _exit_tree() -> void:
+	if _cursor_owned:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+
 func _process(_delta: float) -> void:
 	var width := get_viewport().get_visible_rect().size.x
 	if width != _hand_viewport_width:
@@ -67,6 +88,12 @@ func _process(_delta: float) -> void:
 		_hovered_hand = next
 		if is_instance_valid(next):
 			next.hand_pose(true)
+	var cursor_active := drop.drag_active or is_instance_valid(next)
+	if cursor_active:
+		Input.set_default_cursor_shape(Input.CURSOR_CROSS if drop.drag_active else Input.CURSOR_POINTING_HAND)
+	elif _cursor_owned:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	_cursor_owned = cursor_active
 
 
 func _layout_hand() -> void:
@@ -80,7 +107,10 @@ func _layout_hand() -> void:
 		var normalized := relative / maxf(1.0, float(count - 1) * 0.5)
 		button.hand_angle = deg_to_rad(normalized * 9.0)
 		button.hand_home = Vector2(relative * spacing - card_size.x * 0.5, -card_size.y * 0.67 + normalized * normalized * 12.0)
-		button.hand_pose(button == _hovered_hand, true)
+		if button == _aimed_hand:
+			button.aim_pose(_hand_viewport_width, true)
+		else:
+			button.hand_pose(button == _hovered_hand, true)
 
 
 func refresh(state: CardState, allow_cards: bool) -> void:
@@ -92,6 +122,7 @@ func refresh(state: CardState, allow_cards: bool) -> void:
 	essence_bar.max_value = state.config.essence_per_energy
 	essence_bar.value = essence_bar.max_value if state.energy == state.config.energy_limit else float(state.essence)
 	if hand_row.get_child_count() != state.hand.size():
+		drop.cancel_drag()
 		_hovered_hand = null
 		_clear(hand_row)
 		for slot in state.hand.size():
@@ -103,6 +134,8 @@ func refresh(state: CardState, allow_cards: bool) -> void:
 	for slot in state.hand.size():
 		var button := hand_row.get_child(slot) as CardView
 		var card := state.hand[slot]
+		if button == _aimed_hand and (button.definition != card or not allow_cards or not state.can_pay(slot, card)):
+			drop.cancel_drag()
 		button.set_card(card)
 		button.drag_enabled = allow_cards and state.can_pay(slot, card)
 		button.disabled = not button.drag_enabled

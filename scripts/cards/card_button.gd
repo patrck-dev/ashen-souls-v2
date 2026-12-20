@@ -131,7 +131,13 @@ func build_hand() -> void:
 	energy_badge.set_corner_radius_all(20)
 	energy_badge.set_content_margin_all(0.0)
 	_cost.add_theme_stylebox_override("normal", energy_badge)
-	glow.hide()
+	var soft := StyleBoxFlat.new()
+	soft.bg_color = Color(0, 0, 0, 0)
+	soft.shadow_color = Color(1.0, 0.76, 0.28, 0.22)
+	soft.shadow_size = 18
+	soft.set_corner_radius_all(12)
+	glow.add_theme_stylebox_override("panel", soft)
+	glow.show()
 	show_front(true)
 
 
@@ -144,7 +150,9 @@ func hand_pose(active: bool, immediate := false) -> void:
 	z_index = 50 if active else slot
 	_description.visible = active
 	var target_scale := Vector2.ONE * (0.70 if active else 0.55)
-	var target_position := hand_home - Vector2(0, 145.0 if active else 0.0)
+	var target_position := hand_home
+	if active:
+		target_position.y = -size.y * 0.5 - visual.size.y * 0.70 * 0.5 - 6.0
 	var target_angle := 0.0 if active else hand_angle
 	if immediate:
 		position = target_position
@@ -156,6 +164,26 @@ func hand_pose(active: bool, immediate := false) -> void:
 	_hover.tween_property(self, "position", target_position, 0.19)
 	_hover.tween_property(visual, "rotation", target_angle, 0.19)
 	_hover.tween_property(visual, "scale", target_scale, 0.19)
+	_hover.tween_property(glow, "modulate:a", 1.0 if active else 0.0, 0.19)
+
+
+func aim_pose(viewport_width: float, immediate := false) -> void:
+	stop_highlight()
+	z_index = 60
+	_description.show()
+	glow.modulate.a = 0.0
+	var zoom := 0.65
+	var destination := Vector2(viewport_width * 0.5 - size.x * 0.5 - visual.size.x * zoom * 0.5 - 12.0,
+		-size.y * 0.5 - visual.size.y * zoom * 0.5 - 8.0)
+	if immediate:
+		position = destination
+		visual.rotation = 0.0
+		visual.scale = Vector2.ONE * zoom
+		return
+	_hover = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_hover.tween_property(self, "position", destination, 0.24)
+	_hover.tween_property(visual, "rotation", 0.0, 0.24)
+	_hover.tween_property(visual, "scale", Vector2.ONE * zoom, 0.24)
 
 
 func show_front(value: bool) -> void:

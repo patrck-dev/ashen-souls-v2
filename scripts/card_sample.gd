@@ -42,7 +42,7 @@ func _selection_holds_combat() -> bool:
 
 
 func _hero_hover_allowed() -> bool:
-	return super() and not _awaiting_choice
+	return super() and not _awaiting_choice and (not is_instance_valid(card_hud) or not card_hud.drop.drag_active)
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -574,3 +574,7 @@ Energia retorna ao canto inferior esquerdo, sem painel e sem texto de relíquia.
 ## Ajuste fino da mão de combate
 
 Leque, descrição e transições aprovados manualmente. Hover reduzido de 0,86 para 0,70, sem glow. Custo nominal da carta em círculo azul de 40 unidades no canto superior esquerdo, número branco Noto Sans; acompanha a transformação da carta. Demais apresentações preservadas. F5 pendente.
+
+## Seleção e mira de cartas
+
+Hover com margem inferior 6, escala 0,70 e sombra dourada discreta sem borda. Clique arma carta e anima para canto inferior direito (0,65); segundo clique válido aplica via resolver existente, ESC cancela sem custo. Cursor mão/mira; bloqueio de reposicionamento durante mira. Cancelamento em oferta, indisponibilidade ou troca de carta. Validação F5 pendente.

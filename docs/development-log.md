@@ -277,3 +277,7 @@ Decisão do desenvolvedor: R07.3 aceita, ciclo estrutural pré-batalha encerrado
 - Corrigida a leitura das seis categorias de Hero Mastery no ledger (commit `5d9fe7bf9f2311bbe8f85c009c5ecf742ff9e37f`); sem migração de saves ou alteração de balanceamento.
 - Testes Godot não executados: ambiente sem executável Godot e sem acesso Git direto. Validar em perfil isolado: compra/releitura das seis categorias, saldo, limites e efeitos reais; Bestiary nos limiares cumulativos 100/350/850, idempotência, bônus, hordas e Varkhan. Reutilizar smokes existentes quando aplicáveis.
 - Gate aberto: V2-12.4B e V2-12.5A não encerradas; não avançar para V2-12.5B sem evidência e aceite.
+
+## Aceite V2-12.4B / V2-12.5A
+
+Desenvolvedor aprovou validação manual F5. Codex reportou oito smokes aprovados, 30 espécies, 30 compras persistidas nas seis categorias, Bestiary 100/350/850, idempotência, 39 admissões na fase inicial e 52 na rota Varkhan, dois intervalos, vitória/derrota e recompensa única. Perfis descartáveis e saves reais preservados. Evidências reportadas pelo Codex; não reexecutadas nesta sessão. Encerradas V2-12.4B e V2-12.5A. Planejamento V2-12.5B registrado no development-plan.md; implementação aguarda autorização. Nenhum runtime alterado nesta rodada.

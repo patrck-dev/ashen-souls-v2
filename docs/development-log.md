@@ -269,3 +269,11 @@ R07.2 aceita pelo desenvolvedor. Baseline estrutural: 0c84ec0dd0e4770f0663b7163c
 
 ## Retomada funcional — V2-12.5
 Decisão do desenvolvedor: R07.3 aceita, ciclo estrutural pré-batalha encerrado. Refinamento artístico V01–V11 adiado (proposta, não iniciado). Retomar desenvolvimento funcional no ponto V2-12.4B → V2-12.5. Antes de implementar, conferir estado real do catálogo e bônus Bestiary e pendências de validação, planejar hordas exclusivamente nas fases iniciais existentes e submeter escopo ao desenvolvedor. Preservar Varkhan como único chefe jogável, demais chefes demonstrativos, Ultimates adiadas para análise individual. Não expandir mundo ou fases antes de consolidar gameplay, ritmo, economia e balanceamento da região inicial. Aceites visuais não equivalem a validação quantitativa. Nenhum runtime alterado nesta decisão.
+
+
+## V2-12.5A — Consolidação da fundação (19/12/2026)
+
+- Auditoria estática parcial: `run_ledger.gd`, `hero_mastery.gd`, `tests/wave_smoke.gd` e `tests/foundation_smoke.gd`.
+- Corrigida a leitura das seis categorias de Hero Mastery no ledger (commit `5d9fe7bf9f2311bbe8f85c009c5ecf742ff9e37f`); sem migração de saves ou alteração de balanceamento.
+- Testes Godot não executados: ambiente sem executável Godot e sem acesso Git direto. Validar em perfil isolado: compra/releitura das seis categorias, saldo, limites e efeitos reais; Bestiary nos limiares cumulativos 100/350/850, idempotência, bônus, hordas e Varkhan. Reutilizar smokes existentes quando aplicáveis.
+- Gate aberto: V2-12.4B e V2-12.5A não encerradas; não avançar para V2-12.5B sem evidência e aceite.

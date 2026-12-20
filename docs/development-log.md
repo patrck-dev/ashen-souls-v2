@@ -626,3 +626,11 @@ Correção dos atlas antes do aceite: a galeria exibia a faixa inteira de cinco 
 
 ## 2026-12-20 — Aceite CARDS-01
 Desenvolvedor confirmou validação manual e autorizou CARDS-02. Catálogo, Collections e correção de atlas aprovados. Próxima etapa: mecânicas e VFX das 70 cartas. Validação funcional permanece pendente.
+
+## 2026-12-20 — CARDS-02 implementada, validação manual pendente
+
+O aceite manual da CARDS-01 foi confirmado pelo desenvolvedor. Implementadas as mecânicas e a apresentação das 70 cartas de campo, com 70 PNGs locais referenciados. Áreas elípticas, prioridade por percentual de HP, pulsos depois de um segundo, armadilhas sem teto global adicional e esqueletos com o perfil aliado existente seguem as decisões do desenvolvedor. Em 18 cartas, o dano total é dividido em ondas iguais sobre a mesma área. Os efeitos de impacto não multiplicam a parcela mecânica.
+
+O executor, a geometria, os estados temporários e o desenho em lote ficaram em scripts de `scripts/cards/`. O caminho de confirmação foi integrado ao fluxo de mão existente e usa o catálogo de campo. As ofertas e cartas legadas permanecem em uso. O [relatório CARDS-02](reports/cards-02.md) lista os arquivos, a cobertura, o indicador geométrico usado no lugar do PNG de prévia ausente e os pontos a conferir pelo F5.
+
+A revisão foi estática. A próxima ação é aguardar autorização explícita da CARDS-03 para expor as cartas no Hero Lab. O aceite de mecânicas e VFX continua pendente.

@@ -6,11 +6,11 @@ Fonte normativa: [thematic-card-field-skills.md](thematic-card-field-skills.md),
 | Etapa | Estado | Aceite |
 |---|---|---|
 | CARDS-01 — Catálogo e Collections | Aprovada | 2026-12-20 — validação manual do desenvolvedor |
-| CARDS-02 — Mecânicas e VFX | Planejada | Pendente |
+| CARDS-02 — Mecânicas e VFX | Implementada — aguardando validação manual | Pendente |
 | CARDS-03 — Hero Lab | Planejada | Pendente |
 | CARDS-04 — Gameplay | Planejada | Pendente |
 
-Próxima ação: CARDS-02 autorizada pelo desenvolvedor em 2026-12-20. Executar uma etapa completa; não dividir em entregas por classe ou carta.
+Próxima ação: aguardar autorização explícita para CARDS-03, que disponibilizará a validação manual da CARDS-02 pelo F5 no Hero Lab. Consulte o [relatório CARDS-02](reports/cards-02.md).
 
 ## CARDS-01 — Catálogo e Collections
 Cadastrar as 70 cartas em catálogo único orientado a dados, reutilizando arquitetura existente: IDs estáveis, classe, grau, título e descrição EN/PT-BR (fallback EN), ícone, custo, ativação, alvos, parâmetros e referências VFX. Preservar IDs e desbloqueios legados; não inventar regras definitivas de desbloqueio. Mapear assets locais em res://assets/runtime/cards/icons/ e card-effects/; registrar ausências sem substituições arbitrárias.
@@ -32,6 +32,10 @@ Usar assets em res://assets/runtime/cards/card-effects/ e referência https://co
 Atenção: Combat Elixir acid-splash seguido de power-up-aura; Hunter's Trap seis armadilhas reais por contato, uma detonação cada; Mass Execution e Death's Judgment sem execução instantânea de chefes; Guardian's Oath proteção prioritária e secundária; Phalanx dano imediato e buff 6s; Soul Harvest cura limitada; Death's Dominion invoca sem grave-rise; Arcane Convergence arcane-beam +90°; Heaven's Wrath divine-beam 0° e proteção coletiva. Demais regras na tabela normativa.
 Geometria exata, distribuição aleatória, pulsos, limites de invocação/armadilhas e regras ambíguas: registrar propostas configuráveis e solicitar decisão quando necessário; não inventar design definitivo. Não migrar saves nem substituir Knight I–III.
 Entrega: execução das 70 cartas implementada, pendências explicitadas, sem alegar validação.
+
+Baseline autorizado em 2026-12-20. Elipses de 25%, 50% e 75% em coordenadas de mundo, área integral em 100%, pulsos de um segundo com primeira aplicação após um segundo. A prioridade usa o menor percentual de HP e a ordem do roster em empate. Hunter's Trap prepara seis armadilhas por uso. As invocações usam o perfil aliado existente, com os totais e durações normativos e sem teto global adicional. O dano total com múltiplos impactos visuais é dividido em ondas de parcelas iguais sobre a mesma área. Quantidades e tempos são configuráveis. Phalanx e Heaven's Wrath preservam o dano imediato.
+
+Executor e VFX implementados para as 70 cartas. Os pools e as cartas legadas permanecem em uso nas partidas. O aceite manual fica pendente da disponibilização no Hero Lab.
 
 ## CARDS-03 — Hero Lab
 Módulo Card Testing com seletor das 14 classes e cinco graus, Add Card à mão, acesso a todas as 70 independentemente do save. Usar componente visual e executor reais, incluindo seleção de alvo, energia, consumo e VFX. Energia infinita opcional, reposição de energia, spawn de inimigos e chefes, preparação de HP dos heróis, reset de cooldowns, limpeza de efeitos e reset da arena; reutilizar controles existentes. Permitir repetir cada carta sob demanda e preparar alvos apropriados. Isolar completamente saves e progressão permanente. Não criar executor exclusivo de demonstração.

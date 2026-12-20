@@ -1,7 +1,7 @@
 # CARDS-01 — Catálogo e Collections
 
 **Data:** 2026-12-20  
-**Estado:** Implementada — aguardando validação manual.
+**Estado:** Aprovada pelo desenvolvedor após validação manual em 2026-12-20.
 
 ## Entrega
 
@@ -23,4 +23,4 @@
 3. Confira os filtros por classe, descoberta, tipo e energia. Pressione **Ctrl+Alt+K** novamente, depois saia e volte à aba. As cartas bloqueadas voltam a ficar viradas. Repita a leitura em inglês e PT-BR pelas Configurações.
 4. Entre em batalha e verifique se as cartas legadas, a mão, a mira e o consumo continuam disponíveis. Confira a legibilidade do selo no leque e durante a mira.
 
-A revisão foi estática. O carregamento Godot, a navegação e a legibilidade em execução aguardam o F5. Geometria, execução e comportamento dos VFX serão tratados na CARDS-02, após aceite manual e nova autorização.
+O Codex realizou a revisão estática. O desenvolvedor confirmou o aceite manual e autorizou a CARDS-02 em 2026-12-20. O roteiro acima fica como referência da entrega aprovada.

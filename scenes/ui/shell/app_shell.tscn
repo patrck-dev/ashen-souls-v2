@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" path="res://resources/ui/ashen_theme.tres" id="1"]
 
-[ext_resource type="Texture2D" path="res://assets/runtime/ui/logo-ashensouls.png" id="2_logo"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/logo-ashensouls-reduced.png" id="2_logo"]
 
 [sub_resource type="StyleBoxEmpty" id="ContentNoFrame"]
 

@@ -91,3 +91,10 @@ Tempos e HP da demonstração são ilustrativos; validação visual pendente. Ne
 - Toxic Aura: poisoned.png. Proposta: aviso 1 s; duração 5 s; raio 48 px; dano 1/s; cooldown 20 s; sem debuff residual.
 - Burrow: dig-dirt-clods.png + ash-drift.png. Proposta: preparação 0,75 s; subterrâneo 1,5 s; aviso de destino 1 s dentro desse intervalo; recovery 0,75 s; cooldown 22 s. Não ativa durante Toxic Aura.
 Spear Thrust recolorida verde tóxico apenas no preview; Toxic Aura com indicador circular. Laboratório segue padrão anterior. Parâmetros novos sujeitos a balanceamento; reprodução pendente de validação visual. Sem alteração de runtime.
+
+## Dolmorr — seleção visual aprovada 2026-12-20
+- Funeral Bell: sonic-boom. Baseline: raio 90 px; dano 2,5; aviso 2 s; recovery 0,75 s; cooldown 10 s. Sem stun ou knockback. Sonic Boom recolorida em dourado.
+- Final Toll: ash-drift + holy-explosion. Baseline: até três círculos de raio 36 px; dano 3; aviso 2,2 s; recovery 0,75 s; cooldown 14 s. Um hit por alvo por cast.
+- Iron Sanctuary: crystal-glow. Proposta: uma ativação a 50% HP; barreira de 10% HP máximo; duração máxima 8 s; absorção integral até esgotar; excedente passa ao HP; movimento e básicos mantidos. Quebra aos 5 s apenas ilustrativa. Crystal Glow e barreira translúcida dourada com barra própria.
+- Death Resonance: shield-shatter + holy-explosion. Proposta: gatilho ao destruir ou expirar Iron Sanctuary; raio 80 px; aviso 2 s; dano 3; recovery 1 s; uma ativação; prioridade sobre especiais recorrentes; sem escala com dano absorvido.
+Laboratório com quatro cenas independentes, barra de barreira própria e transição documentada para Death Resonance. Recoloração apenas no preview; parâmetros novos sujeitos a balanceamento; reprodução pendente de validação visual. Sem alteração de runtime.

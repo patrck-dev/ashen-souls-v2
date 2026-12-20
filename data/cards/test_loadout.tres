@@ -1,16 +1,13 @@
-[gd_resource type="Resource" script_class="CardLoadout" format=3]
+[gd_resource type="Resource" script_class="CardLoadout" format=3 uid="uid://s4i5ovnve62y"]
 
-[ext_resource type="Script" path="res://scripts/cards/card_loadout.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/cards/battle_card.gd" id="2"]
+[ext_resource type="Script" uid="uid://c6v2infit4db8" path="res://scripts/cards/card_loadout.gd" id="1"]
+[ext_resource type="Script" uid="uid://dbchekwab2rn3" path="res://scripts/cards/battle_card.gd" id="2"]
 
 [sub_resource type="Resource" id="cleave"]
 script = ExtResource("2")
 id = &"cleave"
 title_key = &"CARD_CLEAVE"
 description_key = &"CARD_CLEAVE_HELP"
-cost = 1
-target = 0
-amount = 4.0
 radius = 70.0
 
 [sub_resource type="Resource" id="aid"]
@@ -18,10 +15,8 @@ script = ExtResource("2")
 id = &"aid"
 title_key = &"CARD_AID"
 description_key = &"CARD_AID_HELP"
-cost = 1
 target = 1
 amount = 7.0
-radius = 65.0
 
 [sub_resource type="Resource" id="repair"]
 script = ExtResource("2")
@@ -31,7 +26,6 @@ description_key = &"CARD_REPAIR_HELP"
 cost = 2
 target = 2
 amount = 18.0
-radius = 65.0
 
 [resource]
 script = ExtResource("1")

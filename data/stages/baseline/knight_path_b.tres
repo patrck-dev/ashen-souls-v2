@@ -1,13 +1,12 @@
-[gd_resource type="Resource" script_class="StageDefinition" format=3]
+[gd_resource type="Resource" script_class="StageDefinition" format=3 uid="uid://cpjovlnqtl5uu"]
 
-[ext_resource type="Script" path="res://scripts/stages/stage_definition.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/stages/wave_definition.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/stages/wave_entry.gd" id="3"]
+[ext_resource type="Script" uid="uid://djemjemy2kytn" path="res://scripts/stages/stage_definition.gd" id="1"]
+[ext_resource type="Script" uid="uid://dcys2xua5egpt" path="res://scripts/combat/hero_config.gd" id="1_ptvtf"]
+[ext_resource type="Script" uid="uid://dfbk34ngycclq" path="res://scripts/stages/wave_definition.gd" id="2"]
+[ext_resource type="Script" uid="uid://c65un1uthryg4" path="res://scripts/stages/wave_entry.gd" id="3"]
 
 [sub_resource type="Resource" id="Entry00"]
 script = ExtResource("3")
-at_seconds = 0.0
-sector = 0
 count = 7
 species_id = &"goblin_warrior"
 
@@ -20,12 +19,10 @@ species_id = &"werewolf"
 
 [sub_resource type="Resource" id="Wave0"]
 script = ExtResource("2")
-duration = 16.0
 entries = Array[ExtResource("3")]([SubResource("Entry00"), SubResource("Entry01")])
 
 [sub_resource type="Resource" id="Entry10"]
 script = ExtResource("3")
-at_seconds = 0.0
 sector = 2
 count = 7
 species_id = &"goblin_assassin"
@@ -33,7 +30,6 @@ species_id = &"goblin_assassin"
 [sub_resource type="Resource" id="Entry11"]
 script = ExtResource("3")
 at_seconds = 6.0
-sector = 0
 count = 5
 species_id = &"goblin_archer"
 
@@ -51,14 +47,12 @@ entries = Array[ExtResource("3")]([SubResource("Entry10"), SubResource("Entry11"
 
 [sub_resource type="Resource" id="Entry20"]
 script = ExtResource("3")
-at_seconds = 0.0
 sector = 1
 count = 7
 species_id = &"kobold_archer"
 
 [sub_resource type="Resource" id="Entry21"]
 script = ExtResource("3")
-at_seconds = 0.0
 sector = 2
 count = 7
 species_id = &"goblin_assassin"
@@ -66,7 +60,6 @@ species_id = &"goblin_assassin"
 [sub_resource type="Resource" id="Entry22"]
 script = ExtResource("3")
 at_seconds = 7.0
-sector = 0
 count = 9
 species_id = &"skeleton_warrior"
 

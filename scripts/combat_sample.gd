@@ -275,9 +275,13 @@ func _restart() -> void:
 func _draw() -> void:
 	if is_instance_valid(_hero_drag_ghost) and _hero_drag_ghost.visible:
 		var point := to_local(get_global_mouse_position())
-		var tint := Color(0.94, 0.79, 0.48, 0.9) if _hero_drag_ghost.modulate.g > 0.9 else Color(1.0, 0.3, 0.3, 0.9)
-		draw_arc(point, 12.0, 0.0, TAU, 32, tint, 2.0, true)
-		draw_circle(point, 3.0, tint)
+		var tint := Color(0.94, 0.79, 0.48, 0.95) if _hero_drag_ghost.modulate.g > 0.9 else Color(1.0, 0.3, 0.3, 0.9)
+		var points := PackedVector2Array()
+		for index in range(33):
+			var angle := TAU * index / 32.0
+			points.append(point + Vector2(cos(angle) * 17.0, sin(angle) * 7.0))
+		draw_polyline(points, Color(0.08, 0.06, 0.03, 0.8), 3.0, true)
+		draw_polyline(points, tint, 1.5, true)
 	if _area_left > 0.0:
 		var points := _area.outline()
 		if points.size() > 2:

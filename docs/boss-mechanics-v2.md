@@ -113,3 +113,11 @@ Prison of the Damned: baseline histórico de aviso 2 s e cooldown 16 s permanece
 - Divine Translocation: blink-out + teleport-in. Proposta: preparação 0,75 s; transição 0,5 s; recovery 0,75 s; cooldown 20 s; sem dano; não sobrepor especiais nem ocupar torre ou heróis.
 - Divine Stance: phoenix-burst + purify. Proposta: posturas de 12 s, transição 1 s, sem acúmulo. Wrath: ATK +30%, ATK SPD +20%, dano recebido +15%. Sanctuary: ATK normal, ATK SPD −20%, dano recebido −35%. Skill CDR inalterado.
 Serializar ataques especiais; preservar básicos e posturas independentes. Holy Nova recortada ao anel apenas na demonstração, PNG original preservado. Laboratório ilustrativo, reprodução pendente de validação visual. Sem alteração de runtime.
+
+## Thal’Zerath — seleção visual aprovada 2026-12-20
+- Profane Flames: ash-drift + ground-flames. Baseline: até 2 círculos de raio 44 px; aviso 2 s; duração 6 s; dano 1,25 por pulso a cada 1 s, sem hit inicial; deduplicar por pulso; recovery 0,75 s após criação; cooldown 16 s. Ground Flames violeta no preview.
+- Inquisition: lock-on-reticle + shadow-explosion. Baseline: raio 32 px; aviso 2,2 s; dano 4; recovery 0,75 s; cooldown 11 s. Outros heróis não recebem dano.
+- Forbidden Ritual: hex-sigil + void-rift. Baseline: até 3 marcadores válidos em anel 48–110 px; aviso 2,5 s; recovery 0,75 s; cooldown 20 s; até 6 reforços em duas resoluções; sem dano de impacto.
+- Profane Silence: hex-sigil + silenced. Proposta: raio 64 px; aviso 2 s; duração 5 s; recovery 0,75 s; cooldown 22 s; sem dano; básicos, movimento, buffs existentes e contagem de cooldown preservados. Não encadear imediatamente com Inquisition.
+- Dark Blessing: dark-mist + doom-mark. Proposta: até 8 comuns; ATK +25%, velocidade +15%, HP inalterado; duração 10 s; cooldown 24 s; sem acúmulo, sem bosses, sem prioridade obrigatória. Modificadores simples no Lightweight Enemy System. Dark Mist fullscreen na ativação; Doom Mark persistente.
+Laboratório ilustrativo: Dark Blessing usa 1 s de manifestação visual antes dos 10 s ativos; esse tempo é proposta de apresentação. Recoloração apenas no preview. Reprodução pendente de validação visual. Sem alteração de runtime.

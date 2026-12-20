@@ -37,18 +37,13 @@ layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="Logo" type="TextureRect" parent="Margins/Layout/Header"]
-custom_minimum_size = Vector2(112, 44)
+custom_minimum_size = Vector2(48, 44)
 layout_mode = 2
 mouse_filter = 2
 texture_filter = 2
 texture = ExtResource("2_logo")
 expand_mode = 1
 stretch_mode = 5
-
-[node name="LogoSpacing" type="Control" parent="Margins/Layout/Header"]
-custom_minimum_size = Vector2(0, 0)
-layout_mode = 2
-mouse_filter = 2
 
 [node name="Navigation" type="HBoxContainer" parent="Margins/Layout/Header" unique_id=398432775]
 unique_name_in_owner = true

@@ -566,3 +566,7 @@ Pressão mínima reduzida a 100 ms, sem distância mínima. Sprite espectral reu
 ## HUD de combate — simplificação
 
 Hover/arraste aprovados; destino válido verde, inválido vermelho. HUD superior de debug e roster ocultos, HP da torre em barra local, hordas no topo, energia em círculos azuis dinâmicos com título localizado (essência interna preservada). Campo visual integral, limites de reposicionamento derivados do viewport com margem 12, spawns 64 unidades fora da borda. Sem alteração de economia ou atributos. F5 pendente.
+
+## Refinamento visual da mão de combate
+
+Energia retorna ao canto inferior esquerdo, sem painel e sem texto de relíquia. HP da torre 84×5 com margens de estilo zeradas. Mão de cartas com layout em leque adaptativo, escala 0,55 em repouso e 0,86 em hover, inclinação máxima 9°, transição 190 ms, Noto Sans e filtro linear. Descrição oficial exibida no hover; hit test pela transformação visual preserva arraste. Seleção de recompensas e regras de cartas preservadas. Validação F5 pendente.

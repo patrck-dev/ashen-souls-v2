@@ -43,7 +43,6 @@ func _ready() -> void:
 	_tower_health.changed.connect(_hero_health_changed)
 	_tower_hp_bar = ProgressBar.new()
 	_tower_hp_bar.position = Vector2(-42, 20)
-	_tower_hp_bar.size = Vector2(84, 6)
 	_tower_hp_bar.show_percentage = false
 	_tower_hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tower_hp_bar.max_value = _tower_health.maximum
@@ -55,7 +54,11 @@ func _ready() -> void:
 	fill.bg_color = Color("#b94b49")
 	_tower_hp_bar.add_theme_stylebox_override("background", background)
 	_tower_hp_bar.add_theme_stylebox_override("fill", fill)
+	_tower_hp_bar.add_theme_stylebox_override("fg", fill)
+	background.set_content_margin_all(0.0)
+	fill.set_content_margin_all(0.0)
 	tower.add_child(_tower_hp_bar)
+	_tower_hp_bar.size = Vector2(84, 5)
 	_tower_target.receiver = _tower_health
 	_tower_target.invulnerable = false
 	_update_hud()

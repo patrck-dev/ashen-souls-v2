@@ -11,7 +11,7 @@ const Style: SoulCardStyle = preload("res://data/ui/soul_card_style.tres")
 
 @onready var energy_label: Label = $Energy/Stack/Count
 @onready var essence_bar: ProgressBar = $Energy/Stack/Essence
-@onready var hand_row: HBoxContainer = $Hand
+@onready var hand_row: Control = $Hand
 @onready var scrim: ColorRect = $Scrim
 @onready var selection: PanelContainer = $Selection
 @onready var choice_label: Label = $Selection/Stack/Prompt
@@ -20,6 +20,8 @@ const Style: SoulCardStyle = preload("res://data/ui/soul_card_style.tres")
 @onready var drop: DropSurface = $DropSurface
 
 var _motion: Tween
+var _hovered_hand: CardView
+var _hand_viewport_width := 0.0
 var _energy_count := 0
 var _energy_capacity := 0
 @onready var _energy_pips: Control = $Energy/Stack/Pips
@@ -33,12 +35,52 @@ func _ready() -> void:
 	choice_row.add_theme_constant_override("separation", int(Style.spacing))
 
 
+func _hand_at(point: Vector2) -> CardView:
+	if selection.visible:
+		return null
+	if is_instance_valid(_hovered_hand) and _hovered_hand.hand_contains(point):
+		return _hovered_hand
+	for index in range(hand_row.get_child_count() - 1, -1, -1):
+		var button := hand_row.get_child(index) as CardView
+		if button.hand_contains(point):
+			return button
+	return null
+
+
 func _find_card_at(point: Vector2) -> Dictionary:
-	for child in hand_row.get_children():
-		var button := child as CardView
-		if button.drag_enabled and button.get_global_rect().has_point(point):
-			return {"slot": button.slot, "definition": button.definition}
+	var button := _hand_at(point)
+	if button != null and button.drag_enabled:
+		return {"slot": button.slot, "definition": button.definition}
 	return {}
+
+
+func _process(_delta: float) -> void:
+	var width := get_viewport().get_visible_rect().size.x
+	if width != _hand_viewport_width:
+		_layout_hand()
+	var next: CardView
+	if not drop.drag_active:
+		next = _hand_at(hand_row.get_global_mouse_position())
+	if next != _hovered_hand:
+		if is_instance_valid(_hovered_hand):
+			_hovered_hand.hand_pose(false)
+		_hovered_hand = next
+		if is_instance_valid(next):
+			next.hand_pose(true)
+
+
+func _layout_hand() -> void:
+	_hand_viewport_width = get_viewport().get_visible_rect().size.x
+	var count := hand_row.get_child_count()
+	var card_size := Style.face_size() * 0.55
+	var spacing := minf(card_size.x * 0.85, maxf(20.0, (_hand_viewport_width * 0.65 - card_size.x) / maxi(1, count - 1)))
+	for index in count:
+		var button := hand_row.get_child(index) as CardView
+		var relative := float(index) - float(count - 1) * 0.5
+		var normalized := relative / maxf(1.0, float(count - 1) * 0.5)
+		button.hand_angle = deg_to_rad(normalized * 9.0)
+		button.hand_home = Vector2(relative * spacing - card_size.x * 0.5, -card_size.y * 0.67 + normalized * normalized * 12.0)
+		button.hand_pose(button == _hovered_hand, true)
 
 
 func refresh(state: CardState, allow_cards: bool) -> void:
@@ -47,29 +89,31 @@ func refresh(state: CardState, allow_cards: bool) -> void:
 		_energy_count = state.energy
 		_energy_capacity = state.config.energy_limit
 		_energy_pips.queue_redraw()
-	if state.first_card_free:
-		energy_label.text += "\n" + tr("RELIC_FREE_READY")
 	essence_bar.max_value = state.config.essence_per_energy
 	essence_bar.value = essence_bar.max_value if state.energy == state.config.energy_limit else float(state.essence)
 	if hand_row.get_child_count() != state.hand.size():
+		_hovered_hand = null
 		_clear(hand_row)
 		for slot in state.hand.size():
-			var button := _make_card(hand_row, true)
+			var button := CardView.new()
+			hand_row.add_child(button)
+			button.build_hand()
 			button.slot = slot
+		_layout_hand()
 	for slot in state.hand.size():
 		var button := hand_row.get_child(slot) as CardView
 		var card := state.hand[slot]
 		button.set_card(card)
 		button.drag_enabled = allow_cards and state.can_pay(slot, card)
 		button.disabled = not button.drag_enabled
-		button.modulate.a = 1.0 if button.drag_enabled else 0.68
+		button.modulate.a = 1.0 if button.drag_enabled or button == _hovered_hand else 0.68
 
 
 func _draw_energy_pips() -> void:
 	var spacing := minf(18.0, _energy_pips.size.x / maxi(1, _energy_capacity))
 	var radius := minf(6.0, spacing * 0.36)
 	for index in _energy_capacity:
-		var center := Vector2(_energy_pips.size.x - (float(_energy_capacity - index) - 0.5) * spacing, 8.0)
+		var center := Vector2((float(index) + 0.5) * spacing, 8.0)
 		_energy_pips.draw_circle(center, radius, Color("#348cde") if index < _energy_count else Color("#172b40"))
 		_energy_pips.draw_arc(center, radius, 0.0, TAU, 24, Color("#78baff"), 1.0, true)
 
@@ -170,7 +214,7 @@ func _make_card(row: HBoxContainer, compact: bool) -> CardView:
 	return view
 
 
-func _clear(container: Container) -> void:
+func _clear(container: Control) -> void:
 	for control in container.get_children():
 		container.remove_child(control)
 		control.queue_free()

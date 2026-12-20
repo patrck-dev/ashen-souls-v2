@@ -22,6 +22,9 @@ var _cost: Label
 var _illustration: TextureRect
 var _hover: Tween
 var _compact := false
+var hand_mode := false
+var hand_angle := 0.0
+var hand_home := Vector2.ZERO
 
 
 func build(compact: bool, display_scale := 0.0, collection_typography := false) -> void:
@@ -104,7 +107,44 @@ func set_card(card: BattleCard) -> void:
 		var lower := bounds.position / source_size
 		var upper := bounds.end / source_size
 		pixel_material.set_shader_parameter("source_bounds", Vector4(lower.x, lower.y, upper.x, upper.y))
-	_illustration.material = pixel_material
+	_illustration.material = null if hand_mode else pixel_material
+
+
+func build_hand() -> void:
+	hand_mode = true
+	build(false, 0.55, true)
+	texture_filter = TEXTURE_FILTER_LINEAR
+	mouse_filter = MOUSE_FILTER_IGNORE
+	focus_mode = FOCUS_NONE
+	_title.add_theme_font_size_override("font_size", 26)
+	_description.add_theme_font_override("font", preload("res://assets/runtime/ui/fonts/NotoSans.ttf"))
+	_description.add_theme_font_size_override("font_size", 19)
+	_description.hide()
+	show_front(true)
+
+
+func hand_contains(point: Vector2) -> bool:
+	return Rect2(Vector2.ZERO, visual.size).has_point(visual.get_global_transform_with_canvas().affine_inverse() * point)
+
+
+func hand_pose(active: bool, immediate := false) -> void:
+	stop_highlight()
+	z_index = 50 if active else slot
+	_description.visible = active
+	var target_scale := Vector2.ONE * (0.86 if active else 0.55)
+	var target_position := hand_home - Vector2(0, 145.0 if active else 0.0)
+	var target_angle := 0.0 if active else hand_angle
+	if immediate:
+		position = target_position
+		visual.rotation = target_angle
+		visual.scale = target_scale
+		glow.modulate.a = 0.0
+		return
+	_hover = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_hover.tween_property(self, "position", target_position, 0.19)
+	_hover.tween_property(visual, "rotation", target_angle, 0.19)
+	_hover.tween_property(visual, "scale", target_scale, 0.19)
+	_hover.tween_property(glow, "modulate:a", 0.65 if active else 0.0, 0.19)
 
 
 func show_front(value: bool) -> void:
@@ -129,7 +169,7 @@ func _center_art() -> void:
 
 
 func _highlight(active: bool) -> void:
-	if disabled or not front.visible:
+	if hand_mode or disabled or not front.visible:
 		return
 	stop_highlight()
 	z_index = 1 if active else 0

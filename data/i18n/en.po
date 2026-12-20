@@ -1112,3 +1112,9 @@ msgstr "Select %s to upgrade"
 
 msgid "CARD_AIM_CANCEL"
 msgstr "ESC — Cancel"
+
+msgid "UI_HEADER_SOULS"
+msgstr "Hero Souls (total across classes)"
+
+msgid "UI_HEADER_ASHES"
+msgstr "Ashes"

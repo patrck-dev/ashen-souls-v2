@@ -622,3 +622,7 @@ Revisão estática. Próxima ação: F5 → Jogar → Coleções, conferir desbl
 Correção antes do aceite: Ctrl+Alt+K substitui F8, que encerra a execução no editor. Atalho atualizado na interface em EN/PT-BR, no plano oficial e no roteiro do relatório. Conferência manual pendente.
 
 Correção dos atlas antes do aceite: a galeria exibia a faixa inteira de cinco ícones. `field_card.gd` resolve a célula de 64×64 px por classe e grau e reutiliza a textura. `card_button.gd` usa esse resolver na galeria, no modal e nas demais instâncias do componente que exibam cartas de campo. Os 14 PNGs locais têm 320×64 px. A revisão foi estática e a conferência dos 70 ícones pelo F5 continua pendente.
+
+
+## 2026-12-20 — Aceite CARDS-01
+Desenvolvedor confirmou validação manual e autorizou CARDS-02. Catálogo, Collections e correção de atlas aprovados. Próxima etapa: mecânicas e VFX das 70 cartas. Validação funcional permanece pendente.

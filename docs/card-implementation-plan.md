@@ -5,12 +5,12 @@ Fonte normativa: [thematic-card-field-skills.md](thematic-card-field-skills.md),
 ## Progresso oficial
 | Etapa | Estado | Aceite |
 |---|---|---|
-| CARDS-01 — Catálogo e Collections | Implementada — aguardando validação manual | Pendente |
+| CARDS-01 — Catálogo e Collections | Aprovada | 2026-12-20 — validação manual do desenvolvedor |
 | CARDS-02 — Mecânicas e VFX | Planejada | Pendente |
 | CARDS-03 — Hero Lab | Planejada | Pendente |
 | CARDS-04 — Gameplay | Planejada | Pendente |
 
-Próxima ação: validação manual da CARDS-01 pelo F5, incluindo o ícone individual de cada grau na galeria e no modal, conforme o [relatório](reports/cards-01.md). CARDS-02 depende de aceite e autorização explícitos. Executar uma etapa completa por autorização; não dividir em entregas por classe ou carta.
+Próxima ação: CARDS-02 autorizada pelo desenvolvedor em 2026-12-20. Executar uma etapa completa; não dividir em entregas por classe ou carta.
 
 ## CARDS-01 — Catálogo e Collections
 Cadastrar as 70 cartas em catálogo único orientado a dados, reutilizando arquitetura existente: IDs estáveis, classe, grau, título e descrição EN/PT-BR (fallback EN), ícone, custo, ativação, alvos, parâmetros e referências VFX. Preservar IDs e desbloqueios legados; não inventar regras definitivas de desbloqueio. Mapear assets locais em res://assets/runtime/cards/icons/ e card-effects/; registrar ausências sem substituições arbitrárias.
@@ -21,9 +21,9 @@ Entrega: catálogo completo e Collections disponível pelo F5 para aceite visual
 
 ### CARDS-01 — Especificação obrigatória dos atlas de ícones (2026-12-20)
 Cada classe possui um spritesheet horizontal em res://assets/runtime/cards/icons/, dimensão 320×64 px, cinco células contíguas de 64×64 px, sem margem ou espaçamento. Ordem esquerda→direita corresponde aos graus I–V da classe no catálogo normativo. Para grau g (1–5), índice g−1 e região Rect2((g−1)*64, 0, 64, 64). Usar AtlasTexture (ou resolver equivalente existente), compartilhar/cachear por classe e grau; não exibir o atlas inteiro, não recortar arquivos físicos nem duplicar assets. Preservar proporção quadrada, centralização, transparência e layout existente. Aplicar o mesmo resolver em Collections, modal, Hero Lab e gameplay. Mapear pelo ID estável da classe e grau, não pelo texto localizado ou posição na lista filtrada. Conferir dimensões e correspondência dos 14 arquivos locais; reportar divergências sem inventar substitutos. Exemplo Archer: I Arrow Rain x=0; II Explosive Arrows x=64; III Hunter's Trap x=128; IV Endless Rain x=192; V Skyfall x=256. Aceite manual: cada carta mostra somente seu ícone correto, inclusive no modal e em ambos os idiomas. 
-Registro: desenvolvedor identificou atlas inteiro exibido em cada carta na implementação local CARDS-01; correção obrigatória antes do aceite. Estado local informado: implementada, aguardando correção e validação manual; publicação dos documentos locais pendente. Não avançar CARDS-02. Integrar esta revisão aos documentos locais sem sobrescrever alterações pendentes; registrar correção no relatório CARDS-01 e histórico. 
+Registro: desenvolvedor identificou atlas inteiro exibido em cada carta na implementação local CARDS-01; correção obrigatória antes do aceite. Estado histórico anterior à correção e ao aceite registrados abaixo. Integrar esta revisão aos documentos locais sem sobrescrever alterações pendentes; registrar correção no relatório CARDS-01 e histórico. 
 
-Correção implementada nas 70 cartas. O componente compartilhado pede a célula de 64×64 px ao resolver de FieldCard, que mantém uma textura por classe e grau. A conferência das 14 dimensões foi feita no inventário local. Aceite manual pelo F5 pendente.
+Correção implementada nas 70 cartas. O componente compartilhado pede a célula de 64×64 px ao resolver de FieldCard, que mantém uma textura por classe e grau. A conferência das 14 dimensões foi feita no inventário local. Aceite manual confirmado pelo desenvolvedor em 2026-12-20; CARDS-02 autorizada.
 
 ## CARDS-02 — Mecânicas e VFX
 Implementar as 70 cartas conforme tabela normativa, sem usar sugestões históricas. Executor compartilhado e componentes reutilizáveis de dano, cura, regeneração, buffs, escudos, execução, armadilhas, invocações e híbridos; sem 70 scripts independentes. Resolver ATK na ativação conforme documentação; HP máximo do alvo; ATK SPD e Skill CDR independentes; buffs da mesma origem renovam duração; cura/escudo não ressuscitam; chefes imunes à execução instantânea; somente Necromancer invoca. Preservar E11/E08.1, recovery e resolver central de atributos.

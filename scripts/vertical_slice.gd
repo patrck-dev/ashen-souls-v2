@@ -175,8 +175,34 @@ func _show_map() -> void:
 
 
 func _map_shell(active_tab: int = 0) -> void:
+	var existing: Control = null
+	if is_instance_valid(_screen):
+		existing = _screen.get_node_or_null("AppShell") as Control
 	_shell_tab = active_tab
 	_back_action = _show_settings
+	if existing != null and not existing.is_queued_for_deletion():
+		if _tab_transition != null and _tab_transition.is_valid():
+			_tab_transition.kill()
+		_content = existing.get_node("%Content") as VBoxContainer
+		for child in _content.get_children():
+			_content.remove_child(child)
+			child.queue_free()
+		var panel := existing.get_node("Margins/Layout/Panel") as Control
+		panel.modulate.a = 1.0
+		var old_art := existing.get_node_or_null("ScreenBackground")
+		if old_art != null:
+			existing.remove_child(old_art)
+			old_art.queue_free()
+		var old_shade := panel.get_node_or_null("ContentShade")
+		if old_shade != null:
+			panel.remove_child(old_shade)
+			old_shade.queue_free()
+		_apply_shell_background(existing, active_tab)
+		var existing_nav := existing.get_node("%Navigation") as HBoxContainer
+		for i in existing_nav.get_child_count():
+			existing_nav.get_child(i).set_pressed_no_signal(i == active_tab)
+		_footer = null
+		return
 	if is_instance_valid(_screen):
 		_screen.queue_free()
 	_screen = CanvasLayer.new()
@@ -194,11 +220,8 @@ func _map_shell(active_tab: int = 0) -> void:
 		var tab := nav.get_child(i) as Button
 		tab.button_group = group
 		tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		if i == active_tab:
-			tab.set_pressed_no_signal(true)
-			tab.pressed.connect(func() -> void: tab.set_pressed_no_signal(true))
-		else:
-			tab.pressed.connect(_transition_tab.bind(shell, actions[i]))
+		tab.set_pressed_no_signal(i == active_tab)
+		tab.pressed.connect(_transition_tab.bind(shell, actions[i], i))
 	var header := nav.get_parent() as HBoxContainer
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -233,53 +256,23 @@ func _map_shell(active_tab: int = 0) -> void:
 	settings.pressed.connect(_show_settings)
 
 
-func _transition_tab(shell: Control, action: Callable) -> void:
-	if _tab_transition != null and _tab_transition.is_running():
+func _transition_tab(shell: Control, action: Callable, target: int) -> void:
+	if target == _shell_tab:
+		shell.get_node("%Navigation").get_child(target).set_pressed_no_signal(true)
 		return
-	var previous_screen := _screen
+	if _tab_transition != null and _tab_transition.is_valid():
+		_tab_transition.kill()
+	action.call()
+	if not is_instance_valid(shell) or shell.get_parent() != _screen:
+		return
 	var panel := shell.get_node("Margins/Layout/Panel") as Control
 	var artwork := shell.get_node_or_null("ScreenBackground") as Control
-	var nav := shell.get_node("%Navigation") as HBoxContainer
-	for tab in nav.get_children():
-		tab.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tab.focus_mode = Control.FOCUS_NONE
-	var previous_back := _back_action
-	_back_action = Callable()
-	_tab_transition = shell.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_tab_transition.tween_property(panel, "modulate:a", 0.0, 0.12)
+	panel.modulate.a = 0.0
+	_tab_transition = shell.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_tab_transition.tween_property(panel, "modulate:a", 1.0, 0.15)
 	if artwork != null:
-		_tab_transition.tween_property(artwork, "modulate:a", 0.0, 0.12)
-	await _tab_transition.finished
-	if not is_instance_valid(previous_screen) or _screen != previous_screen:
-		return
-	if previous_screen.has_node("SettingsOverlay"):
-		panel.modulate.a = 1.0
-		if artwork != null:
-			artwork.modulate.a = 1.0
-		for tab in nav.get_children():
-			tab.mouse_filter = Control.MOUSE_FILTER_STOP
-			tab.focus_mode = Control.FOCUS_ALL
-		_back_action = previous_back
-		return
-	action.call()
-	var next_shell := _screen.get_child(0) as Control
-	var next_panel := next_shell.get_node("Margins/Layout/Panel") as Control
-	var next_artwork := next_shell.get_node_or_null("ScreenBackground") as Control
-	next_panel.modulate.a = 0.0
-	_tab_transition = next_shell.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_tab_transition.tween_property(next_panel, "modulate:a", 1.0, 0.20)
-	if next_artwork != null:
-		next_artwork.modulate.a = 0.0
-		_tab_transition.tween_property(next_artwork, "modulate:a", 1.0, 0.20)
-	var next_nav := next_shell.get_node("%Navigation") as HBoxContainer
-	for tab in next_nav.get_children():
-		tab.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tab.focus_mode = Control.FOCUS_NONE
-	await _tab_transition.finished
-	if is_instance_valid(next_nav):
-		for tab in next_nav.get_children():
-			tab.mouse_filter = Control.MOUSE_FILTER_STOP
-			tab.focus_mode = Control.FOCUS_ALL
+		artwork.modulate.a = 0.0
+		_tab_transition.tween_property(artwork, "modulate:a", 1.0, 0.15)
 
 func _apply_shell_background(shell: Control, active_tab: int) -> void:
 	var backgrounds: Dictionary = {
@@ -1055,8 +1048,6 @@ func _load_menu_settings() -> void:
 	AudioServer.set_bus_mute(0, float(config.get_value("audio", "volume", 1.0)) <= 0.0)
 
 func _show_settings() -> void:
-	if _tab_transition != null and _tab_transition.is_running():
-		return
 	if _screen.has_node("SettingsOverlay"):
 		return
 	var from_shell := _screen.get_child_count() > 0 and _screen.get_child(0).name == &"AppShell"

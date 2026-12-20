@@ -113,8 +113,8 @@ func _show_map() -> void:
 		panel.offset_top = 12
 		panel.offset_bottom = -12
 		panel.hide()
-		world.stage_inspected.connect(func(_index: int) -> void: panel.show())
-		world.selection_cleared.connect(panel.hide)
+		world.stage_inspected.connect(func(_index: int) -> void: _fade_visibility(panel, true))
+		world.selection_cleared.connect(func() -> void: _fade_visibility(panel, false))
 	var details := VBoxContainer.new()
 	details.add_theme_constant_override("separation", 16)
 	panel.add_child(details)
@@ -173,6 +173,23 @@ func _show_map() -> void:
 		legend.free()
 
 
+
+# Shared visibility transition for UI panels; the latest request wins.
+func _fade_visibility(control: Control, reveal: bool) -> void:
+	var previous: Tween = control.get_meta("visibility_tween", null)
+	if previous != null and previous.is_valid():
+		previous.kill()
+	if reveal:
+		if not control.visible:
+			control.modulate.a = 0.0
+			control.show()
+	elif not control.visible:
+		return
+	var tween := control.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	control.set_meta("visibility_tween", tween)
+	tween.tween_property(control, "modulate:a", 1.0 if reveal else 0.0, 0.15)
+	if not reveal:
+		tween.tween_callback(control.hide)
 
 func _map_shell(active_tab: int = 0) -> void:
 	var existing: Control = null

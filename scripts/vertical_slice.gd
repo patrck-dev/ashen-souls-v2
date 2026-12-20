@@ -59,27 +59,22 @@ func _show_map() -> void:
 	world.permanent_max_energy = GlobalStore.snapshot()["energy"]
 	world.completed = Ledger.totals()["completed"]
 	world.stage_selected.connect(_select_stage)
-	var layout := HBoxContainer.new()
-	layout.add_theme_constant_override("separation", 16 if use_shell else 20)
+	var layout: Control
+	if use_shell:
+		layout = Control.new()
+	else:
+		layout = HBoxContainer.new()
+		layout.add_theme_constant_override("separation", 20)
 	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(layout)
+	layout.add_child(world)
+	world.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if use_shell:
-		var map_column := VBoxContainer.new()
-		map_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		map_column.size_flags_stretch_ratio = 2.33
-		map_column.add_theme_constant_override("separation", 8)
-		layout.add_child(map_column)
-		var map_heading := Label.new()
-		map_heading.text = tr("MAP_TITLE")
-		map_heading.add_theme_font_size_override("font_size", 20)
-		map_column.add_child(map_heading)
-		world.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		map_column.add_child(world)
-		var map_legend := Label.new()
-		map_legend.text = tr("UI_MAP_LEGEND")
-		map_legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		world.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		var map_tools := HBoxContainer.new()
-		map_column.add_child(map_tools)
+		layout.add_child(map_tools)
+		map_tools.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		map_tools.add_theme_constant_override("separation", 8)
 		for factor in [1.0 / 1.15, 1.15]:
 			var zoom_button := Button.new()
 			zoom_button.text = "−" if factor < 1.0 else "+"
@@ -91,26 +86,50 @@ func _show_map() -> void:
 		center_button.custom_minimum_size = Vector2(40, 32)
 		center_button.pressed.connect(world.center_map)
 		map_tools.add_child(center_button)
-		map_legend.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var map_legend := Label.new()
+		map_legend.text = tr("UI_MAP_LEGEND")
+		map_legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		map_tools.add_child(map_legend)
-	else:
-		layout.add_child(world)
-	world.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		map_tools.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+		map_tools.offset_left = 12
+		map_tools.offset_bottom = -12
+		map_tools.offset_top = -12 - map_tools.get_combined_minimum_size().y
+		map_tools.offset_right = 12 + map_tools.get_combined_minimum_size().x
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.x = 320 if use_shell else 300
+	layout.add_child(panel)
 	if use_shell:
 		panel.theme_type_variation = &"DetailPanel"
-		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		panel.size_flags_stretch_ratio = 1.0
-	layout.add_child(panel)
+		var fill := StyleBoxFlat.new()
+		fill.bg_color = Color(0.045, 0.05, 0.06, 0.94)
+		fill.border_color = Color(0.35, 0.29, 0.20, 0.8)
+		fill.set_border_width_all(1)
+		fill.set_content_margin_all(16)
+		panel.add_theme_stylebox_override("panel", fill)
+		panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+		panel.offset_left = -344
+		panel.offset_right = -12
+		panel.offset_top = 12
+		panel.offset_bottom = -12
+		panel.hide()
+		world.stage_inspected.connect(func(_index: int) -> void: panel.show())
+		world.selection_cleared.connect(panel.hide)
 	var details := VBoxContainer.new()
 	details.add_theme_constant_override("separation", 16)
 	panel.add_child(details)
 	var heading := Label.new()
 	heading.text = tr("MAP_DETAILS")
 	heading.add_theme_font_size_override("font_size", 22 if use_shell else 24)
-	details.add_child(heading)
 	if use_shell:
+		var title_row := HBoxContainer.new()
+		details.add_child(title_row)
+		heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		title_row.add_child(heading)
+		var close := Button.new()
+		close.text = "×"
+		close.custom_minimum_size = Vector2(32, 32)
+		close.pressed.connect(world.clear_selection)
+		title_row.add_child(close)
 		heading.add_theme_font_size_override("font_size", 14)
 		world.stage_heading = Label.new()
 		world.stage_heading.add_theme_font_size_override("font_size", 24)
@@ -128,6 +147,8 @@ func _show_map() -> void:
 		placeholder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		artwork.add_child(placeholder)
 		details.add_child(artwork)
+	if not use_shell:
+		details.add_child(heading)
 	world.detail = Label.new()
 	world.detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	world.detail.text = tr("MAP_SELECT_HINT")
@@ -141,7 +162,8 @@ func _show_map() -> void:
 	if use_shell:
 		world.enter.theme_type_variation = &"PrimaryButton"
 	details.add_child(world.enter)
-	world._inspect(0)
+	if not use_shell:
+		world._inspect(0)
 	var legend := Label.new()
 	legend.text = tr("UI_MAP_LEGEND")
 	if not use_shell:

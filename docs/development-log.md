@@ -543,3 +543,7 @@ C2 técnica reportada aprovada, avaliação manual identificou ritmo lento. Dese
 ## C2.1 — Aceite manual e refinamento
 
 First Stage aprovada quanto à direção de hordas. Corrida usa quatro frames (atlas 4–7, módulo 4); cadência e velocidade base multiplicadas por 1,25. First Stage limite 1 sem recrutas; Path A (Knight 2) limite 2, Archer recrutável por carta, 36/48/60 inimigos, progressão por baixas e intervalo 2 s. Sem gate artificial de mastery, alterações de HP/dano/economia. Path B e Varkhan preservados. Validação manual F5, sem solicitação de testes Codex.
+
+## Refinamento de IA — defesa contextual e congestionamento
+
+Herói ocioso sem alvo local busca ameaça próxima à torre fora do raio normal; mantém alvo até eliminação, preservando recovery. Inimigos orientados ao alvo real, inclusive em espera e desvios. Retry existente de congestionamento recebe tentativa tangencial alternada por ID para contornar filas na torre; sem pathfinding ou consultas físicas adicionais por inimigo. Herói reaproveita deslizamento em colisão. Validação manual F5 pendente; sem benchmark de 500 inimigos nesta sessão.

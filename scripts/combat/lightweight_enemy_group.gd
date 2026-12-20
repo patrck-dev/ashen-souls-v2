@@ -307,19 +307,42 @@ func _nearest_target(origin: Vector2, limit: float) -> LightweightEnemyTarget:
 	return nearest
 
 
+## Only queried by idle heroes; no per-enemy search or extra physics query.
+func tower_threat(origin: Vector2) -> CombatTarget:
+	if _tower_target == null or not _tower_target.active:
+		return null
+	var nearest: Enemy
+	var best := INF
+	for enemy in _enemies:
+		if not enemy.is_targetable() or enemy.pursuit_target != null:
+			continue
+		var point := enemy.global_position
+		var edge := point.clamp(_tower.position, _tower.end)
+		if point.distance_squared_to(edge) > (enemy.attack_reach + 24.0) ** 2:
+			continue
+		var distance := origin.distance_squared_to(point)
+		if distance < best:
+			best = distance
+			nearest = enemy
+	return nearest
+
+
 func _advance_pursuit(enemy: Enemy, origin: Vector2, target: LightweightEnemyTarget,
 		delta: float, speed: float, retry_clock: float, can_attack: bool) -> bool:
 	var reach := enemy.attack_reach
 	var step := speed * delta
 	var destination: Vector2
 	var route_blocked := false
+	var tower_pursuit := target == null
 	if target == null:
 		target = _tower_target
 		if target == null or not target.active:
 			return enemy.advance(Vector2.ZERO, delta, enemy.stats.move_speed, retry_clock)
 		destination = origin.clamp(_tower.position, _tower.end)
+		enemy.face_target(_tower.get_center().x - origin.x)
 	else:
 		destination = target.position
+		enemy.face_target(destination.x - origin.x)
 		reach += target.radius
 		route_blocked = _crosses_tower(origin, destination)
 		if route_blocked:
@@ -329,7 +352,9 @@ func _advance_pursuit(enemy: Enemy, origin: Vector2, target: LightweightEnemyTar
 				enemy.detour_corner = corner
 			if corner >= 0:
 				var detour_motion := origin.move_toward(_corners[corner], step) - origin
-				return enemy.advance(detour_motion, delta, enemy.stats.move_speed, retry_clock)
+				var detoured := enemy.advance(detour_motion, delta, enemy.stats.move_speed, retry_clock)
+				enemy.face_target(destination.x - enemy.global_position.x)
+				return detoured
 		enemy.detour_corner = -1
 	var distance_squared := origin.distance_squared_to(destination)
 	var stop := reach + 0.001
@@ -338,10 +363,18 @@ func _advance_pursuit(enemy: Enemy, origin: Vector2, target: LightweightEnemyTar
 		if can_attack and enemy.freeze_remaining <= 0.0 and not route_blocked \
 				and enemy.next_attack_at <= _simulation_time + 0.000001 \
 				and (not moved or enemy.global_position.distance_squared_to(destination) <= stop * stop):
-			_try_attack(enemy, target, destination.x - origin.x)
+			_try_attack(enemy, target, (_tower.get_center().x if tower_pursuit else destination.x) - origin.x)
 		return moved
 	var motion := origin.move_toward(destination, minf(step, sqrt(distance_squared) - reach)) - origin
-	return enemy.advance(motion, delta, enemy.stats.move_speed, retry_clock)
+	# Reuse staggered blocked retries: move tangentially around the crowd, not through it.
+	if tower_pursuit and retry_clock >= 0.0 and enemy.locomotion == Enemy.Locomotion.BLOCKED:
+		if enemy.congestion_retry_due(retry_clock):
+			var radial := (origin - _tower.get_center()).normalized()
+			var side := 1.0 if enemy.spawn_id % 2 == 0 else -1.0
+			motion = radial.orthogonal() * side * step
+	var moved := enemy.advance(motion, delta, enemy.stats.move_speed, retry_clock)
+	enemy.face_target((_tower.get_center().x if tower_pursuit else destination.x) - enemy.global_position.x)
+	return moved
 
 
 func _try_attack(enemy: Enemy, target: LightweightEnemyTarget, horizontal: float) -> void:

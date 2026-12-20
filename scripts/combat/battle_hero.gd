@@ -61,6 +61,7 @@ var _basic: HeroSkill
 var _skill: HeroSkill
 var _action: HeroSkill
 var _target: CombatTarget
+var _defending_tower := false
 var _direction := Vector2.RIGHT
 var _windup: float
 var _guard_left: float
@@ -214,9 +215,14 @@ func request_action(primary: bool) -> bool:
 
 
 func _refresh_target() -> void:
-	if not is_instance_valid(_target) or not _target.is_targetable() \
-			or not _target.within_reach(global_position, config.detection_radius):
-		_target = CombatTarget.closest(_group.live_targets(), global_position, global_position, config.detection_radius)
+	if is_instance_valid(_target) and _target.is_targetable():
+		if _defending_tower or _target.within_reach(global_position, config.detection_radius):
+			return
+	_defending_tower = false
+	_target = CombatTarget.closest(_group.live_targets(), global_position, global_position, config.detection_radius)
+	if _target == null:
+		_target = _group.tower_threat(global_position)
+		_defending_tower = _target != null
 
 
 func _try_action(action: HeroSkill) -> bool:
@@ -276,7 +282,11 @@ func _reach(action: HeroSkill) -> float:
 func _move(destination: Vector2, delta: float) -> void:
 	var origin := global_position
 	var step := origin.move_toward(destination.clamp(_bounds.position, _bounds.end), _speed * delta)
-	move_and_collide(step - origin)
+	var collision := move_and_collide(step - origin)
+	if collision != null:
+		var slide := collision.get_remainder().slide(collision.get_normal())
+		if not slide.is_zero_approx():
+			move_and_collide(slide)
 	var travel := global_position - origin
 	if absf(travel.x) > 0.01:
 		visual.flip_h = travel.x < 0.0
@@ -290,6 +300,7 @@ func reposition(point: Vector2) -> bool:
 	_action = null
 	_cancel_channel()
 	_target = null
+	_defending_tower = false
 	visual.stop_timed_action()
 	global_position = point
 	ally_target.position = point

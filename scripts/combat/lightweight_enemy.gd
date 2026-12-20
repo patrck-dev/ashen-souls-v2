@@ -182,6 +182,11 @@ func take_damage(amount: float) -> float:
 	return applied
 
 
+func face_target(horizontal: float) -> void:
+	if absf(horizontal) > 0.5:
+		_sprite.flip_h = horizontal < 0.0
+
+
 func start_attack(horizontal: float, pose_seconds: float, ready_at: float) -> void:
 	next_attack_at = ready_at
 	if not is_zero_approx(horizontal):
@@ -192,6 +197,10 @@ func start_attack(horizontal: float, pose_seconds: float, ready_at: float) -> vo
 		_sprite.rotation = 0.0
 		_sprite.position.y = 0.0
 	_attack_remaining = pose_seconds
+
+
+func congestion_retry_due(clock: float) -> bool:
+	return clock + 0.000001 >= _retry_at
 
 
 func reset_congestion() -> void:

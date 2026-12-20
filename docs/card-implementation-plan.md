@@ -7,10 +7,10 @@ Fonte normativa: [thematic-card-field-skills.md](thematic-card-field-skills.md),
 |---|---|---|
 | CARDS-01 — Catálogo e Collections | Aprovada | 2026-12-20 — validação manual do desenvolvedor |
 | CARDS-02 — Mecânicas e VFX | Implementada — aguardando validação manual | Pendente |
-| CARDS-03 — Hero Lab | Autorizada para implementação | Pendente |
+| CARDS-03 — Hero Lab | Implementada — aguardando validação manual | Pendente |
 | CARDS-04 — Gameplay | Planejada | Pendente |
 
-Próxima ação: iniciar CARDS-03 (autorização inferida do pedido de continuidade; execução pelo Codex mediante prompt), incorporando o novo AOE Circle Loop. CARDS-02 continua aguardando validação manual pelo F5 no Hero Lab. Consulte o [relatório CARDS-02](reports/cards-02.md).
+Próxima ação: validar as 70 cartas no Hero Lab pelo F5, conforme o [relatório CARDS-03](reports/cards-03.md). CARDS-02 e CARDS-03 aguardam aceite manual. CARDS-04 permanece planejada e depende de autorização explícita.
 
 ## CARDS-01 — Catálogo e Collections
 Cadastrar as 70 cartas em catálogo único orientado a dados, reutilizando arquitetura existente: IDs estáveis, classe, grau, título e descrição EN/PT-BR (fallback EN), ícone, custo, ativação, alvos, parâmetros e referências VFX. Preservar IDs e desbloqueios legados; não inventar regras definitivas de desbloqueio. Mapear assets locais em res://assets/runtime/cards/icons/ e card-effects/; registrar ausências sem substituições arbitrárias.
@@ -41,9 +41,13 @@ Executor e VFX implementados para as 70 cartas. Os pools e as cartas legadas per
 ### Complemento de integração — AOE Circle Loop (2026-12-20)
 O desenvolvedor informou que adicionou localmente `res://assets/runtime/cards/card-effects/aoe-circle-loop.png` **depois** da execução da CARDS-02. Substituir a elipse desenhada por este asset no indicador de prévia manual, mantendo rigorosamente a geometria usada pelo executor para atingir alvos; garantir alinhamento/escala, legibilidade, alpha e animação conforme spritesheet real, sem alterar alcance mecânico. Conferir importação, dimensões, frames e caminho na instalação local antes de decidir a configuração; não presumir que o arquivo está no GitHub nem aprovar visualmente sem F5. Fazer esta correção em conjunto com a CARDS-03, sem reimplementar as 70 cartas. Registrar a correção e o aceite ainda pendente no relatório CARDS-02. Os 18 efeitos de dano total dividido em ondas são baseline técnico documentado e devem ser avaliados manualmente, não classificados como balanceamento aprovado.
 
+Correção incorporada. A inspeção do PNG local confirmou uma grade de 8×3, com 24 células ocupadas de 96×62 px. A prévia anima a 12 fps e ajusta a área alfa de cada quadro ao centro e aos eixos resolvidos pelo executor. Aceite visual pendente.
+
 ## CARDS-03 — Hero Lab
 Módulo Card Testing com seletor das 14 classes e cinco graus, Add Card à mão, acesso a todas as 70 independentemente do save. Usar componente visual e executor reais, incluindo seleção de alvo, energia, consumo e VFX. Energia infinita opcional, reposição de energia, spawn de inimigos e chefes, preparação de HP dos heróis, reset de cooldowns, limpeza de efeitos e reset da arena; reutilizar controles existentes. Permitir repetir cada carta sob demanda e preparar alvos apropriados. Isolar completamente saves e progressão permanente. Não criar executor exclusivo de demonstração.
 Entrega: todas as cartas acessíveis pelo F5, instruções de uso e validação manual pelo desenvolvedor. Aceite funcional e visual das cartas antes de CARDS-04.
+
+Implementado o módulo Teste de Cartas no Hero Lab. A classe existente seleciona também a origem da carta. Os cinco graus vêm do catálogo de campo e entram na mão compartilhada. A arena local oferece energia finita ou infinita, preparo de PV, inimigos comuns, Varkhan, recargas e limpeza. Consulte o [roteiro da CARDS-03](reports/cards-03.md).
 
 ## CARDS-04 — Integração ao gameplay
 Somente após aprovação explícita do Hero Lab: integrar cartas aprovadas à distribuição, obtenção, desbloqueios, energia, HUD, ativação, consumo, descarte e progressão reais. Incorporar ajustes aprovados. Preservar saves e legado até autorização explícita de migração/substituição; resolver mapeamento de IDs antes de qualquer migração. Não expandir escopo.

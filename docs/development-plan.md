@@ -248,4 +248,4 @@ Critérios qualitativos: primeira fase acessível sem grind, rotas seguintes ven
 
 
 ## Plano de implementação das cartas de campo
-CARDS-01 aprovada pelo desenvolvedor no F5 em 2026-12-20. CARDS-02 implementada para as 70 cartas e aguardando validação manual no Hero Lab. CARDS-03 e CARDS-04 seguem planejadas. A próxima ação depende de autorização explícita para disponibilizar o módulo de cartas no Hero Lab. [Plano oficial](card-implementation-plan.md) · [Relatório CARDS-01](reports/cards-01.md) · [Relatório CARDS-02](reports/cards-02.md)
+CARDS-01 aprovada pelo desenvolvedor no F5 em 2026-12-20. CARDS-02 e CARDS-03 implementadas e aguardando validação manual no Hero Lab. A aba Teste de Cartas disponibiliza as 70 cartas e o AOE Circle Loop substitui a prévia desenhada. CARDS-04 segue planejada, com início condicionado a aceite e autorização explícita. [Plano oficial](card-implementation-plan.md) · [Relatório CARDS-01](reports/cards-01.md) · [Relatório CARDS-02](reports/cards-02.md) · [Relatório CARDS-03](reports/cards-03.md)

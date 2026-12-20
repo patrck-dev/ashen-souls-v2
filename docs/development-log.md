@@ -634,3 +634,9 @@ O aceite manual da CARDS-01 foi confirmado pelo desenvolvedor. Implementadas as 
 O executor, a geometria, os estados temporários e o desenho em lote ficaram em scripts de `scripts/cards/`. O caminho de confirmação foi integrado ao fluxo de mão existente e usa o catálogo de campo. As ofertas e cartas legadas permanecem em uso. O [relatório CARDS-02](reports/cards-02.md) lista os arquivos, a cobertura, o indicador geométrico usado no lugar do PNG de prévia ausente e os pontos a conferir pelo F5.
 
 A revisão foi estática. A próxima ação é aguardar autorização explícita da CARDS-03 para expor as cartas no Hero Lab. O aceite de mecânicas e VFX continua pendente.
+
+## 2026-12-20 — CARDS-03, Hero Lab e AOE Circle Loop
+
+Disponibilizadas as 70 cartas por classe e grau na aba Teste de Cartas. A mão, a energia, o fluxo de mira e o executor são compartilhados com o combate. O laboratório cria sua própria sessão em memória. A aba reutiliza seleção de classe, modo do herói, geração de inimigos comuns, aliado ferido e reset. Foram adicionados energia finita ou infinita, recarga, geração de Varkhan, preparo de PV dos aliados, torre e inimigos, reset de cooldowns e limpeza de efeitos.
+
+O AOE Circle Loop substitui o contorno anterior com 24 quadros de 96×62 px. A escala da área alfa segue os diâmetros da elipse do executor. Alterações em `hero_lab.gd`, `hero_lab.tscn`, base compartilhada de cartas, indicador, HUD, estado de energia, perfil de Varkhan e traduções EN/PT-BR. A revisão foi estática. Próxima ação: F5 → Configurações → Hero Lab → Teste de Cartas. CARDS-02 e CARDS-03 aguardam aceite manual. CARDS-04 depende de autorização. [Roteiro completo](reports/cards-03.md)

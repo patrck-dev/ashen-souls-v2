@@ -178,3 +178,7 @@ Fonte visual: [Field Skills Lab](https://codex-game-studio.vercel.app/ashen-soul
 
 ## Gate de implementação
 Aprovação visual não comprova funcionamento Godot. Antes de implementar: definir mapeamento de IDs e desbloqueios sem migração antecipada, geometria e pulsos, efeitos híbridos, limites de invocações e armadilhas, textos EN/PT-BR, custos e balanceamento. Resolver dano em lotes, separar VFX de colisão, preservar E11/E08.1, testar perfil isolado e desempenho em gate próprio. Não avançar automaticamente.
+
+
+## Plano de implementação das cartas de campo
+Consultar [card-implementation-plan.md](card-implementation-plan.md) para CARDS-01 (Collections), CARDS-02 (mecânicas/VFX), CARDS-03 (Hero Lab) e CARDS-04 (gameplay). Status inicial: planejadas; próxima etapa CARDS-01. Validação manual pelo desenvolvedor.

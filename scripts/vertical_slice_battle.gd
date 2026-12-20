@@ -20,6 +20,10 @@ var _diagnostic_empty_seconds := 0.0
 var _diagnostic_active_seconds := 0.0
 var _diagnostic_selection_seconds := 0.0
 var _diagnostic_initial_energy := 0
+var _diagnostic_intermission_seconds := 0.0
+var _diagnostic_cleanup_seconds := 0.0
+var _diagnostic_empty_combat_seconds := 0.0
+var _diagnostic_start_us := 0
 var _kills: Dictionary = {}
 var _reported := false
 const BossDefinitions := preload("res://scripts/stages/boss_catalog.gd")
@@ -57,6 +61,9 @@ func _ready() -> void:
 	_diagnostic_initial_energy = cards.energy
 	_refresh_cards()
 	enemies.enemy_defeated.connect(_record_kill)
+	if _diagnostics:
+		_diagnostic_start_us = Time.get_ticks_usec()
+		enemies.enemy_added.connect(_sample_diagnostic_peak)
 	spawn_button.hide()
 
 
@@ -116,6 +123,12 @@ func _physics_process(delta: float) -> void:
 			_diagnostic_active_seconds += delta
 			if enemies.count() == 0:
 				_diagnostic_empty_seconds += delta
+		elif director.phase == WaveDirector.Phase.INTERMISSION:
+			_diagnostic_intermission_seconds += delta
+		elif director.phase == WaveDirector.Phase.CLEANUP:
+			_diagnostic_cleanup_seconds += delta
+		if not _selection_holds_combat() and enemies.count() == 0:
+			_diagnostic_empty_combat_seconds += delta
 	if not _finished and not _selection_holds_combat():
 		_run_seconds += delta
 	if not _finished and not _selection_holds_combat() and stage.boss_id == &"varkhan":
@@ -125,8 +138,10 @@ func _physics_process(delta: float) -> void:
 				return
 		_advance_boss_special(delta)
 	super(delta)
-	if _diagnostics:
-		_diagnostic_peak = maxi(_diagnostic_peak, enemies.count())
+
+
+func _sample_diagnostic_peak(_enemy: Enemy) -> void:
+	_diagnostic_peak = maxi(_diagnostic_peak, enemies.count())
 
 func _spawn_reference_boss() -> void:
 	var definition := BossDefinitions.definition("varkhan")
@@ -225,9 +240,15 @@ func _end_battle() -> void:
 			"won": _round_won, "combat_seconds": _run_seconds,
 			"active_seconds": _diagnostic_active_seconds,
 			"selection_hold_seconds": _diagnostic_selection_seconds,
+			"intermission_seconds": _diagnostic_intermission_seconds,
+			"cleanup_seconds": _diagnostic_cleanup_seconds,
+			"empty_combat_seconds": _diagnostic_empty_combat_seconds,
+			"wall_seconds": (Time.get_ticks_usec() - _diagnostic_start_us) / 1000000.0,
+			"defeat_reason": "" if _round_won else "tower_destroyed",
+			"remaining_enemies": enemies.count(), "enemy_deaths": enemies.deaths,
 			"empty_active_seconds": _diagnostic_empty_seconds,
 			"accepted": director.accepted, "skipped": director.skipped,
-			"peak_enemies": maxi(_diagnostic_peak, enemies.count()), "kills": _kills,
+			"peak_enemies": _diagnostic_peak, "kills": _kills,
 			"tower_hp": _tower_health.current, "tower_max_hp": _tower_health.maximum,
 			"heroes": hero_hp, "initial_energy": _diagnostic_initial_energy,
 			"energy_generated": cards.diagnostic_energy_generated,

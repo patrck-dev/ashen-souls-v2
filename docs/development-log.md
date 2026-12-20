@@ -345,6 +345,79 @@ Desenvolvedor aprovou encerramento. Codex reportou 138 admissões, zero descarte
 
 Telemetria opt-in via `--gameplay-baseline` após `--`: linha JSON GAMEPLAY_BASELINE ao fim da partida, sem alterar resultado persistido. Contadores de energia, essência descartada no teto, cartas efetivamente usadas, HP, baixas, admissões, pico amostrado por tick, duração ativa e tempo ativo sem inimigos. Tempo de escolha mede apenas bloqueio após intervalo; duração real e decisões/reposicionamentos devem ser registrados pelo roteiro. Pico amostrado pode subestimar eventos intratick. Nenhuma alteração de balanceamento. Runtime e coleta comparativa pendentes no Codex local; não avançar C2.
 
+### V2-12.5C1 — Validação local e método
+
+A main foi sincronizada em `e1c25ca`. O diagnóstico usa a arena oficial a 60 ticks/s, viewport lógico de 1280 × 720, um perfil vazio por processo e a seed 12501. O jogo inicia com 1 de energia, limite 3, conversão de 4 essências por energia e sem melhorias permanentes. O roteiro usa o mesmo seletor de cartas, a validação de alvos, a aplicação de cartas e o reposicionamento da arena. Não altera HP, energia, atributos, baixas ou relógio de simulação.
+
+- **Passivo:** primeira oferta disponível, substituição da primeira carta se necessário, sem jogar cartas ou mover heróis.
+- **Ativo:** prioriza recrutas e permite reviver quando ofertado. Usa cartas de dano em concentrações ou alvos elimináveis, cura quando há dano suficiente e coloca recrutas nas posições legais mais próximas da torre, na ordem fixa do roteiro.
+- **Tático:** mesma política de cartas. Reposiciona o protagonista quando um inimigo está perto da torre e longe do herói, com nova avaliação a cada 0,2 s e pelo menos 3 s entre reposicionamentos. Evita interromper uma ação do protagonista.
+
+O roteiro espera 0,5 s após o countdown de cada intervalo antes de confirmar. O tempo ativo cobre apenas as hordas. O tempo de combate soma hordas, countdowns e limpeza. A espera bloqueada é medida separadamente e se soma ao tempo de combate para obter o total jogável. O tempo de relógio mede a execução acelerada no computador. Os trechos vazios registram o início, fim e fase em ticks e excluem a espera bloqueada.
+
+O JSON `GAMEPLAY_BASELINE` continua opt-in e preserva o resultado persistido. A coleta passou a medir o pico no evento de admissão, separar countdown, espera e limpeza, informar duração de relógio e registrar sobreviventes e motivo de derrota. O roteiro confere o JSON com os sinais de adição e baixa, o registro de ações e os períodos vazios. Admissões equivalem a baixas mais sobreviventes. Energia inicial mais gerada equivale à gasta mais final. Baixas equivalem a essência convertida mais residual e descartada.
+
+Reprodução com `python tools/gameplay_baseline.py caminho-do-relatorio.json`. Cada execução do Godot tem limite de 30 s. O arquivo reúne a telemetria e a trilha de escolhas, alvos, gastos, reposicionamentos e intervalos. Os resultados abaixo são de roteiros fixos, sem estimativa de taxa de vitória de jogadores.
+
+#### Matriz Knight
+
+As nove combinações foram repetidas. Métricas simuladas, escolhas, cartas, coordenadas e desfechos coincidiram nas repetições. O perfil passivo da First Stage também foi repetido com o diagnóstico desligado. Produziu a mesma trilha sem emitir `GAMEPLAY_BASELINE`.
+
+| Fase | Perfil | Resultado | Torre HP | Admitidos / descartados | Pico | Baixas | Ativo (s) | Limpeza (s) | Total jogável (s) | Relógio (s) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| First Stage | Passivo | Vitória | 67,0 | 39 / 0 | 17 | 39 | 54,00 | 6,93 | 69,97 | 1,78 |
+| First Stage | Ativo | Vitória | 100,0 | 39 / 0 | 17 | 39 | 54,00 | 0,02 | 63,05 | 2,28 |
+| First Stage | Tático | Vitória | 100,0 | 39 / 0 | 17 | 39 | 54,00 | 0,25 | 63,28 | 2,39 |
+| Knight Path A | Passivo | Torre destruída | 0,0 | 47 / 0 | 24 | 33 | 54,00 | 4,23 | 67,27 | 2,24 |
+| Knight Path A | Ativo | Vitória | 97,5 | 47 / 0 | 19 | 47 | 54,00 | 0,02 | 63,05 | 2,23 |
+| Knight Path A | Tático | Vitória | 100,0 | 47 / 0 | 20 | 47 | 54,00 | 3,37 | 66,40 | 2,63 |
+| Knight Path B | Passivo | Torre destruída | 0,0 | 52 / 0 | 21 | 47 | 54,00 | 17,17 | 80,20 | 2,39 |
+| Knight Path B | Ativo | Vitória | 100,0 | 52 / 0 | 21 | 52 | 54,00 | 0,98 | 64,02 | 2,48 |
+| Knight Path B | Tático | Vitória | 98,6 | 52 / 0 | 20 | 52 | 54,00 | 1,77 | 64,80 | 1,97 |
+
+Cada execução acima registrou 8,03 s nos dois countdowns, com os ticks de transição incluídos, e mais 1,00 s de espera bloqueada. O total dos intervalos foi 9,03 s, cerca de 4,52 s por intervalo. O total jogável inclui essa espera. O relógio é da primeira repetição acelerada.
+
+| Fase | Perfil | Vazio ativo / total (s) | Energia inicial / gerada / gasta / final | Essência final / descartada | Cartas usadas | Repos. | HP final dos heróis |
+|---|---|---:|---:|---:|---:|---:|---|
+| First Stage | Passivo | 0,03 / 0,90 | 1 / 2 / 0 / 3 | 0 / 31 | 0 | 0 | Knight 22,4/25 |
+| First Stage | Ativo | 1,98 / 4,78 | 1 / 5 / 3 / 3 | 0 / 19 | 3 | 0 | Knight 25,0/25, Lancer 35,0/35, Necromancer 25,0/25 |
+| First Stage | Tático | 0,05 / 3,47 | 1 / 5 / 3 / 3 | 0 / 19 | 3 | 6 | Knight 25,0/25, Lancer 35,0/35, Necromancer 25,0/25 |
+| Knight Path A | Passivo | 0,02 / 0,02 | 1 / 2 / 0 / 3 | 0 / 25 | 0 | 0 | Knight 19,0/25 |
+| Knight Path A | Ativo | 0,75 / 0,77 | 1 / 6 / 4 / 3 | 0 / 23 | 4 | 0 | Knight 23,7/25, Lancer 35,0/35, Necromancer 25,0/25 |
+| Knight Path A | Tático | 0,05 / 2,02 | 1 / 5 / 3 / 3 | 0 / 27 | 3 | 6 | Knight 23,9/25, Lancer 35,0/35, Necromancer 25,0/25 |
+| Knight Path B | Passivo | 0,05 / 3,33 | 1 / 2 / 0 / 3 | 0 / 39 | 0 | 0 | Knight 17,3/25 |
+| Knight Path B | Ativo | 0,05 / 5,25 | 1 / 6 / 4 / 3 | 0 / 28 | 4 | 0 | Knight 23,3/25, Lancer 25,8/35, Necromancer 24,7/25 |
+| Knight Path B | Tático | 0,05 / 3,72 | 1 / 6 / 4 / 3 | 0 / 28 | 4 | 8 | Knight 22,7/25, Lancer 26,8/35, Necromancer 25,0/25 |
+
+#### Outras classes iniciais
+
+As 13 classes restantes executaram o perfil ativo nas três fases. Todas venceram, com 39/47/52 admissões, zero descartes e duas escolhas por partida. Cada célula registra HP final da torre e pico simultâneo.
+
+| Classe | First Stage | Knight Path A | Knight Path B |
+|---|---:|---:|---:|
+| Alchemist | 97,9 / 17 | 98,9 / 19 | 90,7 / 22 |
+| Archer | 100,0 / 17 | 100,0 / 20 | 98,6 / 22 |
+| Assassin | 100,0 / 16 | 97,9 / 19 | 98,4 / 21 |
+| Barbarian | 100,0 / 17 | 94,3 / 20 | 96,5 / 22 |
+| Bard | 100,0 / 17 | 99,3 / 20 | 100,0 / 23 |
+| Cleric | 100,0 / 17 | 100,0 / 20 | 87,4 / 21 |
+| Druid | 100,0 / 16 | 100,0 / 20 | 92,3 / 22 |
+| Firemage | 100,0 / 17 | 99,2 / 20 | 87,9 / 21 |
+| Guardian | 100,0 / 16 | 100,0 / 19 | 100,0 / 21 |
+| Lancer | 100,0 / 15 | 99,3 / 18 | 99,1 / 20 |
+| Mage | 99,3 / 17 | 98,5 / 20 | 94,4 / 22 |
+| Necromancer | 100,0 / 17 | 99,3 / 20 | 99,1 / 21 |
+| Paladin | 100,0 / 17 | 100,0 / 19 | 100,0 / 21 |
+
+#### Diagnóstico
+
+- **Ritmo.** As três hordas somaram 54 s em todos os roteiros do Knight. O maior trecho vazio fora dos intervalos foi de 2,45 s, com Druid na First Stage. O Path B passivo prolongou a limpeza por 17,17 s antes da queda da torre. No perfil ativo do Knight a limpeza caiu para 0,98 s.
+- **Densidade.** O Path A passivo atingiu pico 24 ante 21 no Path B, apesar da população menor. Jogar cartas baixou o pico do Path A para 19, enquanto o Path B ativo manteve o pico em 21. O maior pico entre as outras classes foi 23, com Bard no Path B.
+- **Dificuldade e cartas.** O Knight passivo venceu a primeira fase com 67 HP e perdeu as duas rotas após admitir todos os inimigos. Os perfis com cartas venceram as duas rotas. Os 39 testes ativos complementares também venceram. O menor HP final da torre foi 87,4, com Cleric no Path B. A política de recrutar nos intervalos é comum a esses resultados, portanto a coleta não isola a contribuição de cada carta ou classe.
+- **Reposicionamento e economia.** Os 6/6/8 reposicionamentos não mudaram o desfecho frente ao ativo. O Knight tático ganhou 2,5 HP de torre no Path A, com 3,35 s a mais de limpeza, e terminou o Path B com 1,4 HP a menos. O roteiro ativo terminou as três fases no teto de energia, descartando 19/23/28 essências mesmo usando a mão. A amostra mostra espaço para investigar oportunidade de gasto e decisão espacial, sem recomendar alterações nesta etapa.
+
+Importação e nove smokes de regressão aprovados. A V2-12.5C1 aguarda aceite, com parâmetros e regras de jogo preservados.
+
 ## V2-12.5C1 — Aceite
 
 Desenvolvedor aprovou C1. Codex reportou 57 partidas isoladas, nove combinações Knight repetidas, ativo/tático venceram todas, passivo perdeu A/B; 70 essências descartadas no ativo, nove smokes aprovados. Evidência reportada, não reexecutada.
@@ -418,3 +491,47 @@ Desenvolvedor aprovou C1. Codex reportou 57 partidas isoladas, nove combinaçõe
 | knight_path_b | 3 | 30 | LEFT | kobold_archer | 5 |
 | knight_path_b | 3 | 35 | RIGHT | goblin_assassin | 5 |
 | knight_path_b | 3 | 40 | TOP | skeleton_warrior | 6 |
+
+### V2-12.5C2 — Validação técnica local
+
+A main foi sincronizada no commit `18bf23e` com as alterações locais da C1 preservadas. A cena principal do F5 abriu em janela a 1280 × 720. O roteiro acionou a seleção do mapa e verificou o recurso de produção carregado pela arena. Os smokes das amostras técnicas continuaram exercitando as fixtures antigas de 39/47/52.
+
+As três fases de produção executaram hordas de 25/35/45 s. As 63 entradas da matriz publicada corresponderam às admissões reais por horda, instante, setor, espécie e quantidade. Cada horda teve pulsos a cada 5 s. A distribuição observada foi 18/25/32 na First Stage, 21/30/39 no Path A e 24/35/46 no Path B. O maior atraso de admissão foi 0,150 s e não houve descartes. As duas repetições por fase e perfil reproduziram a trilha de ações e as métricas simuladas.
+
+Foram seis replays C1 e 12 partidas C2 com Knight sem melhorias permanentes, perfis ativo e tático da C1, seed 12501 e simulação a 60 ticks/s. Os seis replays reproduziram os contadores e ações do registro original da C1. Os dois countdowns totalizaram 8,03 s, com transições, e a espera bloqueada pela escolha somou 1,00 s em cada partida. O tempo jogável inclui essa espera. A média de vivos é ponderada pelos ticks de combate fora da espera bloqueada.
+
+#### C1 → C2
+
+| Fase | Perfil | Admitidos / baixas C2 | Pico | Média de vivos | Ativo (s) | Total jogável (s) | Torre HP | Resultado C2 |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| First Stage | Ativo | 75 / 75 | 17 → 11 | 6,85 → 5,98 | 54 → 105 | 63,05 → 122,27 | 100,0 → 92,3 | Vitória |
+| First Stage | Tático | 75 / 75 | 17 → 12 | 6,98 → 6,73 | 54 → 105 | 63,28 → 122,57 | 100,0 → 100,0 | Vitória |
+| Knight Path A | Ativo | 90 / 90 | 19 → 13 | 8,53 → 7,80 | 54 → 105 | 63,05 → 126,08 | 97,5 → 80,4 | Vitória |
+| Knight Path A | Tático | 90 / 90 | 20 → 14 | 8,57 → 8,44 | 54 → 105 | 66,40 → 121,60 | 100,0 → 97,7 | Vitória |
+| Knight Path B | Ativo | 105 / 105 | 21 → 13 | 8,44 → 7,87 | 54 → 105 | 64,02 → 122,77 | 100,0 → 86,6 | Vitória |
+| Knight Path B | Tático | 105 / 105 | 20 → 15 | 8,28 → 8,42 | 54 → 105 | 64,80 → 118,48 | 98,6 → 96,8 | Vitória |
+
+| Fase | Perfil | Vazio ativo (s) | Vazio em combate (s) | Limpeza (s) | Essência descartada | Cartas | Repos. |
+|---|---|---:|---:|---:|---:|---:|---:|
+| First Stage | Ativo | 1,98 → 0,02 | 4,78 → 0,02 | 0,02 → 8,23 | 19 → 55 | 3 → 3 | 0 → 0 |
+| First Stage | Tático | 0,05 → 0,02 | 3,47 → 0,02 | 0,25 → 8,53 | 19 → 55 | 3 → 3 | 6 → 13 |
+| Knight Path A | Ativo | 0,75 → 0,02 | 0,77 → 0,02 | 0,02 → 12,05 | 23 → 70 | 4 → 3 | 0 → 0 |
+| Knight Path A | Tático | 0,05 → 0,02 | 2,02 → 0,02 | 3,37 → 7,57 | 27 → 66 | 3 → 4 | 6 → 17 |
+| Knight Path B | Ativo | 0,05 → 0,02 | 5,25 → 0,02 | 0,98 → 8,73 | 28 → 81 | 4 → 4 | 0 → 0 |
+| Knight Path B | Tático | 0,05 → 0,02 | 3,72 → 0,02 | 1,77 → 4,45 | 28 → 81 | 4 → 4 | 8 → 18 |
+
+| Fase | Perfil | Energia inicial / gerada / gasta / final C2 | HP Knight / Necromancer / Lancer C2 | Relógio acelerado C2 (s) |
+|---|---|---:|---:|---:|
+| First Stage | Ativo | 1 / 5 / 3 / 3 | 25,0 / 25,0 / 35,0 | 2,49 |
+| First Stage | Tático | 1 / 5 / 3 / 3 | 25,0 / 25,0 / 35,0 | 2,88 |
+| Knight Path A | Ativo | 1 / 5 / 3 / 3 | 25,0 / 25,0 / 35,0 | 3,47 |
+| Knight Path A | Tático | 1 / 6 / 4 / 3 | 22,7 / 25,0 / 35,0 | 3,51 |
+| Knight Path B | Ativo | 1 / 6 / 4 / 3 | 15,1 / 25,0 / 35,0 | 3,63 |
+| Knight Path B | Tático | 1 / 6 / 4 / 3 | 6,3 / 25,0 / 35,0 | 3,75 |
+
+- **Ritmo e pressão.** No C2 restou só um tick sem inimigos por rodada focal. Os picos ficaram entre 11 e 15, ante 17 a 21 na C1. A média de vivos variou de 5,98 a 8,44 e caiu em cinco das seis combinações. A pressão ficou mais contínua e o tempo total aumentou de cerca de 63–66 s para 118–126 s.
+- **Dificuldade e reposicionamento.** Todos os roteiros focais venceram. A torre terminou com mais HP no tático nas três fases, com maior diferença no Path A, de 80,4 para 97,7 HP. Nesse caminho o tático também usou uma carta a mais. No Path B o tático preservou a torre, mas o Knight terminou com 6,3 HP, ante 15,1 no ativo. O piloto passivo adicional da First Stage perdeu pela queda da torre na limpeza, com 67 baixas em 75 admissões.
+- **Cartas e energia.** A trilha registrou Knight Card 1 e os recrutamentos do Necromancer e Lancer em todas as partidas C2. Knight Card 2 entrou no Path A tático e nos dois perfis do Path B. Todas terminaram com 3 de energia e 0 de essência residual. O descarte subiu para 55–81 essências, ante 19–28 na C1.
+- **Varkhan.** O recurso baseline de Path B é idêntico ao recurso de produção anterior. O teste integrado confirmou 52 admissões, dois intervalos, zero descartes, entrada do chefe e vitória com recompensa única.
+
+Importação e nove smokes aprovados. Reprodução focal com `python tools/gameplay_baseline.py --candidate caminho-do-relatorio.json`, com perfis descartáveis e limite de 30 s por processo. Os contadores de baixas, HP, energia, essência e ações foram reconciliados. Avaliação manual pelo F5 pendente. V2-12.5C3 aguarda autorização.

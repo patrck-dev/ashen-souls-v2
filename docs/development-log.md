@@ -1,5 +1,8 @@
 # Registro de desenvolvimento — Ashen Souls V2
 
+**Aceite visual — 19/12/2026:** [Field Skills Lab](https://codex-game-studio.vercel.app/ashen-souls/field-skills/) aprovado pelo desenvolvedor. [Catálogo técnico consolidado](https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/thematic-card-field-skills.md) substitui propostas anteriores de conteúdo visual. 70 cartas atuais; cinco por classe não é exigência futura. Balanceamento, IDs/desbloqueios, integração e testes Godot pendentes; nenhum avanço operacional ou migração autorizado por este aceite.
+
+
 ## Retomada na V2-12
 
 O desenvolvedor aprovou a V2-11 no escopo revisado de Varkhan e Ember Crown. A base local `main`, `origin/main` e a `main` do GitHub coincidem em `5824359`. O próximo gate é o aceite do planejamento da V2-12.1.

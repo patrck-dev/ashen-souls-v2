@@ -29,6 +29,8 @@ var refined_visual := false
 var map_zoom := 1.0
 var map_offset := Vector2.ZERO
 var map_dragging := false
+var _map_left_click_pending := false
+var _map_press_position := Vector2.ZERO
 var completed: Dictionary = {}
 var visible_nodes: Dictionary = {}
 var permanent_max_energy := 3
@@ -211,6 +213,14 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT or event.button_index == MOUSE_BUTTON_MIDDLE:
+			if event.button_index == MOUSE_BUTTON_LEFT:
+				if event.pressed:
+					_map_left_click_pending = true
+					_map_press_position = event.position
+				else:
+					if _map_left_click_pending and event.position.distance_to(_map_press_position) <= 6.0 and selected_index >= 0:
+						clear_selection()
+					_map_left_click_pending = false
 			map_dragging = event.pressed
 			accept_event()
 		elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
@@ -219,7 +229,10 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and map_dragging:
 		if not (event.button_mask & (MOUSE_BUTTON_MASK_LEFT | MOUSE_BUTTON_MASK_MIDDLE)):
 			map_dragging = false
+			_map_left_click_pending = false
 			return
+		if _map_left_click_pending and event.position.distance_to(_map_press_position) > 6.0:
+			_map_left_click_pending = false
 		map_offset += event.relative
 		_clamp_map_offset()
 		_layout_nodes()

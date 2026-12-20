@@ -551,3 +551,7 @@ Herói ocioso sem alvo local busca ameaça próxima à torre fora do raio normal
 ## Feedback de interação dos heróis
 
 IA defensiva e contorno aprovados manualmente pelo desenvolvedor. Hover de heróis reposicionáveis com cursor de mão e anel dourado nos pés; feedback removido ao sair, finalizar ou escolher cartas. Corrigidos warnings de declaração local em lightweight_enemy_group e ternário int/float em vertical_slice. Validação visual F5 pendente.
+
+## Refinamento de interação — arraste intencional
+
+Hover aprovado manualmente. Reposicionamento por mouse exige pressão mínima de 300 ms e deslocamento de 8 unidades de viewport entre pressionar e soltar. Cliques e microdeslocamentos não chamam reposition nem iniciam recovery. Cancelamento quando interação indisponível ou botão solto fora do fluxo. Validação manual F5 pendente.

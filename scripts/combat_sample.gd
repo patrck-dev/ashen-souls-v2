@@ -10,7 +10,11 @@ var bestiary_hero_attack_bonus := 0.0
 var global_tower_hp_multiplier := 1.0
 var global_tower_attack_multiplier := 1.0
 var _tower_health: CombatHealth
+const HeroDragHoldMs := 300
+const HeroDragMinPixels := 8.0
 var _dragging_hero: BattleHero
+var _hero_press_ms: int
+var _hero_press_screen: Vector2
 var _hovered_hero: BattleHero
 var _hero_cursor_active := false
 var _area: HeroActionArea
@@ -145,6 +149,8 @@ func _hero_hover_allowed() -> bool:
 
 
 func _process(_delta: float) -> void:
+	if not _hero_hover_allowed() or not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		_dragging_hero = null
 	var hovered: BattleHero
 	if _hero_hover_allowed() and get_viewport().gui_get_hovered_control() == null:
 		hovered = _dragging_hero if is_instance_valid(_dragging_hero) else _hero_at(get_global_mouse_position())
@@ -170,9 +176,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var point := get_global_mouse_position()
 	if event.pressed:
-		_dragging_hero = _hero_at(point)
-	elif is_instance_valid(_dragging_hero):
-		_dragging_hero.reposition(point)
+		_dragging_hero = _hero_at(point) if _hero_hover_allowed() else null
+		_hero_press_ms = Time.get_ticks_msec()
+		_hero_press_screen = event.position
+	else:
+		if is_instance_valid(_dragging_hero) and _hero_hover_allowed() \
+				and Time.get_ticks_msec() - _hero_press_ms >= HeroDragHoldMs \
+				and event.position.distance_squared_to(_hero_press_screen) >= HeroDragMinPixels * HeroDragMinPixels:
+			_dragging_hero.reposition(point)
 		_dragging_hero = null
 
 

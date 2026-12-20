@@ -216,3 +216,17 @@ R07.2 aceita pelo desenvolvedor. Baseline estrutural: 0c84ec0dd0e4770f0663b7163c
 
 ## Retomada funcional — V2-12.5
 Decisão do desenvolvedor: R07.3 aceita, ciclo estrutural pré-batalha encerrado. Refinamento artístico V01–V11 adiado (proposta, não iniciado). Retomar desenvolvimento funcional no ponto V2-12.4B → V2-12.5. Antes de implementar, conferir estado real do catálogo e bônus Bestiary e pendências de validação, planejar hordas exclusivamente nas fases iniciais existentes e submeter escopo ao desenvolvedor. Preservar Varkhan como único chefe jogável, demais chefes demonstrativos, Ultimates adiadas para análise individual. Não expandir mundo ou fases antes de consolidar gameplay, ritmo, economia e balanceamento da região inicial. Aceites visuais não equivalem a validação quantitativa. Nenhum runtime alterado nesta decisão.
+
+
+## V2-12.5B — Composição das hordas (proposta, aguardando aceite)
+
+Gate anterior: V2-12.4B e V2-12.5A encerradas por aceite manual explícito do desenvolvedor após relatório técnico do Codex (8 smokes, 30 espécies, 30 compras Hero Mastery, perfis isolados). Evidências reportadas, não reexecutadas nesta sessão.
+
+Escopo: somente first_stage, knight_path_a e knight_path_b, preservando três hordas, dois intervalos, duração ativa inicial de 16/18/20 s e Varkhan como único chefe jogável. Baseline por horda: first_stage 9/13/17 (39); path_a 11/16/20 (47); path_b 12/17/23 (52). WaveEntry atualmente configura tempo, setor e quantidade, sem espécie explícita.
+
+Proposta de implementação:
+1. Conferir seleção atual de espécies e pipeline de spawn; adicionar referência de espécie por entrada apenas se necessária, com fallback legado e validação de IDs no catálogo. Manter diretor único, pool leve e agendamento determinístico.
+2. Configurar primeira fase como introdução: melee simples, depois ranged e por fim combinação dos dois com pressão multissetorial. Rotas A/B devem ter identidades distintas: A pressão frontal sustentada; B pressão lateral e ranged, sem exigir classe específica. Selecionar espécies existentes por atributos e comportamento reais, não pelo nome. Não obrigar uso das 30 espécies.
+3. Preservar inicialmente totais 39/47/52 e tempos; redistribuir grupos em pulsos menores quando necessário. Não alterar atributos, economia, energia, recompensas ou cartas nesta etapa. Qualquer aumento de população ou duração exige justificativa e aceite antes de aplicar; balanceamento quantitativo fica em 12.5C.
+4. Documentar matriz fase/horda/tempo/setor/espécie/quantidade e totais, com comparação ao baseline. Testar IDs válidos, determinismo, admissões por espécie e setor, ausência de perdas silenciosas, dois intervalos e transição final/Varkhan. Registrar accepted/skipped e pico simultâneo; perfil isolado, testes focais até 30 s quando aplicável. F5 para aceite manual. Não certificar 500 inimigos/60 FPS sem benchmark específico.
+5. Não iniciar 12.5C antes do aceite. Sem novas fases, chefes, ultimates, arte, migração ou novos sistemas de combate.

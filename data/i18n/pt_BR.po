@@ -1112,3 +1112,9 @@ msgstr "Selecione %s para evoluir"
 
 msgid "CARD_AIM_CANCEL"
 msgstr "ESC — Cancelar"
+
+msgid "UI_HEADER_SOULS"
+msgstr "Almas de Heróis (total das classes)"
+
+msgid "UI_HEADER_ASHES"
+msgstr "Cinzas"

@@ -9,12 +9,14 @@ script = ExtResource("3")
 at_seconds = 0.0
 sector = 0
 count = 5
+species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Entry01"]
 script = ExtResource("3")
 at_seconds = 6.0
 sector = 1
 count = 4
+species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Wave0"]
 script = ExtResource("2")
@@ -26,18 +28,21 @@ script = ExtResource("3")
 at_seconds = 0.0
 sector = 2
 count = 5
+species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Entry11"]
 script = ExtResource("3")
 at_seconds = 6.0
 sector = 0
 count = 4
+species_id = &"goblin_archer"
 
 [sub_resource type="Resource" id="Entry12"]
 script = ExtResource("3")
 at_seconds = 6.0
 sector = 1
 count = 4
+species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Wave1"]
 script = ExtResource("2")
@@ -49,18 +54,21 @@ script = ExtResource("3")
 at_seconds = 0.0
 sector = 1
 count = 5
+species_id = &"skeleton_warrior"
 
 [sub_resource type="Resource" id="Entry21"]
 script = ExtResource("3")
 at_seconds = 0.0
 sector = 2
 count = 5
+species_id = &"goblin_archer"
 
 [sub_resource type="Resource" id="Entry22"]
 script = ExtResource("3")
 at_seconds = 7.0
 sector = 0
 count = 7
+species_id = &"goblin_warrior"
 
 [sub_resource type="Resource" id="Wave2"]
 script = ExtResource("2")

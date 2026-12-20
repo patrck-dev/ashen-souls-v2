@@ -290,3 +290,34 @@ Decisão do desenvolvedor: R07.3 aceita, ciclo estrutural pré-batalha encerrado
 ## Aceite V2-12.4B / V2-12.5A
 
 Desenvolvedor aprovou validação manual F5. Codex reportou oito smokes aprovados, 30 espécies, 30 compras persistidas nas seis categorias, Bestiary 100/350/850, idempotência, 39 admissões na fase inicial e 52 na rota Varkhan, dois intervalos, vitória/derrota e recompensa única. Perfis descartáveis e saves reais preservados. Evidências reportadas pelo Codex; não reexecutadas nesta sessão. Encerradas V2-12.4B e V2-12.5A. Planejamento V2-12.5B registrado no development-plan.md; implementação aguarda autorização. Nenhum runtime alterado nesta rodada.
+
+## V2-12.5B — Composição implementada, validação pendente
+
+Entradas com species_id explícito, fallback legado, aviso de admissões perdidas. Mantidos tempos, setores, totais 39/47/52 e atributos. Smoke ampliado para espécie real na primeira fase e determinismo incluindo ID. Nenhum teste Godot executado nesta sessão. Validar três rotas, accepted/skipped, pico simultâneo, intervalos, cartas e Varkhan em perfil isolado antes do aceite. Sem avanço 12.5C.
+
+| Fase | Horda | Segundo | Setor | Espécie | Quantidade |
+|---|---:|---:|---|---|---:|
+| first_stage | 1 | 0.0 | TOP | goblin_warrior | 5 |
+| first_stage | 1 | 6.0 | LEFT | goblin_warrior | 4 |
+| first_stage | 2 | 0.0 | RIGHT | goblin_warrior | 5 |
+| first_stage | 2 | 6.0 | TOP | goblin_archer | 4 |
+| first_stage | 2 | 6.0 | LEFT | goblin_warrior | 4 |
+| first_stage | 3 | 0.0 | LEFT | skeleton_warrior | 5 |
+| first_stage | 3 | 0.0 | RIGHT | goblin_archer | 5 |
+| first_stage | 3 | 7.0 | TOP | goblin_warrior | 7 |
+| knight_path_a | 1 | 0.0 | TOP | skeleton_warrior | 6 |
+| knight_path_a | 1 | 6.0 | LEFT | goblin_warrior | 5 |
+| knight_path_a | 2 | 0.0 | RIGHT | skeleton_warrior | 6 |
+| knight_path_a | 2 | 6.0 | TOP | spiked_toad | 5 |
+| knight_path_a | 2 | 6.0 | LEFT | goblin_warrior | 5 |
+| knight_path_a | 3 | 0.0 | LEFT | skeleton_warrior | 6 |
+| knight_path_a | 3 | 0.0 | RIGHT | goblin_archer | 6 |
+| knight_path_a | 3 | 7.0 | TOP | spiked_toad | 8 |
+| knight_path_b | 1 | 0.0 | TOP | goblin_warrior | 7 |
+| knight_path_b | 1 | 6.0 | LEFT | werewolf | 5 |
+| knight_path_b | 2 | 0.0 | RIGHT | goblin_assassin | 7 |
+| knight_path_b | 2 | 6.0 | TOP | goblin_archer | 5 |
+| knight_path_b | 2 | 6.0 | LEFT | werewolf | 5 |
+| knight_path_b | 3 | 0.0 | LEFT | kobold_archer | 7 |
+| knight_path_b | 3 | 0.0 | RIGHT | goblin_assassin | 7 |
+| knight_path_b | 3 | 7.0 | TOP | skeleton_warrior | 9 |

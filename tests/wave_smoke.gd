@@ -8,6 +8,7 @@ const PathB := preload("res://data/stages/knight_path_b.tres")
 var _failures: int
 var _origins: Array[Vector2] = []
 var _wins: int
+var _species_counts: Dictionary = {}
 var _intervals: int
 var _capture := false
 var _interval_heal: float
@@ -61,6 +62,7 @@ func _ready() -> void:
 			break
 	_check(_intervals == 2 and tested_intervals.size() == 2, "three waves and two intermissions")
 	_check(director.accepted == 39 and director.skipped == 0, "all configured enemies admitted")
+	_check(_species_counts == {"goblin_warrior": 25, "goblin_archer": 9, "skeleton_warrior": 5}, "live first-stage species counts")
 	var side_spawns := 0
 	var top_spawns := 0
 	var field := arena.get_viewport_rect().size
@@ -97,12 +99,12 @@ func _save_capture() -> void:
 	_check(screenshot.save_png(OS.get_environment("TEMP").path_join("ashen-waves.png")) == OK, "capture saved")
 
 
-func _simulate(stage: StageDefinition) -> Array[Vector3i]:
+func _simulate(stage: StageDefinition) -> Array[String]:
 	var director := WaveDirector.new(stage)
-	var entries: Array[Vector3i] = []
+	var entries: Array[String] = []
 	var current_tick := PackedInt32Array([0])
 	var record := func(sector: WaveEntry.Sector, sequence: int) -> bool:
-		entries.append(Vector3i(current_tick[0], sector, sequence))
+		entries.append("%d:%d:%d:%s" % [current_tick[0], sector, sequence, director.spawn_species_id])
 		return true
 	for tick in 6000:
 		current_tick[0] = tick
@@ -112,6 +114,8 @@ func _simulate(stage: StageDefinition) -> Array[Vector3i]:
 
 func _on_admitted(enemy: Enemy) -> void:
 	_origins.append(enemy.global_position)
+	var id := String(enemy.species.id)
+	_species_counts[id] = int(_species_counts.get(id, 0))
 
 
 func _check(condition: bool, label: String) -> void:

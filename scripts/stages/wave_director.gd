@@ -14,6 +14,8 @@ var interval_left: float
 var intermission_can_end := true
 var accepted: int
 var skipped: int
+## Species of the current synchronous spawn request.
+var spawn_species_id: StringName
 var _remaining: PackedInt32Array
 var _retry_left: float
 
@@ -36,6 +38,7 @@ func advance(delta: float, number_alive: int, spawn_enemy: Callable) -> void:
 						continue
 					var attempted := _remaining[index]
 					for attempt in attempted:
+						spawn_species_id = entry.species_id
 						if spawn_enemy.call(entry.sector, accepted):
 							_remaining[index] -= 1
 							accepted += 1
@@ -45,6 +48,8 @@ func advance(delta: float, number_alive: int, spawn_enemy: Callable) -> void:
 			if elapsed + 0.000001 >= wave.duration:
 				for remaining in _remaining:
 					skipped += remaining
+					if remaining > 0:
+						push_warning("Wave %d: %d scheduled enemies not admitted" % [wave_index + 1, remaining])
 				if wave_index + 1 == stage.waves.size():
 					_change_phase(Phase.CLEANUP)
 				else:

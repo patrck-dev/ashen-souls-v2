@@ -2,6 +2,8 @@
 
 [ext_resource type="Theme" path="res://resources/ui/ashen_theme.tres" id="1"]
 
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/logo-ashensouls.png" id="2_logo"]
+
 [sub_resource type="StyleBoxEmpty" id="ContentNoFrame"]
 
 [node name="AppShell" type="ColorRect" unique_id=2059612004]
@@ -33,6 +35,20 @@ theme_override_constants/separation = 8
 [node name="Header" type="HBoxContainer" parent="Margins/Layout"]
 layout_mode = 2
 theme_override_constants/separation = 12
+
+[node name="Logo" type="TextureRect" parent="Margins/Layout/Header"]
+custom_minimum_size = Vector2(112, 44)
+layout_mode = 2
+mouse_filter = 2
+texture_filter = 2
+texture = ExtResource("2_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LogoSpacing" type="Control" parent="Margins/Layout/Header"]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+mouse_filter = 2
 
 [node name="Navigation" type="HBoxContainer" parent="Margins/Layout/Header" unique_id=398432775]
 unique_name_in_owner = true

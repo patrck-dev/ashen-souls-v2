@@ -30,6 +30,7 @@ var _result: Dictionary
 var _back_action: Callable
 var _footer: HBoxContainer
 var _page_transition: Tween
+var _shell_tab := -1
 
 func _ready() -> void:
 	_load_menu_settings()
@@ -147,11 +148,12 @@ func _show_map() -> void:
 		_content.add_child(legend)
 	else:
 		legend.free()
-	_button("LAB_TITLE", _show_hero_lab)
+
 
 
 func _map_shell(active_tab: int = 0) -> void:
-	_back_action = _show_main_menu
+	_shell_tab = active_tab
+	_back_action = _show_settings
 	if is_instance_valid(_screen):
 		_screen.queue_free()
 	_screen = CanvasLayer.new()
@@ -161,7 +163,7 @@ func _map_shell(active_tab: int = 0) -> void:
 	_screen.add_child(shell)
 	_apply_shell_background(shell, active_tab)
 	_content = shell.get_node("%Content") as VBoxContainer
-	_footer = shell.get_node("%Footer") as HBoxContainer
+	_footer = null
 	var nav := shell.get_node("%Navigation") as HBoxContainer
 	var actions: Array[Callable] = [_show_map, _show_collection, _show_heroes, _show_global, _show_bestiary, _show_relics]
 	var group := ButtonGroup.new()
@@ -174,11 +176,39 @@ func _map_shell(active_tab: int = 0) -> void:
 			tab.pressed.connect(func() -> void: tab.set_pressed_no_signal(true))
 		else:
 			tab.pressed.connect(actions[i])
-	var menu := Button.new()
-	menu.text = tr("UI_BACK_MENU")
-	menu.custom_minimum_size.y = 36
-	menu.pressed.connect(_show_main_menu)
-	_footer.add_child(menu)
+	var header := nav.get_parent() as HBoxContainer
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(spacer)
+	var souls := Label.new()
+	var ashes := Label.new()
+	souls.tooltip_text = tr("UI_HEADER_SOULS")
+	ashes.tooltip_text = tr("UI_HEADER_ASHES")
+	souls.mouse_filter = Control.MOUSE_FILTER_STOP
+	ashes.mouse_filter = Control.MOUSE_FILTER_STOP
+	header.add_child(souls)
+	header.add_child(ashes)
+	var refresh := func() -> void:
+		var total := 0
+		for balance in MasteryStore.snapshot()["balances"].values():
+			total += int(balance)
+		souls.text = "◆ " + str(total)
+		ashes.text = "▲ " + str(GlobalStore.snapshot()["balance"])
+	refresh.call()
+	var timer := Timer.new()
+	timer.wait_time = 0.5
+	timer.autostart = true
+	header.add_child(timer)
+	timer.timeout.connect(refresh)
+	var settings := Button.new()
+	settings.text = "⚙"
+	settings.tooltip_text = tr("UI_MENU_SETTINGS")
+	settings.custom_minimum_size = Vector2(44, 44)
+	settings.add_theme_font_size_override("font_size", 24)
+	settings.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	header.add_child(settings)
+	settings.pressed.connect(_show_settings)
+
 
 func _apply_shell_background(shell: Control, active_tab: int) -> void:
 	var backgrounds: Dictionary = {
@@ -213,21 +243,18 @@ func _apply_shell_background(shell: Control, active_tab: int) -> void:
 	content_shade.show_behind_parent = true
 	panel.add_child(content_shade, false, Node.INTERNAL_MODE_FRONT)
 	content_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var original := panel.get_theme_stylebox("panel")
-	var translucent := original.duplicate() as StyleBox
-	if translucent is StyleBoxTexture:
-		translucent.modulate_color = Color(1, 1, 1, 0.38)
-	panel.add_theme_stylebox_override("panel", translucent)
+
 
 func _show_hero_lab() -> void:
-	var return_focus: Control = _footer.get_child(0)
+	var return_focus := get_viewport().gui_get_focus_owner()
 	_screen.hide()
 	var lab := LabScene.instantiate()
 	lab.classes = HeroChoices
 	lab.exit_requested.connect(func() -> void:
 		lab.queue_free()
 		_screen.show()
-		return_focus.grab_focus.call_deferred())
+		if is_instance_valid(return_focus):
+			return_focus.grab_focus.call_deferred())
 	add_child(lab)
 
 func _show_collection() -> void:
@@ -241,7 +268,7 @@ func _show_collection() -> void:
 	view.new_cards = _new_cards
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(view)
-	_back_action = _show_map
+	_back_action = _show_settings if refined else _show_map
 
 func _show_heroes() -> void:
 	var refined := not OS.get_cmdline_user_args().has("--legacy-ui")
@@ -253,7 +280,7 @@ func _show_heroes() -> void:
 	view.refined_visual = refined
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(view)
-	_back_action = _show_map
+	_back_action = _show_settings if refined else _show_map
 
 func _show_global() -> void:
 	var refined := not OS.get_cmdline_user_args().has("--legacy-ui")
@@ -265,7 +292,7 @@ func _show_global() -> void:
 	view.refined_visual = refined
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(view)
-	_back_action = _show_map
+	_back_action = _show_settings if refined else _show_map
 
 func _show_bestiary() -> void:
 	var refined := not OS.get_cmdline_user_args().has("--legacy-ui")
@@ -277,7 +304,7 @@ func _show_bestiary() -> void:
 	view.refined_visual = refined
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(view)
-	_back_action = _show_map
+	_back_action = _show_settings if refined else _show_map
 
 func _show_relics() -> void:
 	if not OS.get_cmdline_user_args().has("--legacy-ui"):
@@ -505,6 +532,7 @@ func _show_refined_preparation() -> void:
 			focus_modes[node] = node.focus_mode
 			node.focus_mode = Control.FOCUS_NONE
 	var overlay := ColorRect.new()
+	overlay.name = "SettingsOverlay"
 	overlay.color = Color(0, 0, 0, 0.72)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shell.add_child(overlay)
@@ -956,6 +984,9 @@ func _load_menu_settings() -> void:
 	AudioServer.set_bus_mute(0, float(config.get_value("audio", "volume", 1.0)) <= 0.0)
 
 func _show_settings() -> void:
+	if _screen.has_node("SettingsOverlay"):
+		return
+	var from_shell := _screen.get_child_count() > 0 and _screen.get_child(0).name == &"AppShell"
 	var overlay := ColorRect.new()
 	overlay.color = Color(0, 0, 0, 0.72)
 	var previous_focus := get_viewport().gui_get_focus_owner()
@@ -1029,6 +1060,13 @@ func _show_settings() -> void:
 		if is_instance_valid(previous_focus):
 			previous_focus.grab_focus()
 	_back_action = dismiss
+	if OS.is_debug_build():
+		var lab_button := Button.new()
+		lab_button.text = tr("LAB_TITLE")
+		body.add_child(lab_button)
+		lab_button.pressed.connect(func() -> void:
+			dismiss.call()
+			_show_hero_lab())
 	cancel.pressed.connect(dismiss)
 	apply.pressed.connect(func() -> void:
 		var config := ConfigFile.new()
@@ -1040,4 +1078,8 @@ func _show_settings() -> void:
 			status.text = tr("UI_SETTINGS_ERROR")
 			return
 		_load_menu_settings()
-		_show_main_menu())
+		if from_shell:
+			var tabs: Array[Callable] = [_show_map, _show_collection, _show_heroes, _show_global, _show_bestiary, _show_relics]
+			tabs[_shell_tab].call()
+		else:
+			_show_main_menu())

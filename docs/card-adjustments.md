@@ -10,7 +10,7 @@ Registrar apenas alterações solicitadas, preservando os detalhes e valores inf
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Acid Rain | — | — | Sem registro |
+| I | Acid Rain | Aumentar de 3 para 8 gotas (adicionar 5), distribuídas uniformemente por toda a região circular de dano. Efeito atual percebido como curto; preservar a área aprovada. | Sem alteração solicitada no dano, alcance ou duração mecânica. | Pendente |
 | II | Toxic Cloud | — | — | Sem registro |
 | III | Combat Elixir | — | — | Sem registro |
 | IV | Chain Reaction | — | — | Sem registro |

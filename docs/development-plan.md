@@ -1,5 +1,8 @@
 # Ashen Souls V2 — Plano de Desenvolvimento
 
+**Aceite visual — 19/12/2026:** [Field Skills Lab](https://codex-game-studio.vercel.app/ashen-souls/field-skills/) aprovado pelo desenvolvedor. [Catálogo técnico consolidado](https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/thematic-card-field-skills.md) substitui propostas anteriores de conteúdo visual. 70 cartas atuais; cinco por classe não é exigência futura. Balanceamento, IDs/desbloqueios, integração e testes Godot pendentes; nenhum avanço operacional ou migração autorizado por este aceite.
+
+
 **Hub documental V2:** https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/V2 — [GDD](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/gdd.html), [Design técnico](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/V2/design.md), [Telas](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/screens.html) e [Guided Experience](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/guided-experience.html). Este plano é a fonte operacional exclusiva no repositório V2; a documentação central mantém as referências de design, sem duplicar o plano.
 
 **Status atual:** R07 encerrada por aceite; retomada funcional V2-12.4B → V2-12.5 autorizada para planejamento.

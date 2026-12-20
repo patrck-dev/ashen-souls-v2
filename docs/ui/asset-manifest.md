@@ -31,3 +31,7 @@ R02.1: tooltip do Theme passa a utilizar SVG próprio com preenchimento opaco #1
 
 ## R07.3 — Consolidação
 R07.2 aceita pelo desenvolvedor. Baseline estrutural: 0c84ec0dd0e4770f0663b7163c1c35b2f8f34dfa. R01–R06 e R07.1–R07.2 aprovadas; R07.3 consolidação documental publicada, aguardando aceite final. Não equivale a certificação runtime integrada. Próximo ciclo proposto, sujeito a autorização: refinamento artístico tela por tela, começando pelo Main Menu como referência de identidade; consultar screens.html e manifesto antes de escolher assets, preservar layout, navegação, regras e saves. Pendências funcionais permanecem no backlog; não antecipar expansão de fases ou Ultimates.
+
+## Ativação dos backgrounds — 2026-12-20
+
+Implementados no shell refinado da V2 (commit `5a8937cad6ba0cf25cb768b6b1b8fe7d5165ef8c`): Heroes, Global Mastery, Bestiary e Relics. PNGs originais reutilizados, cover proporcional, filtro linear, overlay escuro de 48% e painel principal com modulação alpha de 38%. World Map, Collection e UI legada preservados. Validação no editor e aceite visual pendentes; nenhuma alteração de gameplay ou persistência.

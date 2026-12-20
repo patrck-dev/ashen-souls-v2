@@ -1088,3 +1088,6 @@ msgstr "The Final Onslaught"
 
 msgid "HORDE_CLEARED"
 msgstr "Horde Cleared"
+
+msgid "HUD_ENERGY"
+msgstr "ENERGY"

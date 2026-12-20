@@ -20,9 +20,14 @@ const Style: SoulCardStyle = preload("res://data/ui/soul_card_style.tres")
 @onready var drop: DropSurface = $DropSurface
 
 var _motion: Tween
+var _energy_count := 0
+var _energy_capacity := 0
+@onready var _energy_pips: Control = $Energy/Stack/Pips
 
 
 func _ready() -> void:
+	_energy_pips.draw.connect(_draw_energy_pips)
+	_energy_pips.resized.connect(_energy_pips.queue_redraw)
 	back.pressed.connect(func() -> void: selection_back.emit())
 	drop.find_card_at = _find_card_at
 	choice_row.add_theme_constant_override("separation", int(Style.spacing))
@@ -37,7 +42,11 @@ func _find_card_at(point: Vector2) -> Dictionary:
 
 
 func refresh(state: CardState, allow_cards: bool) -> void:
-	energy_label.text = tr("CARD_ENERGY") % [state.energy, state.config.energy_limit]
+	energy_label.text = tr("HUD_ENERGY")
+	if _energy_count != state.energy or _energy_capacity != state.config.energy_limit:
+		_energy_count = state.energy
+		_energy_capacity = state.config.energy_limit
+		_energy_pips.queue_redraw()
 	if state.first_card_free:
 		energy_label.text += "\n" + tr("RELIC_FREE_READY")
 	essence_bar.max_value = state.config.essence_per_energy
@@ -54,6 +63,15 @@ func refresh(state: CardState, allow_cards: bool) -> void:
 		button.drag_enabled = allow_cards and state.can_pay(slot, card)
 		button.disabled = not button.drag_enabled
 		button.modulate.a = 1.0 if button.drag_enabled else 0.68
+
+
+func _draw_energy_pips() -> void:
+	var spacing := minf(18.0, _energy_pips.size.x / maxi(1, _energy_capacity))
+	var radius := minf(6.0, spacing * 0.36)
+	for index in _energy_capacity:
+		var center := Vector2(_energy_pips.size.x - (float(_energy_capacity - index) - 0.5) * spacing, 8.0)
+		_energy_pips.draw_circle(center, radius, Color("#348cde") if index < _energy_count else Color("#172b40"))
+		_energy_pips.draw_arc(center, radius, 0.0, TAU, 24, Color("#78baff"), 1.0, true)
 
 
 func offer(choices: Array[BattleCard]) -> void:

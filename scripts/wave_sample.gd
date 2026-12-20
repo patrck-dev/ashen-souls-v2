@@ -126,8 +126,8 @@ func _admit_enemy(sector: WaveEntry.Sector, sequence: int) -> bool:
 	if species == null:
 		return false
 	var size := get_viewport_rect().size
-	var start := Vector2(32.0, 96.0)
-	var end := size - Vector2(32.0, 32.0)
+	var start := Vector2.ZERO
+	var end := size
 	for attempt in 4:
 		var lane := _lane_cursors[sector] % LaneCount
 		_lane_cursors[sector] += 1
@@ -152,7 +152,7 @@ func _route(sector: WaveEntry.Sector, fraction: float, field: Rect2) -> PackedVe
 			point = Vector2(field.position.x if left else field.end.x,
 				lerpf(field.position.y + 75.0, field.position.y + field.size.y * 0.70, fraction))
 			inward = Vector2.RIGHT if left else Vector2.LEFT
-	return PackedVector2Array([point, point + inward * Deflection])
+	return PackedVector2Array([point - inward * 64.0, point + inward * Deflection])
 
 
 func _sync_phase() -> void:

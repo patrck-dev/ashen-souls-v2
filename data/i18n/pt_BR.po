@@ -1088,3 +1088,6 @@ msgstr "A Ofensiva Final"
 
 msgid "HORDE_CLEARED"
 msgstr "Horda Eliminada"
+
+msgid "HUD_ENERGY"
+msgstr "ENERGIA"

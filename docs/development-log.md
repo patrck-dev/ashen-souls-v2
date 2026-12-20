@@ -559,3 +559,7 @@ Hover aprovado manualmente. Reposicionamento por mouse exige pressão mínima de
 ## Prévia de reposicionamento
 
 Pressão mínima reduzida a 100 ms, sem distância mínima. Sprite espectral reutiliza textura/frame do herói, acompanha mouse com marcador de destino dourado ou vermelho para posição inválida. Herói real continua combatendo até soltura válida. Validação manual pendente.
+
+## HUD de combate — simplificação
+
+Hover/arraste aprovados; destino válido verde, inválido vermelho. HUD superior de debug e roster ocultos, HP da torre em barra local, hordas no topo, energia em círculos azuis dinâmicos com título localizado (essência interna preservada). Campo visual integral, limites de reposicionamento derivados do viewport com margem 12, spawns 64 unidades fora da borda. Sem alteração de economia ou atributos. F5 pendente.

@@ -1,6 +1,8 @@
 extends "res://scripts/foundation.gd"
 
-const BattleBounds := Rect2(100, 120, 1080, 550)
+var BattleBounds: Rect2:
+	get:
+		return get_viewport_rect().grow(-12.0)
 const Skeleton: HeroConfig = preload("res://data/summons/necro_skeleton.tres")
 
 var protagonist: HeroConfig = Knight
@@ -10,6 +12,7 @@ var bestiary_hero_attack_bonus := 0.0
 var global_tower_hp_multiplier := 1.0
 var global_tower_attack_multiplier := 1.0
 var _tower_health: CombatHealth
+var _tower_hp_bar: ProgressBar
 const HeroDragHoldMs := 100
 var _dragging_hero: BattleHero
 var _hero_press_ms: int
@@ -24,7 +27,7 @@ var _tower_cooldown: float
 
 func _ready() -> void:
 	super()
-	$HUD/Panel/Row/Title.text = "COMBAT_TITLE"
+	$HUD/Panel.hide()
 	spawn_button.text = "COMBAT_RESTART"
 	spawn_button.pressed.disconnect(spawn_group)
 	spawn_button.pressed.connect(_restart)
@@ -38,6 +41,21 @@ func _ready() -> void:
 	tower.add_child(_tower_health)
 	_tower_health.depleted.connect(_tower_died)
 	_tower_health.changed.connect(_hero_health_changed)
+	_tower_hp_bar = ProgressBar.new()
+	_tower_hp_bar.position = Vector2(-42, 20)
+	_tower_hp_bar.size = Vector2(84, 6)
+	_tower_hp_bar.show_percentage = false
+	_tower_hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tower_hp_bar.max_value = _tower_health.maximum
+	_tower_hp_bar.value = _tower_health.current
+	_tower_hp_bar.z_index = 5
+	var background := StyleBoxFlat.new()
+	background.bg_color = Color("#241b1b")
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color("#b94b49")
+	_tower_hp_bar.add_theme_stylebox_override("background", background)
+	_tower_hp_bar.add_theme_stylebox_override("fill", fill)
+	tower.add_child(_tower_hp_bar)
 	_tower_target.receiver = _tower_health
 	_tower_target.invulnerable = false
 	_update_hud()
@@ -240,6 +258,9 @@ func _tower_attack() -> void:
 
 
 func _hero_health_changed(_current: float, _maximum: float) -> void:
+	if is_instance_valid(_tower_hp_bar):
+		_tower_hp_bar.max_value = _tower_health.maximum
+		_tower_hp_bar.value = _tower_health.current
 	_update_hud()
 
 
@@ -275,7 +296,7 @@ func _restart() -> void:
 func _draw() -> void:
 	if is_instance_valid(_hero_drag_ghost) and _hero_drag_ghost.visible:
 		var point := to_local(get_global_mouse_position())
-		var tint := Color(0.94, 0.79, 0.48, 0.95) if _hero_drag_ghost.modulate.g > 0.9 else Color(1.0, 0.3, 0.3, 0.9)
+		var tint := Color(0.35, 0.95, 0.48, 0.95) if _hero_drag_ghost.modulate.g > 0.9 else Color(1.0, 0.3, 0.3, 0.9)
 		var points := PackedVector2Array()
 		for index in range(33):
 			var angle := TAU * index / 32.0

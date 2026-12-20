@@ -11,7 +11,7 @@ stage = ExtResource("3")
 [node name="WaveHUD" type="VBoxContainer" parent="HUD" index="1"]
 anchor_left = 0.30
 anchor_right = 0.70
-offset_top = 67.0
+offset_top = 12.0
 theme_override_constants/separation = 3
 mouse_filter = 2
 

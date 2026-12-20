@@ -955,7 +955,7 @@ func _show_settings() -> void:
 	volume.min_value = 0
 	volume.max_value = 100
 	volume.step = 5
-	volume.value = 0 if AudioServer.is_bus_mute(0) else roundf(db_to_linear(AudioServer.get_bus_volume_db(0)) * 100)
+	volume.value = 0.0 if AudioServer.is_bus_mute(0) else roundf(db_to_linear(AudioServer.get_bus_volume_db(0)) * 100)
 	for entry in [["UI_SETTINGS_LANGUAGE", language], ["UI_SETTINGS_FULLSCREEN", fullscreen], ["UI_SETTINGS_VOLUME", volume]]:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 16)

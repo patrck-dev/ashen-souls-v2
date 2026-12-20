@@ -11,6 +11,8 @@ var global_tower_hp_multiplier := 1.0
 var global_tower_attack_multiplier := 1.0
 var _tower_health: CombatHealth
 var _dragging_hero: BattleHero
+var _hovered_hero: BattleHero
+var _hero_cursor_active := false
 var _area: HeroActionArea
 var _area_left: float
 var _finished := false
@@ -136,6 +138,31 @@ func _physics_process(delta: float) -> void:
 		_tower_attack()
 	for index in range(_actors.size() - 1, -1, -1):
 		_actors[index].advance(delta)
+
+
+func _hero_hover_allowed() -> bool:
+	return not _finished
+
+
+func _process(_delta: float) -> void:
+	var hovered: BattleHero
+	if _hero_hover_allowed() and get_viewport().gui_get_hovered_control() == null:
+		hovered = _dragging_hero if is_instance_valid(_dragging_hero) else _hero_at(get_global_mouse_position())
+	if hovered != _hovered_hero:
+		if is_instance_valid(_hovered_hero):
+			_hovered_hero.set_hover_feedback(false)
+		_hovered_hero = hovered
+		if is_instance_valid(_hovered_hero):
+			_hovered_hero.set_hover_feedback(true)
+	var active := is_instance_valid(_hovered_hero)
+	if active != _hero_cursor_active:
+		_hero_cursor_active = active
+		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if active else Input.CURSOR_ARROW)
+
+
+func _exit_tree() -> void:
+	if _hero_cursor_active:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 
 func _unhandled_input(event: InputEvent) -> void:

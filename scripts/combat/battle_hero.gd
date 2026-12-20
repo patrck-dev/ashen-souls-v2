@@ -62,6 +62,7 @@ var _skill: HeroSkill
 var _action: HeroSkill
 var _target: CombatTarget
 var _defending_tower := false
+var _hover_feedback := false
 var _direction := Vector2.RIGHT
 var _windup: float
 var _guard_left: float
@@ -665,7 +666,20 @@ func _die() -> void:
 	departed.emit(self)
 
 
+func set_hover_feedback(enabled: bool) -> void:
+	if _hover_feedback != enabled:
+		_hover_feedback = enabled
+		queue_redraw()
+
+
 func _draw() -> void:
+	if _hover_feedback:
+		var points := PackedVector2Array()
+		for index in range(33):
+			var angle := TAU * index / 32.0
+			points.append(Vector2(cos(angle) * 17.0, sin(angle) * 7.0))
+		draw_polyline(points, Color(0.08, 0.06, 0.03, 0.8), 3.0, true)
+		draw_polyline(points, Color(0.94, 0.79, 0.48, 0.95), 1.5, true)
 	if _area_left > 0.0:
 		var points := _area.outline()
 		for index in points.size():

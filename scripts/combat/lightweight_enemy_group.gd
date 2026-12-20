@@ -359,12 +359,12 @@ func _advance_pursuit(enemy: Enemy, origin: Vector2, target: LightweightEnemyTar
 	var distance_squared := origin.distance_squared_to(destination)
 	var stop := reach + 0.001
 	if distance_squared <= stop * stop:
-		var moved := enemy.advance(Vector2.ZERO, delta, enemy.stats.move_speed, retry_clock)
+		var stationary_move := enemy.advance(Vector2.ZERO, delta, enemy.stats.move_speed, retry_clock)
 		if can_attack and enemy.freeze_remaining <= 0.0 and not route_blocked \
 				and enemy.next_attack_at <= _simulation_time + 0.000001 \
-				and (not moved or enemy.global_position.distance_squared_to(destination) <= stop * stop):
+				and (not stationary_move or enemy.global_position.distance_squared_to(destination) <= stop * stop):
 			_try_attack(enemy, target, (_tower.get_center().x if tower_pursuit else destination.x) - origin.x)
-		return moved
+		return stationary_move
 	var motion := origin.move_toward(destination, minf(step, sqrt(distance_squared) - reach)) - origin
 	# Reuse staggered blocked retries: move tangentially around the crowd, not through it.
 	if tower_pursuit and retry_clock >= 0.0 and enemy.locomotion == Enemy.Locomotion.BLOCKED:

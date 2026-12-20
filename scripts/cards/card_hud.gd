@@ -126,10 +126,11 @@ func _create_aim_prompt() -> void:
 		label.offset_bottom = label.offset_top + 24.0
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		label.add_theme_font_override("font", preload("res://assets/runtime/ui/fonts/NotoSans.ttf"))
 		label.add_theme_font_size_override("font_size", 18 if index == 0 else 12)
 		label.add_theme_color_override("font_color", Color("#f1eee5") if index == 0 else Color("#aebbb4"))
-		label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-		label.add_theme_constant_override("shadow_offset_y", 1)
+		label.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
 		label.hide()
 		if index == 0:
 			_aim_prompt = label

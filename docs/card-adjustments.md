@@ -6,6 +6,15 @@ Registro exclusivo de ajustes visuais (VFX) e mecânicos (poder, dano, cura, dur
 
 Registrar apenas alterações solicitadas, preservando os detalhes e valores informados. Quando houver ambiguidade, marcar como pendente de definição. Estados por ajuste: Pendente, Implementado, Validado. Uma carta sem registro não significa que foi aprovada. Este documento não autoriza implementação automática nem substitui o catálogo normativo; incorporar as alterações aprovadas à documentação oficial após validação.
 
+## Diretrizes transversais da revisão
+
+- Indicadores de seleção de área: vermelho para dano/ofensiva, verde para suporte/cura/buffs e amarelo para efeitos híbridos de dano e suporte. Aplicação também aos indicadores de execução é uma extensão proposta, não uma decisão expressa.
+- Quantidade, escala, posicionamento e cadência de VFX não alteram automaticamente dano, cura, pulsos ou quantidade de invocações. Preservar parâmetros não explicitamente alterados, inclusive escala e velocidade de animação, área e duração mecânica.
+- Sincronizar VFX com a janela de dano ou buff quando solicitado. Não aumentar dano por aumentar quantidade de VFX; validar compatibilidade temporal e balanceamento. Valores indefinidos e sugestões não aprovadas permanecem pendentes.
+- Alterações de alvo automático central usam o centro fixo da arena; cobertura global dispensa seleção manual quando explicitamente solicitada.
+- Descrições propostas para atualização após validação: Greater Restoration — EN: Fully heals all allied heroes and grants health regeneration for 5 seconds. PT-BR: Restaura toda a vida dos heróis aliados e concede regeneração de vida por 5 segundos. Divine Grace — EN: Fully heals all allied heroes and grants a temporary holy aura that damages nearby enemies. PT-BR: Restaura toda a vida dos heróis aliados e concede uma aura sagrada temporária que causa dano aos inimigos próximos.
+- Revisão de design concluída: 70/70 cartas, 14 classes; 2 aprovadas sem alterações, 68 com ajustes pendentes. Não equivale a implementação ou validação dos ajustes. Implementação por classe e validação manual no Hero Lab, mediante autorização; não avançar CARDS-04 automaticamente.
+
 ## Alchemist
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
@@ -53,95 +62,95 @@ Registrar apenas alterações solicitadas, preservando os detalhes e valores inf
 | I | Song of Courage | Aumentar escala do brilho em 40% (1,4×), mantendo atrás do herói. | Preservar duração e atributos do buff. | Pendente |
 | II | Quick Tempo | Aumentar escala da sprite em 20% (1,2×); sincronizar VFX com nova duração do buff. | Acrescentar 3 segundos à duração atual do buff; preservar demais atributos. | Pendente |
 | III | Resonant Pulse | Aumentar de 5 para 8 animações distribuídas pela área; sincronizar término das animações com término da área de dano. | Preservar dano total, área e duração mecânica; ajustar VFX para sincronização. | Pendente |
-| IV | Anthem of Valor | — | — | Sem registro |
-| V | Symphony of War | — | — | Sem registro |
+| IV | Anthem of Valor | Visual aprovado; sincronizar VFX com buff. | Acrescentar 3 s ao buff. | Pendente |
+| V | Symphony of War | À frente dos heróis, escala +25%; sincronizar com buff. | Acrescentar 5 s ao buff. | Pendente |
 
 ## Cleric
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Prayer of Healing | — | — | Sem registro |
-| II | Divine Blessing | — | — | Sem registro |
-| III | Sacred Ground | — | — | Sem registro |
-| IV | Greater Restoration | — | — | Sem registro |
-| V | Divine Grace | — | — | Sem registro |
+| I | Prayer of Healing | À frente dos heróis, escala +25%. | Triplicar cura atual (3×). | Pendente |
+| II | Divine Blessing | À frente dos heróis, escala +25%. | Triplicar cura atual (3×). | Pendente |
+| III | Sacred Ground | Indicador verde; remover VFX no cenário e vincular efeito de cura a cada herói beneficiado, acompanhando-o. | Curar 100% do HP máximo dos heróis na área selecionada; preservar dimensões. | Pendente |
+| IV | Greater Restoration | Escala +50%, à frente dos heróis; sincronização com regeneração proposta. | Restaurar instantaneamente 100% do HP máximo de todos os heróis vivos e conceder regeneração por 5 s. Taxa pendente; proposta não aprovada: 5% do HP máximo/s, limitada ao HP máximo. | Pendente |
+| V | Divine Grace | VFX atual à frente de cada herói e VFX de Sacred Ground atrás; ambos acompanham o herói. | Cura integral dos heróis vivos, seguida de aura temporária de dano leve aos inimigos próximos de cada herói. Duração, raio, dano e acumulação pendentes; proposta não aprovada: 5 s, pulsos de 1 s, raio pequeno, dano baixo e sem acumulação entre auras. | Pendente |
 
 ## Druid
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Thorn Field | — | — | Sem registro |
-| II | Nature's Embrace | — | — | Sem registro |
-| III | Wild Growth | — | — | Sem registro |
-| IV | Wrath of Nature | — | — | Sem registro |
-| V | Ancient Awakening | — | — | Sem registro |
+| I | Thorn Field | 6 VFX em posições aleatórias bem distribuídas na área circular. | Sem alteração. | Pendente |
+| II | Nature's Embrace | Aumentar moderadamente a escala (20% sugeridos, não definidos); renderizar à frente dos heróis. | Sem alteração. | Pendente |
+| III | Wild Growth | Aumentar de 5 para 8 animações de plantas uniformemente distribuídas na área circular. | Sem alteração. | Pendente |
+| IV | Wrath of Nature | Aprovado sem alterações. | Aprovado sem alterações. | Aprovado sem alterações |
+| V | Ancient Awakening | Aumentar quantidade de VFX distribuídos na área (contagem pendente); indicador amarelo por ser híbrido. | Preservar dano e cura. | Pendente |
 
 ## Fire Mage
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Flame Burst | — | — | Sem registro |
-| II | Burning Ground | — | — | Sem registro |
-| III | Pillars of Fire | — | — | Sem registro |
-| IV | Inferno | — | — | Sem registro |
-| V | Meteor Storm | — | — | Sem registro |
+| I | Flame Burst | 6 animações uniformemente distribuídas na área circular. | Sem alteração. | Pendente |
+| II | Burning Ground | 8 animações uniformemente distribuídas na área circular; duração visual aprovada. | Sem alteração. | Pendente |
+| III | Pillars of Fire | Preservar VFX atuais. | Ativação automática no centro fixo da arena, em vez de posição aleatória. | Pendente |
+| IV | Inferno | 7 tornados simultâneos persistentes durante toda a área de dano; movimento lento, suave e contínuo por trajetórias variadas dentro da área; não desaparecer/reaparecer; fade-out suave ao final. | Movimento exclusivamente visual; preservar dano, área e duração. | Pendente |
+| V | Meteor Storm | Substituir sprite de pré-impacto por círculos pequenos nativos da Godot, vermelhos, borda fina mais clara; preenchimento semitransparente sugerido. Indicador na posição/área exata do impacto, desaparecendo no impacto. Aumentar moderadamente escala dos meteoros; substituir três grupos por quedas individuais aleatórias dessincronizadas na área. | Preservar quantidade de meteoros, dano total, duração e área. | Pendente |
 
 ## Guardian
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Shared Guard | — | — | Sem registro |
-| II | Bubble Shield | — | — | Sem registro |
-| III | Tower Bastion | — | — | Sem registro |
-| IV | Guardian's Oath | — | — | Sem registro |
-| V | Unbreakable Bastion | — | — | Sem registro |
+| I | Shared Guard | Escala +25%, atrás dos beneficiários; sincronizar com buff. | Sem alteração. | Pendente |
+| II | Bubble Shield | Escala +30%, ligeiramente mais baixo no eixo Y, à frente dos heróis, acompanhando-os. | Preservar absorção e duração. | Pendente |
+| III | Tower Bastion | Escudo da torre 4×, à frente; escudo dos heróis 2×, à frente; sincronizar com proteção. | Sem alteração. | Pendente |
+| IV | Guardian's Oath | Escala +15%, à frente do protegido, baixar Y para cobrir os pés. | Sem alteração. | Pendente |
+| V | Unbreakable Bastion | Escudo da torre 3× à frente; dos heróis 2× à frente e mais baixo; sincronizar com proteção. | Acrescentar 4 s à proteção. | Pendente |
 
 ## Knight
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Blade Circle | — | — | Sem registro |
-| II | Rallying Guard | — | — | Sem registro |
-| III | Sword Storm | — | — | Sem registro |
-| IV | Royal Bladestorm | — | — | Sem registro |
-| V | King's Judgment | — | — | Sem registro |
+| I | Blade Circle | Substituir duas ondas de três lâminas por seis simultâneas uniformemente distribuídas na área circular; escala +15%. | Preservar dano total, cadência, duração e área. | Pendente |
+| II | Rallying Guard | Escala +50%, à frente dos heróis; sincronizar com buff. | Acrescentar 2 s ao buff. | Pendente |
+| III | Sword Storm | Substituir três ondas por VFX individuais a cada 0,1 s em posições aleatórias na área; preservar contagem e escala. | Ativação automática no centro fixo da arena. | Pendente |
+| IV | Royal Bladestorm | Substituir três grupos por sequência de VFX individuais aleatórios na área, intervalos curtos conforme Sword Storm (referência 0,1 s); preservar escala e contagem até definição diferente. | Ativação automática no centro fixo da arena. | Pendente |
+| V | King's Judgment | Eliminar três ondas sincronizadas; aumentar quantidade (pendente), VFX individuais a cada 0,1 s em posições aleatórias por toda a arena. | Preservar dano e cobertura global; verificar compatibilidade da sequência com duração atual. | Pendente |
 
 ## Lancer
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Spear Eruption | — | — | Sem registro |
-| II | Spear Formation | — | — | Sem registro |
-| III | Piercing Impact | — | — | Sem registro |
-| IV | Lance Storm | — | — | Sem registro |
-| V | Phalanx | — | — | Sem registro |
+| I | Spear Eruption | 6 VFX uniformemente distribuídos na área circular, sequência individual a cada 0,1 s. | Sem alteração. | Pendente |
+| II | Spear Formation | Aumentar de 6 para aproximadamente 12 VFX individuais a cada 0,1 s, distribuídos na área circular grande; eliminar dois grupos de três. | Sem alteração. | Pendente |
+| III | Piercing Impact | Substituir três grupos de cinco por 15 VFX individuais rápidos, aleatórios na área circular; intervalo de 0,1 s sugerido. | Sem alteração. | Pendente |
+| IV | Lance Storm | 20 VFX individuais a cada 0,1 s, aleatórios e bem distribuídos na área circular. | Ativação automática no centro fixo da arena. | Pendente |
+| V | Phalanx | 9 VFX uniformemente distribuídos na área circular, individuais a cada 0,1 s. | Preservar mecânica instantânea. | Pendente |
 
 ## Mage
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Arcane Burst | — | — | Sem registro |
-| II | Thunder Field | — | — | Sem registro |
-| III | Arcane Convergence | — | — | Sem registro |
-| IV | Arcane Rain | — | — | Sem registro |
-| V | Arcane Singularity | — | — | Sem registro |
+| I | Arcane Burst | 5 animações uniformemente distribuídas na área circular. | Sem alteração. | Pendente |
+| II | Thunder Field | Animações aprovadas. | Ativação automática no centro fixo da arena. | Pendente |
+| III | Arcane Convergence | Eliminar três grupos; aumentar quantidade (pendente), VFX individuais a cada 0,1 s em posições aleatórias por toda a área circular. | Sem alteração. | Pendente |
+| IV | Arcane Rain | Eliminar grupos; aumentar quantidade (pendente), VFX individuais a cada 0,1 s em posições aleatórias por toda a área circular. | Ativação automática no centro fixo da arena. | Pendente |
+| V | Arcane Singularity | Aumentar quantidade (pendente); eliminar grupos; VFX individuais a cada 0,1 s em posições aleatórias por toda a arena. | Cobertura integral da arena, ativação automática sem seleção manual; preservar dano por inimigo e duração; validar balanceamento da ampliação. | Pendente |
 
 ## Necromancer
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Bone Field | — | — | Sem registro |
-| II | Raise Dead | — | — | Sem registro |
-| III | Soul Harvest | — | — | Sem registro |
-| IV | Army of the Dead | — | — | Sem registro |
-| V | Death's Dominion | — | — | Sem registro |
+| I | Bone Field | Reduzir escala (percentual pendente); 8 animações simultâneas sincronizadas, uniformemente distribuídas na área circular. | Sem alteração. | Pendente |
+| II | Raise Dead | Animação de invocação atrás de cada esqueleto deve ocorrer uma única vez, sem repetição ou loop; depois permanece apenas o esqueleto. | Reduzir área de seleção (percentual pendente); manter surgimento no centro selecionado, quantidade, atributos e duração das invocações. | Pendente |
+| III | Soul Harvest | Dois grupos de 8 animações sincronizadas por grupo (16 total), distribuídas uniformemente na área circular; preservar escala e intervalo entre grupos. | Sem alteração. | Pendente |
+| IV | Army of the Dead | Aprovado sem alterações. | Aprovado sem alterações. | Aprovado sem alterações |
+| V | Death's Dominion | Aumentar duração e suavidade de fade-in e fade-out apenas do VFX fino estático persistente na arena; duração exata dos fades pendente. Preservar segundo VFX. | Sem alteração. | Pendente |
 
 ## Paladin
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Sacred Strike | — | — | Sem registro |
-| II | Divine Protection | — | — | Sem registro |
-| III | Sacred Explosion | — | — | Sem registro |
-| IV | Divine Judgment | — | — | Sem registro |
-| V | Heaven's Wrath | — | — | Sem registro |
+| I | Sacred Strike | 7 animações uniformemente distribuídas na área circular; preservar escala, velocidade e sincronização. | Sem alteração. | Pendente |
+| II | Divine Protection | À frente do herói, elevar acima da barra de vida, escala +15%; sincronizar com proteção. | Acrescentar 4 s à proteção. | Pendente |
+| III | Sacred Explosion | Substituir grupos de cinco e dois por um grupo de 8 simultâneas sincronizadas, uniformemente distribuídas na área circular; escala +15%. | Preservar dano total, cadência, duração e área. | Pendente |
+| IV | Divine Judgment | Sincronizar término dos VFX com fim da área de dano; preservar quantidade, escala, distribuição e cadência. | Sem alteração. | Pendente |
+| V | Heaven's Wrath | Dobrar quantidade atual de animações, distribuir por toda a arena; sincronizar término dos VFX com fim da área de dano; preservar escala. | Aumentar duração da área de dano para acompanhar animações (valor pendente). Preservar dano total como recomendação conservadora, sujeita à validação. | Pendente |

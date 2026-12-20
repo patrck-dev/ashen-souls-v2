@@ -606,3 +606,7 @@ Instruções de mira, aviso de horda e título da oferta usam Noto Sans e filtro
 ## Uso automático de cartas de evolução
 
 UPGRADE identifica a classe existente no roster, anima ao canto inferior direito por 240 ms e executa pelo resolver normal com alvo atualizado. Ashen Burn somente após sucesso; energia e limite de nível preservados. Sem mira manual; ESC durante transição cancela. Alvo indisponível cancela sem consumo. Demais cartas inalteradas. F5 pendente.
+
+
+## 2026-12-20 — Planejamento CARDS-01 a CARDS-04
+Plano oficial criado em [card-implementation-plan.md](card-implementation-plan.md). Próxima etapa CARDS-01; implementação e validação pendentes. Codex deve atualizar progresso e relatórios a cada etapa.

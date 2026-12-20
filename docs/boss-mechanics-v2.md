@@ -78,3 +78,9 @@ Tempos e HP da demonstração são ilustrativos; validação visual pendente. Ne
 - Ravenous Charge: Dash Dust durante a investida + Ground Slam visual na finalização, sem dano adicional. Telegraph 1,8 s, trajeto 120 × 40 px, velocidade 160 px/s, dano único 2, recovery 0,75 s, cooldown 10 s (baseline).
 - Bone Gate: Portal Summon → Portal Idle → Grave Rise a cada invocação. Proposta: conjuração 1,5 s, portal 6 s, um esqueleto a cada 2 s, três por portal, máximo dois portais por confronto, cooldown 20 s. Sem dano do portal. Reforços permanecem ativos e utilizam Lightweight Enemy System.
 - Laboratório visual reutiliza estrutura de Varkhan; parâmetros, escala e reprodução sujeitos a validação. Sem alteração de runtime.
+
+## Morghast — seleção visual aprovada 2026-12-20
+- Profane Roots: Ash Drift + Vine Snare. Baseline: dois círculos de raio 36 px; dano 2; aviso 2 s; recovery 0,75 s; cooldown 10 s. Sem imobilização.
+- Corrupted Ground: Ash Drift + Quicksand recolorida verde-oliva no preview. Proposta: raio 48 px; aviso 1,5 s; duração 6 s; dano 1 por segundo; cooldown 16 s; uma área; sem veneno residual.
+- Rooted Form: Vine Snare + Petrified. Proposta: uma ativação; redução de dano 35%; duração 8 s; movimento zero; básicos e especiais mantidos.
+- Laboratório segue padrão Varkhan/Ghorvak; HP ilustrativo, parâmetros novos pendentes de balanceamento e reprodução pendente de validação visual. Sem alteração de runtime.

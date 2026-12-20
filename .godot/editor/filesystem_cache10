@@ -19,12 +19,12 @@ demonlord_idle_01.png::CompressedTexture2D::2263335834769548557::1797661128::179
 demonlord_idle_02.png::CompressedTexture2D::1573245139431915332::1797661128::1797661134::1::::<><><>0<>0<>6696bfe32df09abc9a1ab5a639307687<>res://.godot/imported/demonlord_idle_02.png-1eee385c7c9b281be207e11ded60b76a.ctex::
 demonlord_idle_03.png::CompressedTexture2D::5867167038966668643::1797661128::1797661134::1::::<><><>0<>0<>a0c489807e1426dcda2834bdc6dd6424<>res://.godot/imported/demonlord_idle_03.png-19526c227d70ecbeaa92d3ff9967afef.ctex::
 demonlord_idle_04.png::CompressedTexture2D::8702282689086873783::1797661128::1797661134::1::::<><><>0<>0<>bddb3422ff64075db478cf60ccf6faf5<>res://.godot/imported/demonlord_idle_04.png-058f3ead399f556f1ba6f667416e5325.ctex::
-::res://assets/runtime/cards/::1797790768
+::res://assets/runtime/cards/::1797791055
 cards-illustrations.png::CompressedTexture2D::6296071844470021241::1797661128::1797661134::1::::<><><>0<>0<>1d3aa858f29d2d99b38142a31cc20806<>res://.godot/imported/cards-illustrations.png-4e4ca3712925a067ff6a657cb7851968.ctex::
 card_back.png::CompressedTexture2D::7936727824060027305::1797661128::1797661134::1::::<><><>0<>0<>31dab579122bc5f1f4745d9d14aa6014<>res://.godot/imported/card_back.png-cfc060777bc90362c65227b544f29232.ctex::
 card_front.png::CompressedTexture2D::3795995807024375923::1797661128::1797661134::1::::<><><>0<>0<>e8f752f5b1be41392cbd695339689a52<>res://.godot/imported/card_front.png-258fa2788f7bdf3c6f0206c0c0b04114.ctex::
-energy.png::CompressedTexture2D::6692619291204957772::1797781109::1797790780::1::::<><><>0<>0<>7bd1a410b640c81907b4d47ce5e411e0<>res://.godot/imported/energy.png-ba2e68857a5c22cede7e86bcd99b3ed7.ctex::
-::res://assets/runtime/cards/card-effects/::1797790768
+energy-bg.png::CompressedTexture2D::381995127564290829::1797781109::1797791078::1::::<><><>0<>0<>059367153ee24c8dd4a36ceddb4b7f52<>res://.godot/imported/energy-bg.png-a1e5f2eddc3582321838465630b735f8.ctex::
+::res://assets/runtime/cards/card-effects/::1797790780
 acid-splash.png::CompressedTexture2D::1670212698569995531::1797790733::1797790780::1::::<><><>0<>0<>540d33f0565cbdf21fc30bf625c97d39<>res://.godot/imported/acid-splash.png-d4c42799aaea99c750dc3d95a0f8cec7.ctex::
 air-burst.png::CompressedTexture2D::1020007012412449329::1797790733::1797790780::1::::<><><>0<>0<>92ae0aecfa727be0cac61ef248b16a17<>res://.godot/imported/air-burst.png-39463f3af07fb66606a9be163d021a40.ctex::
 angel-feathers.png::CompressedTexture2D::6356184959609691099::1797790733::1797790780::1::::<><><>0<>0<>9518cad1924ac621d044de6222dd87a9<>res://.godot/imported/angel-feathers.png-395cfb5ddf47b8108cf3591750ca5f15.ctex::
@@ -95,7 +95,7 @@ storm-field.png::CompressedTexture2D::5018126679845273120::1797790733::179779078
 thorn-wall.png::CompressedTexture2D::6702727123225424017::1797790733::1797790780::1::::<><><>0<>0<>6b088dab196eed8a527bdd7fb51c8542<>res://.godot/imported/thorn-wall.png-596b086ab337be194b8d137cbc48dcc5.ctex::
 toxic-explosion.png::CompressedTexture2D::2371506358932120461::1797790733::1797790780::1::::<><><>0<>0<>9f9ba79f47f7b91f2a3d55db333da8e2<>res://.godot/imported/toxic-explosion.png-5e9a6b701d95436e4cfd3664f34a2e0f.ctex::
 void-implosion.png::CompressedTexture2D::383501328031802697::1797790733::1797790780::1::::<><><>0<>0<>a98d97212167ae0abcfaae6949f88664<>res://.godot/imported/void-implosion.png-af2ca67e3bf6e2abc50b964db9c6f463.ctex::
-::res://assets/runtime/cards/icons/::1797790476
+::res://assets/runtime/cards/icons/::1797790780
 alchemist.png::CompressedTexture2D::6613481410493633366::1797790014::1797790780::1::::<><><>0<>0<>802750e19e581e66f89a547c0a676cc5<>res://.godot/imported/alchemist.png-4e37db9e8e63b5d82bfca5d1f1fc3a5d.ctex::
 archer.png::CompressedTexture2D::8353142899129172138::1797789196::1797790780::1::::<><><>0<>0<>68941ad867f89a1884b050674f3dafe1<>res://.godot/imported/archer.png-4adb1f482b21770e23d7f67f3a3aae28.ctex::
 assassin.png::CompressedTexture2D::8174099787152571865::1797789251::1797790780::1::::<><><>0<>0<>906760b8c52498f831ce0bc453db6b50<>res://.godot/imported/assassin.png-c69fec9f2683416e666618906b260e04.ctex::

@@ -20,9 +20,9 @@ Registrar apenas alterações solicitadas, preservando os detalhes e valores inf
 
 | Grau | Carta | Ajustes visuais | Ajustes de poder/mecânica | Estado |
 |---|---|---|---|---|
-| I | Arrow Rain | — | — | Sem registro |
-| II | Explosive Arrows | — | — | Sem registro |
-| III | Hunter's Trap | — | — | Sem registro |
+| I | Arrow Rain | Três ondas de 6 flechas cada (18 no total), em vez de 3 por onda; distribuir uniformemente na área de dano. | Preservar dano total, cadência e área. | Pendente |
+| II | Explosive Arrows | Reutilizar queda de Arrow Rain em duas ondas de 4 flechas; no frame de impacto de cada flecha, gerar explosão na mesma posição. Posições aleatórias bem distribuídas dentro da área; 8 flechas e 8 explosões no total. | Preservar dano total, duas ondas e área; VFX adicionais não multiplicam dano. | Pendente |
+| III | Hunter's Trap | Aumentar para 8 animações repetidas, distribuídas na área reduzida. Quantidade final explícita de 8 prevalece sobre a contagem intermediária informada. | Reduzir área (percentual pendente de definição); preservar dano e duração. Quantidade de armadilhas mecânicas não alterada sem autorização. | Pendente |
 | IV | Endless Rain | — | — | Sem registro |
 | V | Skyfall | — | — | Sem registro |
 

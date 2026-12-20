@@ -15,10 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://dpfcj6ej0qmye" path="res://assets/runtime/ui/frames/tooltip.svg" id="frame_tooltip"]
 [ext_resource type="Texture2D" uid="uid://dkfpa1o5bp82i" path="res://assets/runtime/ui/frames/radio_selected.svg" id="radio_selected"]
 [ext_resource type="Texture2D" uid="uid://d15rqcnvei2pf" path="res://assets/runtime/ui/frames/radio_unselected.svg" id="radio_unselected"]
-[ext_resource type="Texture2D" uid="uid://72usawpxbxid" path="res://assets/runtime/ui/frames/tab_active.svg" id="tab_active"]
-[ext_resource type="Texture2D" uid="uid://dm15lb8qx6sgp" path="res://assets/runtime/ui/frames/tab_disabled.svg" id="tab_disabled"]
-[ext_resource type="Texture2D" uid="uid://dmfel66heghtl" path="res://assets/runtime/ui/frames/tab_hover.svg" id="tab_hover"]
-[ext_resource type="Texture2D" uid="uid://drpuyopebfjpb" path="res://assets/runtime/ui/frames/tab_normal.svg" id="tab_normal"]
 
 [sub_resource type="StyleBoxTexture" id="modal"]
 content_margin_left = 14.0
@@ -217,49 +213,41 @@ variation_opentype = {
 2003265652: 500
 }
 
-[sub_resource type="StyleBoxTexture" id="tab_disabled"]
+[sub_resource type="StyleBoxFlat" id="tab_disabled"]
 content_margin_left = 16.0
 content_margin_top = 12.0
 content_margin_right = 16.0
 content_margin_bottom = 12.0
-texture = ExtResource("tab_disabled")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 1
+border_color = Color(0.32, 0.30, 0.26, 0.45)
 
-[sub_resource type="StyleBoxTexture" id="tab_hover"]
+[sub_resource type="StyleBoxFlat" id="tab_hover"]
 content_margin_left = 16.0
 content_margin_top = 12.0
 content_margin_right = 16.0
 content_margin_bottom = 12.0
-texture = ExtResource("tab_hover")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 4.0
+bg_color = Color(0.25, 0.20, 0.14, 0.72)
+border_width_bottom = 1
+border_color = Color(0.68, 0.55, 0.37, 1)
 
-[sub_resource type="StyleBoxTexture" id="tab_active"]
+[sub_resource type="StyleBoxFlat" id="tab_active"]
 content_margin_left = 16.0
 content_margin_top = 12.0
 content_margin_right = 16.0
 content_margin_bottom = 12.0
-texture = ExtResource("tab_active")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 4.0
+bg_color = Color(0.25, 0.13, 0.045, 0.85)
+border_width_bottom = 2
+border_color = Color(0.89, 0.48, 0.18, 1)
 
-[sub_resource type="StyleBoxTexture" id="tab_normal"]
+[sub_resource type="StyleBoxFlat" id="tab_normal"]
 content_margin_left = 16.0
 content_margin_top = 12.0
 content_margin_right = 16.0
 content_margin_bottom = 12.0
-texture = ExtResource("tab_normal")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 1
+border_color = Color(0.46, 0.40, 0.30, 0.75)
 
 [sub_resource type="StyleBoxTexture" id="panel"]
 content_margin_left = 14.0
@@ -380,6 +368,11 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.32, 0.27, 0.2, 1)
 
+[sub_resource type="StyleBoxFlat" id="tab_focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 2
+border_color = Color(0.85, 0.70, 0.47, 0.85)
+
 [resource]
 default_font = ExtResource("1")
 default_font_size = 16
@@ -435,6 +428,11 @@ LockedButton/styles/disabled = SubResource("locked")
 ModalPanel/base_type = &"PanelContainer"
 ModalPanel/styles/panel = SubResource("modal")
 NavTab/base_type = &"Button"
+NavTab/colors/font_color = Color(0.85, 0.82, 0.76, 1)
+NavTab/colors/font_hover_color = Color(0.96, 0.92, 0.85, 1)
+NavTab/colors/font_pressed_color = Color(0.91, 0.55, 0.27, 1)
+NavTab/colors/font_hover_pressed_color = Color(0.91, 0.55, 0.27, 1)
+NavTab/styles/focus = SubResource("tab_focus")
 NavTab/fonts/font = SubResource("Medium")
 NavTab/styles/disabled = SubResource("tab_disabled")
 NavTab/styles/hover = SubResource("tab_hover")

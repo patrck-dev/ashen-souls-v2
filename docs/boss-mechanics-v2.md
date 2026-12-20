@@ -2,59 +2,9 @@
 
 Referência visual: https://codex-game-studio.vercel.app/ashen-souls/boss-encyclopedia.html
 
-## Varkhan
-- **Crimson Cleave** — Corte frontal orientado ao alvo; alinhar a lâmina à direção real do golpe. VFX candidatos: scythe-reap.
-- **Executioner's Instinct** — Prioriza temporariamente o herói com menor HP percentual; desempate estável. VFX candidatos: target-mark.
-- **Blood Fury** — Ao atingir 50% HP, uma vez por encontro, propõe-se +25% ATK SPD básico temporário; duração a calibrar. VFX candidatos: blood-nova.
+## Fonte vigente
 
-## Ghorvak
-- **Ravenous Charge** — Investida com dano único por alvo no trajeto; respeitar torre e bordas. VFX candidatos: dash-dust, ground-slam.
-- **Bone Gate** — Substitui o salto predatório. Portal fixo invoca até 3 esqueletos em 6 s; proposta de cooldown 20 s e máximo 2 portais por encontro. Sem buff vinculado; sem fila de spawn. VFX candidatos: portal-summon, portal-idle, grave-rise.
-
-## Morghast
-- **Profane Roots** — Raízes em posições fixadas no aviso; sem imobilização no baseline. VFX candidatos: vine-snare.
-- **Corrupted Ground** — Área fixa de dano periódico; duração e pulsos a calibrar. VFX candidatos: quicksand.
-- **Rooted Form** — Boss imóvel com redução de dano proposta de 35%; duração a calibrar. VFX candidatos: petrified.
-
-## Zyrax
-- **Abyssal Sting** — Perfuração frontal sem deslocamento. VFX candidatos: spear-thrust.
-- **Venom Pool** — Área fixa com pulsos de dano, sem veneno vinculado ao herói. VFX candidatos: acid-splash, poison-cloud.
-- **Toxic Aura** — Área móvel centrada no boss; dano periódico a heróis próximos, sem acumular pulsos duplicados. VFX candidatos: poisoned.
-- **Burrow** — Desaparece brevemente e emerge em posição válida próxima de outro herói; sem dano durante trânsito; duração e elegibilidade a validar. VFX candidatos: dig-dirt-clods, dust-puff.
-
-## Dolmorr
-- **Funeral Bell** — Onda circular centrada no boss. VFX candidatos: sonic-boom.
-- **Final Toll** — Explosões simultâneas em regiões marcadas. VFX candidatos: holy-explosion.
-- **Iron Sanctuary** — Barreira destrutível com HP próprio, sem imunidade total; capacidade e duração a calibrar. VFX candidatos: crystal-glow.
-- **Death Resonance** — Onda de dano fixo anunciado ao terminar a barreira; não escala com dano absorvido. VFX candidatos: shield-shatter.
-
-## Nethrion
-- **Soul Chains** — Área fixa centrada na maior concentração de heróis. VFX candidatos: spectral-chains.
-- **Prison of the Damned** — Portal de mortos-vivos; baseline de até 4 reforços acumulados em duas resoluções. VFX candidatos: portal-summon, portal-idle.
-- **Soul Attraction** — Atrai até três heróis sem escudo; deslocamento curto, destino válido, sem atravessar torre; preservar recovery de movimento. VFX candidatos: gravity-well, spectral-chains.
-- **Soul Protection** — Redução de dano vinculada a reforços próprios vivos, proposta de limite 40%; termina quando morrem. VFX candidatos: soul-drain.
-
-## Aureth
-- **Fallen Judgment** — Ataque frontal; sprite vertical candidata exige ajuste de orientação ou substituição antes de aprovação. VFX candidatos: holy-sword-fall.
-- **Sacred Rupture** — Explosões sucessivas em centros fixos; indicar ordem. VFX candidatos: holy-smite.
-- **Broken Halo** — Dano anelar; centro e exterior seguros; VFX não pode sugerir dano no centro. VFX candidatos: holy-nova.
-- **Divine Translocation** — Teleporte para posição válida da arena; sem dano implícito. VFX candidatos: blink-out, teleport-in.
-- **Divine Stance** — Alterna Wrath (+30% ATK, +20% ATK SPD, +15% dano recebido) e Sanctuary (-35% dano recebido, -20% ATK SPD); valores candidatos. VFX candidatos: phoenix-burst, purify.
-
-## Thal’Zerath
-- **Profane Flames** — Áreas fixas de fogo; deduplicar dano por pulso. VFX candidatos: ground-flames.
-- **Inquisition** — Marca herói de maior ATK efetivo; impacto apenas no alvo elegível dentro da área fixada. VFX candidatos: lock-on-reticle, shadow-explosion.
-- **Forbidden Ritual** — Fenda demoníaca; baseline até 6 reforços acumulados em duas resoluções. VFX candidatos: hex-sigil, void-rift.
-- **Profane Silence** — Silencia habilidades especiais de heróis em área, preservando ataques básicos; duração pendente. VFX candidatos: silenced, debuff-arrow.
-- **Dark Blessing** — Fortalece grupo limitado de inimigos com atributos simples; marca visível, sem prioridade automática obrigatória. VFX candidatos: doom-mark, dark-mist.
-
-## Demon Lord
-- **Abyssal Meteor** — Meteoro em posição aleatória válida, inclusive vazia. VFX candidatos: ash-drift, meteor-strike.
-- **Abyssal Burst** — Explosão circular centrada no boss. VFX candidatos: lava-burst.
-- **Abyssal Dominion** — Aura móvel de dano periódico; parâmetros pendentes. VFX candidatos: burning-aura.
-- **Hellgate** — Ondas finitas de reforços infernais; limites pendentes. VFX candidatos: void-rift.
-- **Infernal Attraction** — Atrai heróis antes de Abyssal Burst; distância e elegibilidade pendentes. VFX candidatos: void-implosion.
-- **Demonic Ascension** — Direção V2 aprovada: fases a 60% e 25% HP, sem cura ou reset; aura e portais na segunda, fúria e atração na terceira. Parâmetros pendentes. VFX candidatos: boss-roar-wave, enrage-flare.
+As seções de seleção visual aprovadas abaixo substituem integralmente as listas iniciais de VFX candidatos. Parâmetros marcados como proposta não são balanceamento aprovado. Histórico anterior preservado no Git.
 
 ## Curadoria pendente
 Air Explosion (Pimen), Gilded Blink, Abyssal Rift e portal espectral dos pacotes externos: inspeção visual e licença pendentes. Não publicar arquivos externos sem autorização. Dark Mist somente fullscreen; Doom Mark para inimigos fortalecidos; Toxic Explosion reservada ao Alquimista. Preservar E11/E08.1. Aprovação de direção não equivale a balanceamento, implementação ou teste. Demon Lord substitui direção histórica de fase única; parâmetros ainda pendentes. Validar um boss por vez, começando por Varkhan.
@@ -82,7 +32,7 @@ Tempos e HP da demonstração são ilustrativos; validação visual pendente. Ne
 ## Morghast — seleção visual aprovada 2026-12-20
 - Profane Roots: Ash Drift + Vine Snare. Baseline: dois círculos de raio 36 px; dano 2; aviso 2 s; recovery 0,75 s; cooldown 10 s. Sem imobilização.
 - Corrupted Ground: Ash Drift + Quicksand recolorida verde-oliva no preview. Proposta: raio 48 px; aviso 1,5 s; duração 6 s; dano 1 por segundo; cooldown 16 s; uma área; sem veneno residual.
-- Rooted Form: Vine Snare + Petrified. Proposta: uma ativação; redução de dano 35%; duração 8 s; movimento zero; básicos e especiais mantidos.
+- Rooted Form: Vine Snare + Petrified. Proposta: uma ativação ao cruzar 50% HP; redução de dano 35%; duração 8 s; movimento zero; básicos e especiais mantidos.
 - Laboratório segue padrão Varkhan/Ghorvak; HP ilustrativo, parâmetros novos pendentes de balanceamento e reprodução pendente de validação visual. Sem alteração de runtime.
 
 ## Zyrax — seleção visual aprovada 2026-12-20
@@ -101,7 +51,7 @@ Laboratório com quatro cenas independentes, barra de barreira própria e transi
 
 ## Nethrion — seleção visual aprovada 2026-12-20
 - Soul Chains: ash-drift + spectral-chains. Baseline: raio 55 px; dano 2,5; aviso 1,8 s; recovery 0,75 s; cooldown 10 s. Sem imobilização.
-- Prison of the Damned: portal-summon + portal-idle + grave-rise. Proposta de evolução do baseline: aviso 1,5 s; portal 4 s; dois reforços a cada 2 s (um por intervalo); cooldown 20 s; máximo dois portais e quatro reforços por encontro. Sem dano; reforços permanecem. Recoloração espectral no preview.
+- Prison of the Damned: portal-summon + portal-idle + grave-rise. Proposta de evolução do baseline: aviso 1,5 s; portal 4 s; dois reforços no total, um a cada 2 s; cooldown 20 s; máximo dois portais e quatro reforços por encontro. Sem dano; reforços permanecem. Recoloração espectral no preview.
 - Soul Attraction: gravity-well + spectral-chains. Proposta: raio 120 px; aviso 1,5 s; deslocamento máximo 48 px em 0,4 s; cooldown 18 s; sem dano; escudos excluem alvos; destinos válidos, sem atravessar torre; recovery 0,5 s. Não encadear Soul Chains imediatamente após atração.
 - Soul Protection: soul-drain. Proposta: passiva condicional; 10% de redução por reforço próprio vivo, máximo 40%; sem cooldown. Baixas ilustrativas; sem cura ou barreira. Pulsação espectral enquanto houver reforços.
 Prison of the Damned: baseline histórico de aviso 2 s e cooldown 16 s permanece registrado; novos tempos são proposta. Reforços usam Lightweight Enemy System; validar aquisição autônoma de alvos. Laboratório ilustrativo, recoloração apenas no preview, reprodução pendente de validação visual. Sem alteração de runtime.
@@ -111,7 +61,7 @@ Prison of the Damned: baseline histórico de aviso 2 s e cooldown 16 s permanece
 - Sacred Rupture: ash-drift + holy-smite. Baseline: até três círculos de raio 36 px; dano 2 por explosão; aviso 2,2 s; intervalo 1,5 s; recovery 0,75 s; cooldown 16 s.
 - Broken Halo: aoe-ring-donut + holy-nova. Baseline: raios 40 e 112 px; dano 3; aviso 2 s; recovery 0,75 s; cooldown 13 s. Holy Nova recortada ao anel no preview.
 - Divine Translocation: blink-out + teleport-in. Proposta: preparação 0,75 s; transição 0,5 s; recovery 0,75 s; cooldown 20 s; sem dano; não sobrepor especiais nem ocupar torre ou heróis.
-- Divine Stance: phoenix-burst + purify. Proposta: posturas de 12 s, transição 1 s, sem acúmulo. Wrath: ATK +30%, ATK SPD +20%, dano recebido +15%. Sanctuary: ATK normal, ATK SPD −20%, dano recebido −35%. Skill CDR inalterado.
+- Divine Stance: phoenix-burst + purify. Proposta: início ao cruzar 75% HP, Wrath primeiro; posturas de 12 s, transição 1 s, sem acúmulo. Wrath: ATK +30%, ATK SPD +20%, dano recebido +15%. Sanctuary: ATK normal, ATK SPD −20%, dano recebido −35%. Skill CDR inalterado.
 Serializar ataques especiais; preservar básicos e posturas independentes. Holy Nova recortada ao anel apenas na demonstração, PNG original preservado. Laboratório ilustrativo, reprodução pendente de validação visual. Sem alteração de runtime.
 
 ## Thal’Zerath — seleção visual aprovada 2026-12-20
@@ -130,3 +80,9 @@ Laboratório ilustrativo: Dark Blessing usa 1 s de manifestação visual antes d
 - Infernal Attraction: void-implosion. Proposta: fase III; raio 160 px; aviso 1,5 s; deslocamento máximo 64 px em 0,5 s; cooldown 18 s; sem dano; excluir protegidos por escudo; destinos válidos; recovery 0,5 s e mais 1 s antes de eventual Burst.
 - Demonic Ascension: boss-roar-wave + enrage-flare. Fases aprovadas a 60% e 25% HP; sem cura, invulnerabilidade, dano de transição ou reset de cooldown. Fase II libera Dominion e Hellgate; fase III libera Attraction e fúria proposta: ATK +20%, ATK SPD +25%, MOV SPD +15%, Skill CDR normal. Tempos e perda de HP ilustrativos.
 Escala de referência 3× preservada; especiais serializados; limites de invocação compartilhados entre fases. Laboratório ilustrativo, sem alteração de runtime. Curadoria visual dos nove bosses concluída; validação visual do último laboratório e revisão consolidada pendentes.
+
+## Registro consolidado e próximos gates
+
+- 9 bosses, 36 habilidades, 46 sprites distintos e 63 associações boss/habilidade/sprite aprovadas; 20 sprites também referenciados por heróis ou cartas. Registro: https://codex-game-studio.vercel.app/ashen-souls/vfx-2.0/asset-registry.html
+- B01: auditar os 36 laboratórios; B02: consolidar especificações; B03: sincronizar registro VFX (concluído documentalmente); B04: fechar regras e parâmetros; B05: diagnosticar arquitetura V2; B06: propor componentes reutilizáveis e Boss Lab; B07: implementar e validar Varkhan; B08: demais bosses progressivamente; B09: audiovisual; B10: balanceamento, integração e desempenho. Sequência proposta, não autorização de implementação.
+- Pendências: critérios de desempate, colisões de investida, parâmetros de Abyssal Sting, interação de barreiras e críticos, propriedade e limpeza de reforços, elegibilidade de atração/teleporte, seleção de inimigos fortalecidos, criaturas de Hellgate, transições e cooldowns, áudio e validação visual. Reutilizar lógica existente, preservar E11/E08.1, saves isolados e recovery de movimento 0,5 s.

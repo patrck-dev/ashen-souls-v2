@@ -8,6 +8,7 @@
 [sub_resource type="Resource" id="Animation"]
 script = ExtResource("4")
 sheet = ExtResource("2")
+carry_pivot = Vector2(37, 62)
 attack_sheet = ExtResource("3")
 main_pivots = PackedVector2Array(30, 62, 30, 62, 30, 62, 30, 62, 30, 62, 30, 62, 30, 62, 30, 62, 31, 62, 32, 63)
 attack_pivots = PackedVector2Array(62, 94, 62, 94, 62, 94, 62, 94)

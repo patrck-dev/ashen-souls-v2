@@ -10,3 +10,12 @@ res://data/heroes/bard.tres
 res://data/heroes/cleric.tres
 res://scripts/combat_sample.gd
 res://scripts/combat/hero_animation.gd
+res://data/heroes/druid.tres
+res://data/heroes/firemage.tres
+res://data/heroes/guardian.tres
+res://data/heroes/knight.tres
+res://data/heroes/lancer.tres
+res://data/heroes/mage.tres
+res://data/heroes/necromancer.tres
+res://data/heroes/paladin.tres
+res://data/summons/necro_skeleton.tres

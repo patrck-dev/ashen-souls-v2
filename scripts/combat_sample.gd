@@ -174,7 +174,7 @@ func _process(_delta: float) -> void:
 	_update_hero_drag_preview()
 	var hovered: BattleHero
 	if _hero_hover_allowed() and get_viewport().gui_get_hovered_control() == null:
-		hovered = _dragging_hero if is_instance_valid(_dragging_hero) else _hero_at(get_global_mouse_position())
+		hovered = _dragging_hero if is_instance_valid(_dragging_hero) else _hero_at(get_global_mouse_position(), true)
 	if hovered != _hovered_hero:
 		if is_instance_valid(_hovered_hero):
 			_hovered_hero.set_hover_feedback(false)
@@ -228,7 +228,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var point := get_global_mouse_position()
 	if event.pressed:
-		_dragging_hero = _hero_at(point) if _hero_hover_allowed() else null
+		_dragging_hero = _hero_at(point, true) if _hero_hover_allowed() else null
 		_hero_press_ms = Time.get_ticks_msec()
 	else:
 		if is_instance_valid(_dragging_hero) and _hero_hover_allowed() \
@@ -238,10 +238,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_update_hero_drag_preview()
 
 
-func _hero_at(point: Vector2) -> BattleHero:
+func _hero_at(point: Vector2, include_summons := false) -> BattleHero:
 	var selected: BattleHero = null
 	for actor in _actors:
-		if actor.config != Skeleton and actor.contains_sprite(point) \
+		if (include_summons or actor.config != Skeleton) and actor.contains_sprite(point) \
 				and (selected == null or actor.position.y > selected.position.y):
 			selected = actor
 	return selected

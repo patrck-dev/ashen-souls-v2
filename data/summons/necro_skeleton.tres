@@ -8,6 +8,7 @@
 [sub_resource type="Resource" id="Skeleton_Animation"]
 script = ExtResource("2")
 sheet = ExtResource("3")
+carry_pivot = Vector2(30, 60)
 attack_sheet = ExtResource("4")
 basic_duration = 0.333333
 death_frames = 2

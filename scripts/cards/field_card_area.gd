@@ -7,7 +7,7 @@ var axes: Vector2
 var whole_field: bool
 
 
-func _init(arena: Rect2, requested: Vector2, percent: int) -> void:
+func _init(arena: Rect2, requested: Vector2, percent: float) -> void:
 	bounds = arena
 	whole_field = percent >= 100
 	if whole_field or percent <= 0:
@@ -32,6 +32,15 @@ func distributed_points(count: int, phase := 0.0) -> PackedVector2Array:
 	for index in count:
 		var radius := sqrt((index + 0.5) / count)
 		points.append(center + Vector2.from_angle(index * 2.39996323 + phase) * radii * radius)
+	return points
+
+
+func ring_points(outer: int, inner: int, phase: float) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for index in outer:
+		points.append(center + Vector2.from_angle(phase + TAU * index / outer) * axes * 0.79)
+	for index in inner:
+		points.append(center + Vector2.from_angle(phase + PI * 0.5 + TAU * index / inner) * axes * 0.31)
 	return points
 
 

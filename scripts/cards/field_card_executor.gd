@@ -70,7 +70,7 @@ func can_confirm(card: FieldCard, point: Vector2, bounds: Rect2) -> bool:
 		return false
 	if card.activation == FieldCard.Activation.MANUAL and not bounds.has_point(point):
 		return false
-	var percent := 100 if card.activation == FieldCard.Activation.RANDOM else card.arena_percent
+	var percent := 100.0 if card.activation == FieldCard.Activation.RANDOM else card.arena_percent
 	var cast := _make_cast(card, FieldCardArea.new(bounds, point, percent), heroes, 0.0)
 	return _has_effect(cast, heroes)
 
@@ -109,6 +109,13 @@ func _make_cast(card: FieldCard, area: FieldCardArea, heroes: Array[BattleHero],
 		if effect.kind != "summon_skeletons" or card.hero_id != &"necromancer":
 			continue
 		var count := int(effect.count)
+		var offsets: Array = card.visual_setup.get("summon_offsets", [])
+		if not offsets.is_empty():
+			for slot in offsets:
+				var point := area.center + Vector2(float(slot[0]), float(slot[1]))
+				if area.contains(point) and _can_spawn.call(point):
+					cast.summon_points.append(point)
+			continue
 		var candidates := area.distributed_points(count * 9, phase)
 		if cast.card.visual_setup.get("mode", "") == "summons":
 			candidates.insert(0, area.center)
@@ -182,12 +189,18 @@ func execute(cast: Cast) -> void:
 		match effect.kind:
 			"damage":
 				var count := maxi(1, int(effect.get("wave_count", 1)))
+				var repetitions := int(effect.get("repeat_series", 1))
 				if count == 1:
 					_resolve(cast, effect, heroes)
+					for repeat_index in range(1, repetitions):
+						_schedule(cast, effect, cast.card.reference_duration_seconds * repeat_index, 1)
 				else:
 					var portion := effect.duplicate()
 					portion.attack_percent = float(effect.attack_percent) / count
-					_schedule(cast, portion, float(effect.wave_interval_seconds), count, float(effect.first_wave_seconds))
+					var timing := cast.card.damage_wave_timing(effect)
+					for repeat_index in repetitions:
+						var start := timing.x + cast.card.reference_duration_seconds * repeat_index
+						_schedule(cast, portion, timing.y, count, start)
 			"periodic_damage", "periodic_heal":
 				_schedule(cast, effect, float(effect.pulse_interval_seconds), int(effect.pulse_count))
 			"contact_traps":

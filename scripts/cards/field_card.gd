@@ -14,7 +14,7 @@ const ICON_COLUMNS := 5
 @export var icon: Texture2D
 @export var activation: Activation
 @export var field_targets: Array[StringName]
-@export_range(0, 100, 1) var arena_percent := 0
+@export_range(0.0, 100.0, 0.01) var arena_percent := 0.0
 ## Reference window from the specification. Each timed mechanic keeps its own duration.
 @export var reference_duration_seconds := 0.0
 @export var effects: Array[Dictionary]
@@ -44,8 +44,22 @@ func area_effect_end() -> float:
 		if kind in ["periodic_damage", "periodic_heal"]:
 			end = maxf(end, float(effect.pulse_count) * float(effect.pulse_interval_seconds))
 		elif kind == "damage" and int(effect.get("wave_count", 1)) > 1:
-			end = maxf(end, float(effect.first_wave_seconds) + (int(effect.wave_count) - 1) * float(effect.wave_interval_seconds))
+			var timing := damage_wave_timing(effect)
+			end = maxf(end, timing.x + (int(effect.wave_count) - 1) * timing.y)
 	return end
+
+
+## For approved cadence changes, derive hit timing from the configured visual sequence.
+func damage_wave_timing(effect: Dictionary) -> Vector2:
+	var first := float(effect.first_wave_seconds)
+	var interval := float(effect.wave_interval_seconds)
+	if not visual_setup.get("align_hits", false):
+		return Vector2(first, interval)
+	var lead := float(visual_setup.get("hit_lead", 0.0))
+	var step: Array = visual_setup.get("step", [])
+	var last := minf(reference_duration_seconds, lead + (int(visual_setup.count) - 1) * float(step[0]))
+	first = maxf(first, lead)
+	return Vector2(first, maxf(0.001, (last - first) / (int(effect.wave_count) - 1)))
 
 
 func display_icon() -> AtlasTexture:

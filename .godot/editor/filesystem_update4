@@ -19,3 +19,4 @@ res://data/heroes/mage.tres
 res://data/heroes/necromancer.tres
 res://data/heroes/paladin.tres
 res://data/summons/necro_skeleton.tres
+res://scripts/cards/field_card.gd

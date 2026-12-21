@@ -20,6 +20,12 @@ const ExtentOverrides := {
 }
 # Frame width, height and occupied frame count from the 7d4ab03 Field Skills Lab.
 const Sheets := {
+	"hunters-trap.png": Vector3i(48, 48, 12),
+	"quickdraw-slash.png": Vector3i(104, 64, 10),
+	"bone-spear-flight.png": Vector3i(70, 32, 8),
+	"bone-spear-impact.png": Vector3i(72, 68, 14),
+	"hammer-smash.png": Vector3i(84, 56, 14),
+	"barrier-block.png": Vector3i(40, 56, 15),
 	"acid-splash.png": Vector3i(96, 72, 26),
 	"air-burst.png": Vector3i(112, 74, 15),
 	"angel-feathers.png": Vector3i(56, 72, 20),
@@ -95,6 +101,12 @@ const Sheets := {
 ## Union of nontransparent pixels across each sheet's playable frames.
 ## A stable footprint avoids changes in depth as the animation changes frames.
 const VisibleBounds := {
+	"hunters-trap.png": Rect2(1, 4, 43, 43),
+	"quickdraw-slash.png": Rect2(4, 0, 96, 55),
+	"bone-spear-flight.png": Rect2(4, 4, 58, 23),
+	"bone-spear-impact.png": Rect2(11, 10, 56, 53),
+	"hammer-smash.png": Rect2(3, 9, 80, 45),
+	"barrier-block.png": Rect2(1, 2, 39, 52),
 	"acid-splash.png": Rect2(2, 1, 94, 71),
 	"air-burst.png": Rect2(3, 18, 104, 53),
 	"angel-feathers.png": Rect2(3, 5, 50, 67),
@@ -178,6 +190,8 @@ class Clip extends Sprite2D:
 	var tracks_actor: bool
 	var playback_duration: float
 	var animation_end: float
+	var hold_at := -1.0
+	var resume_at: float
 	var elapsed: float
 	var falling: bool
 	var flight_angle: float
@@ -187,17 +201,8 @@ class Clip extends Sprite2D:
 	var fade_out: float
 	var marker: int
 
-class ImpactWarning extends Node2D:
-	var elapsed: float
-	var duration: float
-
-	func _draw() -> void:
-		draw_circle(Vector2.ZERO, 18.0, Color(0.85, 0.13, 0.12, 0.25), true, -1.0, true)
-		draw_arc(Vector2.ZERO, 18.0, 0.0, TAU, 40, Color("#ff806d"), 1.5, true)
-
 var _textures: Dictionary[String, Texture2D] = {}
 var _clips: Array[Clip] = []
-var _warnings: Array[ImpactWarning] = []
 var _next_marker := 0
 
 
@@ -262,13 +267,20 @@ func cast(card: FieldCard, area: FieldCardArea, heroes: Array[BattleHero], tower
 			continue
 		var at_summons := path in ["grave-rise.png", "necro-summon-circle.png"]
 		var placements := summons if at_summons else points
+		var extra := int(card.visual_setup.get("extra_tendrils", 0)) if path == "shadow-tendrils.png" else 0
+		var effect_layouts := layouts
+		if extra > 0:
+			placements = area.distributed_points(point_count + extra, phase)
+			effect_layouts = []
+			for layout_index in layouts.size():
+				effect_layouts.append(area.distributed_points(point_count + extra, phase + layout_index * 0.77))
 		for placement in placements.size():
 			var radial := placement * PI / 3.0 if spec.get("variable_radial_rotation", false) else 0.0
 			var offset := delay + placement * 0.045
 			var duration := minf(window, 1.35) if at_summons else maxf(0.0, window - offset)
 			var regional_positions := PackedVector2Array()
 			if not at_summons and not (card.visual_setup.get("mode", "") == "fade_layer" and path == "dark-mist.png"):
-				for layout in layouts:
+				for layout in effect_layouts:
 					regional_positions.append(layout[placement])
 			_add(spec, placements[placement], null, duration, offset, RegionalExtent, radial, 0, regional_positions)
 		if card.id in [&"druid_card_3", &"druid_card_5", &"necromancer_card_3", &"paladin_card_5"] and path != "divine-beam.png":
@@ -298,41 +310,77 @@ func _cast_adjusted(card: FieldCard, area: FieldCardArea, heroes: Array[BattleHe
 	var gap := float(profile.get("gap", 0.0))
 	var start := 0.0
 	var wave: Dictionary = {}
+	var pulse: Dictionary = {}
 	for effect in card.effects:
 		if int(effect.get("wave_count", 1)) > 1:
 			wave = effect
-			break
+		elif effect.kind == "periodic_damage":
+			pulse = effect
 	if not wave.is_empty() and (profile.get("mechanical_waves", false) or not profile.has("count")):
 		groups = int(wave.wave_count)
 		gap = float(wave.wave_interval_seconds)
 		start = float(wave.first_wave_seconds)
+	elif not wave.is_empty() and profile.get("spread_between_hits", false):
+		gap = float(wave.wave_interval_seconds) / maxi(1, groups - 1)
+	elif not pulse.is_empty() and profile.get("mechanical_pulses", false):
+		groups = int(pulse.pulse_count)
+		gap = float(pulse.pulse_interval_seconds)
+		start = gap
 	var use_random := bool(profile.get("random", false))
 	var intervals: Array = profile.get("step", [])
 	var batch: Array = profile.get("batch", [])
 	var clock := 0.0
 	var pending := 0
 	var deadline := card.area_effect_end() if profile.get("sync", false) else 0.0
-	for group in groups:
-		var points := area.visual_points(count, phase + group * 0.77, random if use_random else null)
-		if profile.get("radial_distribution", false):
-			points = area.distributed_points(count, phase + group * 0.77)
+	var native_tail := _sequence_tail(card)
+	var emission_window := maxf(0.0, card.reference_duration_seconds - native_tail - EndFade)
+	if profile.get("align_tail_to_pulses", false) and not intervals.is_empty():
+		start = maxf(0.0, card.area_effect_end() - native_tail - float(intervals[1]) * (count - 1))
+	var rings: Array = profile.get("ring", [])
+	var series := int(profile.get("series", 1))
+	for group in groups * series:
+		var slot := group % groups
+		var cycle_start := floori(float(group) / groups) * card.reference_duration_seconds
+		if slot == 0:
+			clock = 0.0
+			pending = 0
+		var group_count := count + (int(profile.get("first_bonus", 0)) if slot == 0 else 0)
+		var points := area.visual_points(group_count, phase + slot * 0.77, random if use_random else null)
+		if profile.get("radial_distribution", false) or profile.get("mechanical_waves", false):
+			points = area.distributed_points(group_count, phase + slot * 0.77)
+		if not rings.is_empty():
+			points = area.ring_points(int(rings[0]), int(rings[1]), phase)
 		for index in points.size():
-			var delay := start + group * gap + clock
+			var delay := start + slot * gap + clock
+			if mode == "paired_projectile":
+				delay += (index - (points.size() - 1) * 0.5) * 0.10
+			if profile.get("fit_window", false):
+				var stratum := (index + random.randf_range(0.0, 0.20)) / maxf(1.0, points.size() - 0.8)
+				delay = minf(stratum, 1.0) * emission_window
 			if deadline > 0.0 and not wave.is_empty() and not profile.has("count"):
 				delay = maxf(0.0, delay - gap * 0.72)
+			delay += cycle_start
+			var point := points[index]
+			if profile.get("fit_impact", false) and not area.whole_field:
+				point = _fit_impact_point(area, point, String(card.vfx.back().path).get_file())
 			if mode == "rain":
 				var angle := float(profile.get("diagonal", 0.0)) * (1.0 if index % 2 == 0 else -1.0)
-				_emit_arrow_pair(card, points[index], delay, angle, not wave.is_empty() and start > 0.0)
+				_emit_arrow_pair(card, point, delay, angle, not wave.is_empty() and start > 0.0)
+			elif mode == "paired_projectile":
+				_emit_projectile_pair(card.vfx[0], card.vfx[1], point, delay, true)
 			elif mode == "meteor":
-				_emit_meteor(card, points[index], delay, float(profile.get("scale", 1.0)))
+				_emit_meteor(card, point, delay, float(profile.get("scale", 1.0)))
 			else:
 				for spec_index in card.vfx.size():
+					if spec_index > 0 and (profile.get("actor_secondary", false) or profile.get("regional_primary_only", false)):
+						continue
 					if not batch.is_empty() and spec_index != index % card.vfx.size():
 						continue
 					var spec := card.vfx[spec_index].duplicate()
 					spec["scale_factor"] = profile.get("scale", 1.0)
-					spec["deadline"] = deadline
+					spec["deadline"] = deadline + cycle_start if deadline > 0.0 else 0.0
 					spec["drift"] = profile.get("motion", 0.0)
+					spec["y_offset"] = profile.get("regional_y", 0.0)
 					spec["fade_out"] = profile.get("fade", EndFade)
 					var offset := float(spec.get("start_delay_seconds", 0.0))
 					var path := String(spec.path).get_file()
@@ -343,7 +391,10 @@ func _cast_adjusted(card: FieldCard, area: FieldCardArea, heroes: Array[BattleHe
 					var window := maxf(0.01, card.reference_duration_seconds - delay - offset)
 					var once := not intervals.is_empty() or groups > 1 or bool(profile.get("once", false))
 					var radial := index * PI / 3.0 if spec.get("variable_radial_rotation", false) else 0.0
-					_add(spec, points[index], null, window, delay + offset, RegionalExtent,
+					if profile.has("rotations"):
+						var turn := float(profile.rotations)
+						radial = deg_to_rad(random.randf_range(-turn, turn))
+					_add(spec, point, null, window, delay + offset, RegionalExtent,
 						radial, 0, PackedVector2Array(), PhaseDuration, once)
 			if not intervals.is_empty():
 				if pending == 0:
@@ -358,6 +409,47 @@ func _cast_adjusted(card: FieldCard, area: FieldCardArea, heroes: Array[BattleHe
 			for hero in heroes:
 				if card.id != &"druid_card_3" or area.contains(hero.global_position):
 					_add(spec, hero.global_position, hero, card.reference_duration_seconds, 0.0, SupportExtent)
+	if profile.get("actor_secondary", false):
+		var spec := card.vfx[1].duplicate()
+		spec["layer"] = 1
+		spec["x_offset"] = profile.get("actor_x", 0.0)
+		for hero in heroes:
+			if area.contains(hero.global_position):
+				_add(spec, hero.global_position, hero, 1.0, 0.0, SupportExtent,
+					0.0, 0, PackedVector2Array(), PhaseDuration, true)
+
+
+func _fit_impact_point(area: FieldCardArea, point: Vector2, path: String) -> Vector2:
+	var grid: Vector3i = Sheets[path]
+	var visible: Rect2 = VisibleBounds[path]
+	var scale_factor := RegionalExtent / maxf(grid.x, grid.y)
+	var half_width := visible.size.x * scale_factor * 0.5
+	var height := visible.size.y * scale_factor
+	var ray := (point - area.center) / area.axes
+	var a := ray.length_squared()
+	if is_zero_approx(a):
+		return point
+	var limit := 1.0
+	# Solve the ellipse boundary along the placement ray for each visible corner.
+	for corner in [Vector2(-half_width, -height), Vector2(half_width, -height),
+			Vector2(-half_width, 0.0), Vector2(half_width, 0.0)]:
+		var offset: Vector2 = corner / area.axes
+		var b := ray.dot(offset)
+		var c := offset.length_squared() - 1.0
+		limit = minf(limit, (-b + sqrt(maxf(0.0, b * b - a * c))) / a)
+	return area.center + (point - area.center) * clampf(limit, 0.0, 1.0)
+
+
+func _sequence_tail(card: FieldCard) -> float:
+	var length := 0.0
+	for spec in card.vfx:
+		var grid: Vector3i = Sheets[String(spec.path).get_file()]
+		var frames := grid.z - (ArrowImpactFirstFrame if String(spec.path).ends_with("arrow-impact.png") else 0)
+		if card.visual_setup.get("mode", "") == "rain":
+			length += frames / Fps
+		else:
+			length = maxf(length, frames / Fps)
+	return length
 
 
 func _cast_actor_effects(card: FieldCard, heroes: Array[BattleHero], tower: Node2D,
@@ -367,7 +459,9 @@ func _cast_actor_effects(card: FieldCard, heroes: Array[BattleHero], tower: Node
 	for index in card.vfx.size():
 		var spec := card.vfx[index].duplicate()
 		spec["layer"] = profile.get("layer", 0)
-		spec["y_offset"] = profile.get("y", 0.0)
+		var offsets: Array = profile.get("effect_offsets", [])
+		spec["x_offset"] = offsets[index][0] if index < offsets.size() else profile.get("x", 0.0)
+		spec["y_offset"] = offsets[index][1] if index < offsets.size() else profile.get("y", 0.0)
 		spec["scale_factor"] = profile.get("scale", 1.0)
 		var delay := float(spec.get("start_delay_seconds", 0.0))
 		for hero in heroes:
@@ -393,34 +487,34 @@ func _cast_actor_effects(card: FieldCard, heroes: Array[BattleHero], tower: Node
 
 
 func _emit_arrow_pair(card: FieldCard, point: Vector2, delay: float, diagonal: float, delay_is_impact: bool) -> void:
-	var fall_time := float(Sheets["arrow-flight.png"].z) / Fps
-	var start := maxf(0.0, delay - fall_time) if delay_is_impact else delay
 	var flight := {"path": Folder + "arrow-flight.png", "rotation_degrees": 90.0 + diagonal,
 		"flight_angle": diagonal, "motion": "vertical_fall"}
+	var impact: Dictionary = card.vfx.back().duplicate()
+	if String(impact.path).ends_with("arrow-impact.png"):
+		impact["rotation_degrees"] = float(impact.get("rotation_degrees", 0.0)) + diagonal
+	_emit_projectile_pair(flight, impact, point, delay, delay_is_impact)
+
+
+func _emit_projectile_pair(flight: Dictionary, impact: Dictionary, point: Vector2,
+		delay: float, delay_is_impact: bool) -> void:
+	var grid: Vector3i = Sheets[String(flight.path).get_file()]
+	var fall_time := grid.z / Fps
+	var start := maxf(0.0, delay - fall_time) if delay_is_impact else delay
 	_add(flight, point, null, fall_time, start, RegionalExtent,
 		0.0, 0, PackedVector2Array(), fall_time / 0.72, true)
-	var impact: Dictionary = card.vfx.back().duplicate()
 	if not String(impact.path).ends_with("arrow-impact.png"):
 		_add(impact, point, null, 0.5, start + fall_time, RegionalExtent,
 			0.0, 0, PackedVector2Array(), PhaseDuration, true)
 	else:
-		impact["rotation_degrees"] = float(impact.get("rotation_degrees", 0.0)) + diagonal
 		_add(impact, point, null, 0.5, start, RegionalExtent,
 			0.0, 0, PackedVector2Array(), fall_time / 0.72, true)
 
 
 func _emit_meteor(card: FieldCard, point: Vector2, delay: float, magnitude: float) -> void:
-	const WarningSeconds := 0.35
-	var warning := ImpactWarning.new()
-	warning.elapsed = -delay
-	warning.duration = WarningSeconds
-	warning.hide()
-	add_child(warning)
-	warning.global_position = point
-	_warnings.append(warning)
+	const MeteorDelay := 0.35
 	var spec: Dictionary = card.vfx.back().duplicate()
 	spec["scale_factor"] = magnitude
-	_add(spec, point, null, 0.6, delay + WarningSeconds, RegionalExtent,
+	_add(spec, point, null, 0.6, delay + MeteorDelay, RegionalExtent,
 		0.0, 0, PackedVector2Array(), PhaseDuration, true)
 
 
@@ -448,7 +542,9 @@ func _cast_damage_waves(card: FieldCard, area: FieldCardArea, effect: Dictionary
 
 func trap_marker(card: FieldCard, point: Vector2, duration: float) -> int:
 	_next_marker += 1
-	_add(card.vfx[0], point, null, duration, 0.0, SupportExtent, 0.0, _next_marker)
+	var spec := card.vfx[0].duplicate()
+	spec["deadline"] = duration
+	_add(spec, point, null, duration, 0.0, SupportExtent, 0.0, _next_marker)
 	return _next_marker
 
 
@@ -523,7 +619,8 @@ func _create_clip(texture: Texture2D, grid: Vector3i, spec: Dictionary, point: V
 	if path == "arrow-impact.png":
 		clip.offset = clip.frame_size * 0.5 - ArrowImpactPivot
 	clip.depth_bias = float(spec.get("layer", 0)) * 0.25
-	clip.offset += Vector2(0.0, float(spec.get("y_offset", 0.0)) / fit).rotated(-clip.rotation)
+	var position_offset := Vector2(float(spec.get("x_offset", 0.0)), float(spec.get("y_offset", 0.0)))
+	clip.offset += (position_offset / fit).rotated(-clip.rotation)
 	clip.fade_in = float(spec.get("fade_in", 0.0))
 	clip.fade_out = float(spec.get("fade_out", EndFade))
 	var deadline := float(spec.get("deadline", 0.0))
@@ -532,6 +629,12 @@ func _create_clip(texture: Texture2D, grid: Vector3i, spec: Dictionary, point: V
 		cycles = mini(cycles, maxi(1, ceili((deadline - delay) / playback - 0.000001)))
 	clip.playback_duration = maxf(0.001, playback)
 	clip.animation_end = clip.playback_duration * cycles
+	var hold_frame := int(spec.get("hold_frame", 0))
+	if hold_frame > 0 and hold_frame < clip.frames:
+		clip.hold_at = (hold_frame - 0.5) / Fps
+		var outro := clip.playback_duration - clip.hold_at
+		clip.resume_at = maxf(clip.hold_at, deadline - delay - outro - clip.fade_out)
+		clip.animation_end = clip.resume_at + outro
 	clip.elapsed = -delay
 	clip.falling = falling
 	clip.flight_angle = deg_to_rad(float(spec.get("flight_angle", 0.0)))
@@ -551,13 +654,6 @@ func _base_offset(bounds: Rect2, frame_size: Vector2, angle: float) -> Vector2:
 
 
 func advance(delta: float) -> void:
-	for index in range(_warnings.size() - 1, -1, -1):
-		var warning := _warnings[index]
-		warning.elapsed += delta
-		if warning.elapsed >= warning.duration:
-			_remove_warning(index)
-		elif warning.elapsed >= 0.0:
-			warning.show()
 	if _clips.is_empty():
 		return
 	for index in range(_clips.size() - 1, -1, -1):
@@ -578,7 +674,6 @@ func advance(delta: float) -> void:
 
 
 func clear() -> void:
-	_clear_warnings()
 	for index in range(_clips.size() - 1, -1, -1):
 		_remove_clip(index)
 
@@ -588,7 +683,6 @@ func has_animations() -> bool:
 
 
 func finish_started() -> void:
-	_clear_warnings()
 	for index in range(_clips.size() - 1, -1, -1):
 		var clip := _clips[index]
 		if clip.elapsed < 0.0:
@@ -598,20 +692,12 @@ func finish_started() -> void:
 
 
 func _finish_cycle(clip: Clip) -> void:
+	if clip.hold_at >= 0.0:
+		clip.resume_at = minf(clip.resume_at, maxf(clip.hold_at, clip.elapsed))
+		clip.animation_end = clip.resume_at + clip.playback_duration - clip.hold_at
+		return
 	var cycle_end := (floori(clip.elapsed / clip.playback_duration) + 1) * clip.playback_duration
 	clip.animation_end = minf(clip.animation_end, cycle_end)
-
-
-func _clear_warnings() -> void:
-	for index in range(_warnings.size() - 1, -1, -1):
-		_remove_warning(index)
-
-
-func _remove_warning(index: int) -> void:
-	var warning := _warnings[index]
-	warning.hide()
-	warning.queue_free()
-	_warnings.remove_at(index)
 
 
 func _remove_clip(index: int) -> void:
@@ -629,6 +715,8 @@ func _update_clip(clip: Clip) -> void:
 		return
 	var point := clip.follow.global_position if is_instance_valid(clip.follow) else clip.point
 	var playback_time := minf(clip.elapsed, clip.animation_end - 0.000001)
+	if clip.hold_at >= 0.0:
+		playback_time = minf(playback_time, clip.hold_at) + maxf(0.0, playback_time - clip.resume_at)
 	var cycle := floori(playback_time / clip.playback_duration)
 	if not clip.regional_positions.is_empty():
 		var step := mini(cycle, clip.regional_positions.size() - 1)

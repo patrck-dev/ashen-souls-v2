@@ -582,7 +582,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/poison-cloud.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 6, "sync": true}
+visual_setup = {"count": 8, "sync": true, "ring": [6, 2]}
 offensive = true
 
 [sub_resource type="Resource" id="field_alchemist_card_3"]
@@ -608,7 +608,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/acid-splash.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/power-up-aura.png", "rotation_degrees": 0, "start_delay_seconds": 0.65}
 ])
-visual_setup = {"mode": "actors"}
+visual_setup = {"mode": "actors", "effect_offsets": [[0, 10], [0, 5]]}
 offensive = false
 
 [sub_resource type="Resource" id="field_alchemist_card_4"]
@@ -618,11 +618,11 @@ hero_id = &"alchemist"
 rank = 4
 title_en = "Chain Reaction"
 title_pt_br = "Reação em Cadeia"
-description_en = "A succession of explosions."
-description_pt_br = "Explosões em sequência."
+description_en = "A succession of explosions centered on the arena."
+description_pt_br = "Explosões sucessivas no centro da arena."
 icon = ExtResource("icon_alchemist")
 cost = 3
-activation = 1
+activation = 4
 field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 2
@@ -642,21 +642,21 @@ hero_id = &"alchemist"
 rank = 5
 title_en = "Chemical Catastrophe"
 title_pt_br = "Catástrofe Química"
-description_en = "A massive chemical reaction."
-description_pt_br = "Reação química massiva."
+description_en = "Two full waves of chemical explosions centered on the arena."
+description_pt_br = "Duas ondas completas de explosões químicas no centro da arena."
 icon = ExtResource("icon_alchemist")
 cost = 3
-activation = 1
+activation = 4
 field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 75
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 160, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
+{"kind": "damage", "repeat_series": 2, "attack_percent": 160, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/toxic-explosion.png", "rotation_degrees": 0}
 ])
-visual_setup = {"sync": true}
+visual_setup = {"sync": true, "series": 2}
 offensive = true
 
 [sub_resource type="Resource" id="field_archer_card_1"]
@@ -672,7 +672,7 @@ icon = ExtResource("icon_archer")
 cost = 1
 activation = 0
 field_targets = Array[StringName]([&"enemies_in_area"])
-arena_percent = 25
+arena_percent = 17.5
 reference_duration_seconds = 1
 effects = Array[Dictionary]([
 {"kind": "damage", "attack_percent": 100, "wave_count": 2, "first_wave_seconds": 0.36, "wave_interval_seconds": 0.5, "targets": ["enemies_in_area"]}
@@ -697,7 +697,7 @@ icon = ExtResource("icon_archer")
 cost = 1
 activation = 0
 field_targets = Array[StringName]([&"enemies_in_area"])
-arena_percent = 25
+arena_percent = 21.25
 reference_duration_seconds = 1
 effects = Array[Dictionary]([
 {"kind": "damage", "attack_percent": 140, "wave_count": 2, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
@@ -705,7 +705,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shrapnel-blast.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 4, "groups": 2, "random": true, "mode": "rain", "mechanical_waves": true}
+visual_setup = {"count": 4, "groups": 3, "random": true, "mode": "rain", "mechanical_waves": false, "spread_between_hits": true, "fit_impact": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_archer_card_3"]
@@ -727,7 +727,7 @@ effects = Array[Dictionary]([
 {"kind": "contact_traps", "count": 6, "attack_percent_per_detonation": 100, "duration_seconds": 10, "targets": ["enemies_in_area"], "max_detonations_per_trap": 1}
 ])
 vfx = Array[Dictionary]([
-{"path": "res://assets/runtime/cards/card-effects/rune-trap.png", "rotation_degrees": 0},
+{"path": "res://assets/runtime/cards/card-effects/hunters-trap.png", "rotation_degrees": 0, "scale_factor": 0.75, "hold_frame": 4, "fade_out": 0.25},
 {"path": "res://assets/runtime/cards/card-effects/small-explosion.png", "rotation_degrees": 0}
 ])
 visual_setup = {"count": 14, "mode": "traps"}
@@ -740,11 +740,11 @@ hero_id = &"archer"
 rank = 4
 title_en = "Endless Rain"
 title_pt_br = "Chuva Incessante"
-description_en = "Persistent waves of falling arrows."
-description_pt_br = "Ondas verticais persistentes."
+description_en = "A sustained rain of arrows centered on the arena."
+description_pt_br = "Uma chuva contínua de flechas no centro da arena."
 icon = ExtResource("icon_archer")
 cost = 3
-activation = 1
+activation = 4
 field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 4
@@ -755,7 +755,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arrow-flight.png", "rotation_degrees": 90, "motion": "vertical_fall"},
 {"path": "res://assets/runtime/cards/card-effects/arrow-impact.png", "rotation_degrees": 90}
 ])
-visual_setup = {"count": 22, "random": true, "mode": "rain", "step": [0.1, 0.18]}
+visual_setup = {"count": 44, "random": true, "mode": "rain", "step": [1, 1], "fit_window": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_archer_card_5"]
@@ -780,7 +780,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arrow-flight.png", "rotation_degrees": 90, "motion": "vertical_fall"},
 {"path": "res://assets/runtime/cards/card-effects/arrow-impact.png", "rotation_degrees": 90}
 ])
-visual_setup = {"count": 32, "random": true, "mode": "rain", "step": [0.055, 0.1], "diagonal": 24}
+visual_setup = {"count": 64, "random": true, "mode": "rain", "step": [0.0275, 0.05], "diagonal": 24}
 offensive = true
 
 [sub_resource type="Resource" id="field_assassin_card_1"]
@@ -790,8 +790,8 @@ hero_id = &"assassin"
 rank = 1
 title_en = "Shadow Blades"
 title_pt_br = "Lâminas Sombrias"
-description_en = "Shadow blades slash in multiple directions."
-description_pt_br = "Cortes sombrios distribuídos em múltiplas orientações."
+description_en = "Shadow blades slash twice across the target area."
+description_pt_br = "Lâminas sombrias cortam duas vezes na área selecionada."
 icon = ExtResource("icon_assassin")
 cost = 1
 activation = 0
@@ -799,12 +799,12 @@ field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 25
 reference_duration_seconds = 1
 effects = Array[Dictionary]([
-{"kind": "damage", "attack_percent": 110, "targets": ["enemies_in_area"]}
+{"kind": "damage", "repeat_series": 2, "attack_percent": 110, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/dagger-slash.png", "variable_radial_rotation": true}
 ])
-visual_setup = {"count": 5, "scale": 0.85, "random": true, "step": [0.055, 0.08], "once": true}
+visual_setup = {"count": 8, "scale": 0.85, "random": true, "step": [0.055, 0.08], "once": true, "series": 2}
 offensive = true
 
 [sub_resource type="Resource" id="field_assassin_card_2"]
@@ -828,7 +828,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/cloak-shimmer.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "actors", "scale": 1.225, "layer": 1, "y": 2, "duration": 15, "sync": true}
+visual_setup = {"mode": "actors", "scale": 1.225, "layer": 1, "y": 10, "duration": 15, "sync": true, "x": 5}
 offensive = false
 
 [sub_resource type="Resource" id="field_assassin_card_3"]
@@ -850,9 +850,9 @@ effects = Array[Dictionary]([
 {"kind": "execute", "common_hp_threshold_percent": 15, "fallback_attack_percent": 60, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
-{"path": "res://assets/runtime/cards/card-effects/shadow-burst.png", "rotation_degrees": 0}
+{"path": "res://assets/runtime/cards/card-effects/quickdraw-slash.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 8}
+visual_setup = {"count": 11, "step": [0.08, 0.08], "rotations": 180}
 offensive = true
 
 [sub_resource type="Resource" id="field_assassin_card_4"]
@@ -924,7 +924,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/ground-slam.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 5, "once": true}
+visual_setup = {"count": 7, "once": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_barbarian_card_2"]
@@ -973,7 +973,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shockwave-ring.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 6}
+visual_setup = {"count": 9}
 offensive = true
 
 [sub_resource type="Resource" id="field_barbarian_card_4"]
@@ -998,7 +998,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/ground-crack-warn.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/rock-shatter.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 8, "scale": 1.1}
+visual_setup = {"count": 12, "scale": 1.1}
 offensive = true
 
 [sub_resource type="Resource" id="field_barbarian_card_5"]
@@ -1023,7 +1023,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/ground-slam.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/shockwave-ring.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 24, "random": true, "step": [0.1, 0.2], "batch": [1, 3]}
+visual_setup = {"count": 32, "random": true, "step": [0.05, 0.09], "batch": [1, 3], "fit_window": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_bard_card_1"]
@@ -1047,7 +1047,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/buff-arrow.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "actors", "scale": 1.4, "layer": -1}
+visual_setup = {"mode": "actors", "scale": 1.05, "layer": -1, "x": 35}
 offensive = false
 
 [sub_resource type="Resource" id="field_bard_card_2"]
@@ -1096,7 +1096,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shockwave-ring.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/sonic-boom.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 8, "sync": true}
+visual_setup = {"count": 12, "sync": false, "groups": 2, "gap": 0.4, "once": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_bard_card_4"]
@@ -1121,7 +1121,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/power-up-aura.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "actors", "duration": 11, "sync": true}
+visual_setup = {"mode": "actors", "duration": 11, "sync": true, "y": 10}
 offensive = false
 
 [sub_resource type="Resource" id="field_bard_card_5"]
@@ -1220,7 +1220,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/sanctuary.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "actors", "regional": true, "once": true, "scale": 1.3, "layer": -1, "y": 6}
+visual_setup = {"mode": "actors", "regional": true, "once": true, "scale": 1.3, "layer": -1, "y": 17, "x": 3}
 offensive = false
 
 [sub_resource type="Resource" id="field_cleric_card_4"]
@@ -1284,7 +1284,7 @@ icon = ExtResource("icon_druid")
 cost = 1
 activation = 0
 field_targets = Array[StringName]([&"enemies_in_area"])
-arena_percent = 25
+arena_percent = 20
 reference_duration_seconds = 1
 effects = Array[Dictionary]([
 {"kind": "damage", "attack_percent": 100, "targets": ["enemies_in_area"]}
@@ -1316,7 +1316,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/bloom-heal.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "actors", "scale": 1.2, "layer": 1}
+visual_setup = {"mode": "actors", "scale": 1.8, "layer": -1}
 offensive = false
 
 [sub_resource type="Resource" id="field_druid_card_3"]
@@ -1341,7 +1341,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/sprout-burst.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 8, "regional_actors": true}
+visual_setup = {"count": 13, "regional_actors": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_druid_card_4"]
@@ -1389,7 +1389,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/nature-cast.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 14, "radial_distribution": true, "regional_actors": true}
+visual_setup = {"count": 19, "radial_distribution": true, "regional_actors": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_firemage_card_1"]
@@ -1413,7 +1413,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/fire-nova.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 6}
+visual_setup = {"count": 7}
 offensive = true
 
 [sub_resource type="Resource" id="field_firemage_card_2"]
@@ -1437,7 +1437,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/ground-flames.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 8}
+visual_setup = {"count": 10, "ring": [6, 4]}
 offensive = true
 
 [sub_resource type="Resource" id="field_firemage_card_3"]
@@ -1461,6 +1461,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/fire-pillar.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 9, "mechanical_waves": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_firemage_card_4"]
@@ -1484,7 +1485,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/fire-tornado.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 7, "motion": 22, "sync": true, "fade": 0.5}
+visual_setup = {"count": 13, "motion": 22, "sync": true, "fade": 0.5}
 offensive = true
 
 [sub_resource type="Resource" id="field_firemage_card_5"]
@@ -1506,7 +1507,6 @@ effects = Array[Dictionary]([
 {"kind": "damage", "attack_percent": 200, "wave_count": 3, "first_wave_seconds": 0.35, "wave_interval_seconds": 0.85, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
-{"path": "res://assets/runtime/cards/card-effects/meteor-shadow.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/meteor-strike.png", "rotation_degrees": 0}
 ])
 visual_setup = {"count": 24, "mode": "meteor", "step": [0.065, 0.11], "scale": 1.15, "random": true}
@@ -1533,7 +1533,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/frost-armor.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "actors", "scale": 1.25, "layer": -1, "sync": true}
+visual_setup = {"mode": "actors", "scale": 1.25, "layer": -1, "sync": true, "y": 10}
 offensive = false
 
 [sub_resource type="Resource" id="field_guardian_card_2"]
@@ -1557,7 +1557,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/bubble-shield.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "actors", "scale": 1.3, "y": 8, "layer": 1, "sync": true}
+visual_setup = {"mode": "actors", "scale": 1.495, "y": 19, "layer": 1, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_guardian_card_3"]
@@ -1606,7 +1606,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shield-bubble.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "actors", "scale": 1.15, "layer": 1, "y": 8, "sync": true}
+visual_setup = {"mode": "actors", "scale": 1.38, "layer": 1, "y": 13, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_guardian_card_5"]
@@ -1630,7 +1630,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/energy-shield.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "actors", "scale": 2, "tower_scale": 3, "layer": 1, "y": 8, "duration": 14, "sync": true}
+visual_setup = {"mode": "actors", "scale": 2, "tower_scale": 3.3, "layer": 1, "y": 13, "duration": 14, "sync": true, "tower_y": 15}
 offensive = false
 
 [sub_resource type="Resource" id="field_knight_card_1"]
@@ -1654,7 +1654,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/spin-slash.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 6, "scale": 1.15, "once": true}
+visual_setup = {"count": 10, "scale": 1.15, "once": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_knight_card_2"]
@@ -1679,7 +1679,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/blessed.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "actors", "scale": 1.5, "layer": 1, "duration": 8, "sync": true}
+visual_setup = {"mode": "actors", "scale": 1.725, "layer": 1, "duration": 8, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_knight_card_3"]
@@ -1728,7 +1728,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/spin-slash.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/attack-glint.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 24, "step": [0.1, 0.1], "random": true}
+visual_setup = {"count": 24, "step": [0.065, 0.065], "random": true, "align_hits": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_knight_card_5"]
@@ -1753,7 +1753,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/holy-sword-fall.png", "rotation_degrees": 0, "experimental_recolor": true},
 {"path": "res://assets/runtime/cards/card-effects/shockwave-ring.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 36, "step": [0.1, 0.1], "random": true}
+visual_setup = {"count": 36, "step": [0.05, 0.05], "random": true, "align_hits": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_lancer_card_1"]
@@ -1769,7 +1769,7 @@ icon = ExtResource("icon_lancer")
 cost = 1
 activation = 0
 field_targets = Array[StringName]([&"enemies_in_area"])
-arena_percent = 25
+arena_percent = 18.75
 reference_duration_seconds = 1
 effects = Array[Dictionary]([
 {"kind": "damage", "attack_percent": 120, "targets": ["enemies_in_area"]}
@@ -1777,7 +1777,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/bone-spike-erupt.png", "rotation_degrees": 0, "experimental_recolor": true}
 ])
-visual_setup = {"count": 6, "step": [0.1, 0.1]}
+visual_setup = {"count": 8, "step": [0.1, 0.1]}
 offensive = true
 
 [sub_resource type="Resource" id="field_lancer_card_2"]
@@ -1801,7 +1801,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/spear-thrust.png", "rotation_degrees": 90, "motion": "vertical_fall"}
 ])
-visual_setup = {"count": 12, "step": [0.1, 0.1]}
+visual_setup = {"count": 12, "step": [0.065, 0.065], "regional_y": 14, "align_hits": true, "hit_lead": 0.75}
 offensive = true
 
 [sub_resource type="Resource" id="field_lancer_card_3"]
@@ -1825,7 +1825,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/crater-impact.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 15, "step": [0.1, 0.1], "random": true}
+visual_setup = {"count": 19, "step": [0.045, 0.045], "random": true, "align_hits": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_lancer_card_4"]
@@ -1847,9 +1847,10 @@ effects = Array[Dictionary]([
 {"kind": "periodic_damage", "attack_percent_per_pulse": 40, "pulse_count": 4, "targets": ["enemies_in_area"], "pulse_interval_seconds": 1}
 ])
 vfx = Array[Dictionary]([
-{"path": "res://assets/runtime/cards/card-effects/spear-thrust.png", "rotation_degrees": 90, "motion": "vertical_fall"}
+{"path": "res://assets/runtime/cards/card-effects/bone-spear-flight.png", "rotation_degrees": 90, "motion": "vertical_fall"},
+{"path": "res://assets/runtime/cards/card-effects/bone-spear-impact.png", "rotation_degrees": 90}
 ])
-visual_setup = {"count": 20, "step": [0.1, 0.1], "random": true}
+visual_setup = {"count": 5, "step": [0.1, 0.1], "random": true, "mode": "paired_projectile", "mechanical_pulses": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_lancer_card_5"]
@@ -1872,9 +1873,10 @@ effects = Array[Dictionary]([
 {"kind": "attack_buff", "increase_percent": 15, "duration_seconds": 6, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
-{"path": "res://assets/runtime/cards/card-effects/air-burst.png", "rotation_degrees": 0}
+{"path": "res://assets/runtime/cards/card-effects/sonic-boom.png", "rotation_degrees": 90},
+{"path": "res://assets/runtime/cards/card-effects/barrier-block.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 9, "step": [0.1, 0.1]}
+visual_setup = {"count": 9, "step": [0.1, 0.1], "actor_secondary": true, "actor_x": 20}
 offensive = true
 
 [sub_resource type="Resource" id="field_mage_card_1"]
@@ -1890,7 +1892,7 @@ icon = ExtResource("icon_mage")
 cost = 1
 activation = 0
 field_targets = Array[StringName]([&"enemies_in_area"])
-arena_percent = 25
+arena_percent = 20
 reference_duration_seconds = 1
 effects = Array[Dictionary]([
 {"kind": "damage", "attack_percent": 110, "targets": ["enemies_in_area"]}
@@ -1898,7 +1900,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arcane-burst.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 5}
+visual_setup = {"count": 8}
 offensive = true
 
 [sub_resource type="Resource" id="field_mage_card_2"]
@@ -1923,6 +1925,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/lightning-strike.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/storm-field.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 5, "first_bonus": 3, "mechanical_waves": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_mage_card_3"]
@@ -1948,7 +1951,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arcane-burst.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/arcane-beam.png", "rotation_degrees": 90, "anchor": "ground"}
 ])
-visual_setup = {"count": 20, "step": [0.1, 0.1], "random": true}
+visual_setup = {"count": 20, "step": [0.065, 0.065], "random": true, "align_hits": true, "hit_lead": 0.255}
 offensive = true
 
 [sub_resource type="Resource" id="field_mage_card_4"]
@@ -1972,7 +1975,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arcane-rain.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 16, "step": [0.1, 0.1], "random": true}
+visual_setup = {"count": 21, "step": [0.065, 0.065], "random": true, "align_tail_to_pulses": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_mage_card_5"]
@@ -1996,7 +1999,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/void-implosion.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 32, "step": [0.1, 0.1], "random": true}
+visual_setup = {"count": 37, "step": [0.05, 0.05], "random": true, "align_hits": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_necromancer_card_1"]
@@ -2012,7 +2015,7 @@ icon = ExtResource("icon_necromancer")
 cost = 1
 activation = 0
 field_targets = Array[StringName]([&"enemies_in_area"])
-arena_percent = 25
+arena_percent = 20
 reference_duration_seconds = 1
 effects = Array[Dictionary]([
 {"kind": "damage", "attack_percent": 110, "targets": ["enemies_in_area"]}
@@ -2020,7 +2023,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/bone-spike-erupt.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 8, "scale": 0.85, "once": true}
+visual_setup = {"count": 10, "scale": 0.85, "once": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_necromancer_card_2"]
@@ -2030,13 +2033,13 @@ hero_id = &"necromancer"
 rank = 2
 title_en = "Raise Dead"
 title_pt_br = "Erguer os Mortos"
-description_en = "Summons skeletons in the target region."
-description_pt_br = "Invocação regional."
+description_en = "Summons three skeletons in formation around the selected point."
+description_pt_br = "Invoca três esqueletos em formação ao redor do ponto selecionado."
 icon = ExtResource("icon_necromancer")
 cost = 1
 activation = 0
 field_targets = Array[StringName]([&"ground_in_area"])
-arena_percent = 50
+arena_percent = 25
 reference_duration_seconds = 12
 effects = Array[Dictionary]([
 {"kind": "summon_skeletons", "count": 3, "duration_seconds": 12, "targets": ["ground_in_area"]}
@@ -2044,7 +2047,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/grave-rise.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "summons"}
+visual_setup = {"mode": "summons", "summon_offsets": [[-28, -14], [28, -14], [0, 28]]}
 offensive = false
 
 [sub_resource type="Resource" id="field_necromancer_card_3"]
@@ -2069,7 +2072,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/soul-harvest.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 8, "groups": 2, "gap": 0.85}
+visual_setup = {"count": 14, "groups": 1, "gap": 0, "step": [0.05, 0.05]}
 offensive = true
 
 [sub_resource type="Resource" id="field_necromancer_card_4"]
@@ -2118,7 +2121,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/dark-mist.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/shadow-tendrils.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "fade_layer", "fade": 1.1}
+visual_setup = {"mode": "fade_layer", "fade": 1.1, "extra_tendrils": 4}
 offensive = true
 
 [sub_resource type="Resource" id="field_paladin_card_1"]
@@ -2134,15 +2137,15 @@ icon = ExtResource("icon_paladin")
 cost = 1
 activation = 0
 field_targets = Array[StringName]([&"enemies_in_area"])
-arena_percent = 25
+arena_percent = 18.75
 reference_duration_seconds = 1
 effects = Array[Dictionary]([
 {"kind": "damage", "attack_percent": 110, "targets": ["enemies_in_area"]}
 ])
 vfx = Array[Dictionary]([
-{"path": "res://assets/runtime/cards/card-effects/holy-smite.png", "rotation_degrees": 0}
+{"path": "res://assets/runtime/cards/card-effects/hammer-smash.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 7}
+visual_setup = {"count": 8, "step": [0.05, 0.05], "once": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_paladin_card_2"]
@@ -2166,7 +2169,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/halo-crown.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "actors", "scale": 1.15, "layer": 1, "y": -70, "duration": 10, "sync": true}
+visual_setup = {"mode": "actors", "scale": 1.15, "layer": 1, "y": -50, "duration": 10, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_paladin_card_3"]
@@ -2190,7 +2193,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/holy-explosion.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 8, "scale": 1.15, "once": true}
+visual_setup = {"count": 12, "scale": 1.15, "once": true, "step": [0.05, 0.05]}
 offensive = true
 
 [sub_resource type="Resource" id="field_paladin_card_4"]
@@ -2240,7 +2243,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/divine-beam.png", "rotation_degrees": 0, "anchor": "ground"},
 {"path": "res://assets/runtime/cards/card-effects/holy-nova.png", "rotation_degrees": 0}
 ])
-visual_setup = {"count": 20, "regional_actors": true}
+visual_setup = {"count": 16, "regional_actors": true, "regional_primary_only": true, "random": true, "step": [0.1, 0.1]}
 offensive = true
 
 [resource]

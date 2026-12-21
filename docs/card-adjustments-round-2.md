@@ -42,6 +42,10 @@ Este registro incremental contém exclusivamente as cartas e alterações solici
 | Guardian | II | Bubble Shield | Efeito vinculado ao herói: escala ×1,15 e Y +15 px. | Nenhuma alteração mecânica solicitada. | Pendente |
 | Guardian | IV | Guardian's Oath | Escala visual ×1,20. | Nenhuma alteração mecânica solicitada. | Pendente |
 | Guardian | V | Unbreakable Bastion | Efeito da torre: escala ×1,10 e Y +15 px. Efeito vinculado aos heróis: Y +5 px, mantendo escala. | Nenhuma alteração mecânica solicitada. | Pendente |
+| Knight | I | Blade Circle | Adicionar 2 animações (N+2), redistribuir pela área circular reduzida, mantendo efeitos dentro da área de dano. | Reduzir área de dano e indicador; percentual pendente. Sugestão não aprovada: reduzir superfície em 20%. Preservar dano por inimigo e cadência. | Pendente |
+| Knight | II | Rallying Guard | Aumentar escala visual em 15% (×1,15), preservar posicionamento, velocidade e duração. | Nenhuma alteração mecânica solicitada. | Pendente |
+| Knight | IV | Royal Bladestorm | Reduzir intervalos entre inícios das animações, concentrando a sequência em período menor sem acelerar reprodução individual. Preservar quantidade, escala e distribuição. Sugestão não aprovada: reduzir intervalos em 50%. | Preservar dano total, área e quantidade de hits; sincronizar hits com nova sequência visual. | Pendente |
+| Knight | V | King's Judgment | Reduzir intervalos entre inícios das animações para encurtar a sequência total, sem acelerar reprodução individual. Preservar quantidade, escala e distribuição. Sugestão não aprovada: reduzir intervalos em 50%. | Preservar dano total, área e quantidade de hits; sincronizar hits com nova sequência visual. | Pendente |
 
 ## Convenções da segunda rodada
 

@@ -10,3 +10,4 @@ Este registro incremental contém exclusivamente as cartas e alterações solici
 
 | Classe | Grau | Carta | Ajustes visuais | Ajustes mecânicos | Estado |
 |---|---|---|---|---|---|
+| Alchemist | II | Toxic Cloud | Aumentar de 6 para 8 animações de nuvens. Organizar em anel circular externo com 5 ou 6 efeitos equidistantes e 3 ou 2 efeitos internos, respectivamente, totalizando 8. Distribuição inicial sugerida: 6 externas e 2 internas. Preservar escala e sincronização atuais. | Nenhuma alteração solicitada; preservar dano, área e duração. | Pendente |

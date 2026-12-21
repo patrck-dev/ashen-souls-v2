@@ -20,9 +20,12 @@ enum Pose { IDLE, RUN, BASIC, SKILL, HIT, FAINT }
 ## Ordem no atlas principal: quatro idle, quatro run, hit e faint.
 @export var main_pivots: PackedVector2Array
 @export var attack_pivots: PackedVector2Array
+## Pivô da última célula, quando o atlas possui uma pose de carregamento.
+@export var carry_pivot := Vector2(-1, -1)
 
 var _main_frames: Array[AtlasTexture] = []
 var _attack_frames: Array[AtlasTexture] = []
+var _carry_frame: AtlasTexture
 
 
 func skill_apply_delay() -> float:
@@ -43,6 +46,21 @@ func prepare() -> void:
 
 func main_frame_size() -> float:
 	return sheet.get_width() * 0.25
+
+
+func carry_texture() -> AtlasTexture:
+	if carry_pivot.x < 0.0 or sheet == null:
+		return null
+	if _carry_frame == null:
+		var cell := main_frame_size()
+		var sheet_size := sheet.get_size()
+		_carry_frame = _slice(sheet, Rect2(sheet_size - Vector2.ONE * cell, Vector2.ONE * cell))
+	return _carry_frame
+
+
+func carry_offset(flipped: bool) -> Vector2:
+	var offset := Vector2.ONE * main_frame_size() * 0.5 - carry_pivot
+	return Vector2(-offset.x if flipped else offset.x, offset.y)
 
 
 func frame_texture(pose: Pose, frame: int) -> AtlasTexture:

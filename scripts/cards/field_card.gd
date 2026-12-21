@@ -1,7 +1,7 @@
 class_name FieldCard
 extends BattleCard
 
-enum Activation { MANUAL, RANDOM, GLOBAL, PRIORITY }
+enum Activation { MANUAL, RANDOM, GLOBAL, PRIORITY, CENTER }
 
 const ICON_SIZE := 64
 const ICON_COLUMNS := 5
@@ -19,9 +19,33 @@ const ICON_COLUMNS := 5
 @export var reference_duration_seconds := 0.0
 @export var effects: Array[Dictionary]
 @export var vfx: Array[Dictionary]
+@export var visual_setup: Dictionary
 @export var offensive := false
 
 static var _icons_by_class_rank: Dictionary[StringName, AtlasTexture] = {}
+
+
+func area_selection_color() -> Color:
+	var support := false
+	for effect in effects:
+		if effect.kind in ["heal", "periodic_heal", "heal_per_hit", "attack_buff",
+				"attack_speed_buff", "skill_cooldown_buff", "damage_reduction", "shield"]:
+			support = true
+			break
+	if offensive:
+		return Color(0.98, 0.75, 0.12, 0.18) if support else Color(0.9, 0.12, 0.12, 0.18)
+	return Color(0.20, 0.83, 0.36, 0.18)
+
+
+func area_effect_end() -> float:
+	var end := 0.35
+	for effect in effects:
+		var kind: String = effect.kind
+		if kind in ["periodic_damage", "periodic_heal"]:
+			end = maxf(end, float(effect.pulse_count) * float(effect.pulse_interval_seconds))
+		elif kind == "damage" and int(effect.get("wave_count", 1)) > 1:
+			end = maxf(end, float(effect.first_wave_seconds) + (int(effect.wave_count) - 1) * float(effect.wave_interval_seconds))
+	return end
 
 
 func display_icon() -> AtlasTexture:

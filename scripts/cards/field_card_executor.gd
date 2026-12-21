@@ -13,8 +13,10 @@ class Cast:
 	var phase: float
 	var hits := 0
 	var indicator: FieldCardAimIndicator
-	var minimum_indicator_time := 0.35
-	var pending_area_effects := 0
+	const INDICATOR_DURATION := 0.5
+	var indicator_time_left := INDICATOR_DURATION
+	var active_traps := 0
+	var extra_trap_markers: Array[int] = []
 
 class Pulse:
 	var cast: Cast
@@ -82,7 +84,8 @@ func prepare(card: FieldCard, point: Vector2, bounds: Rect2) -> Cast:
 		return null
 	var attempts := 12 if card.activation == FieldCard.Activation.RANDOM else 1
 	for attempt in attempts:
-		var area := FieldCardArea.new(bounds, point, card.arena_percent)
+		var center := bounds.get_center() if card.activation == FieldCard.Activation.CENTER else point
+		var area := FieldCardArea.new(bounds, center, card.arena_percent)
 		if card.activation == FieldCard.Activation.RANDOM:
 			var minimum := bounds.position + area.axes
 			var maximum := bounds.end - area.axes
@@ -106,7 +109,10 @@ func _make_cast(card: FieldCard, area: FieldCardArea, heroes: Array[BattleHero],
 		if effect.kind != "summon_skeletons" or card.hero_id != &"necromancer":
 			continue
 		var count := int(effect.count)
-		for candidate in area.distributed_points(count * 9, phase):
+		var candidates := area.distributed_points(count * 9, phase)
+		if cast.card.visual_setup.get("mode", "") == "summons":
+			candidates.insert(0, area.center)
+		for candidate in candidates:
 			if not _can_spawn.call(candidate):
 				continue
 			var separated := true
@@ -193,7 +199,7 @@ func execute(cast: Cast) -> void:
 			_:
 				_resolve(cast, effect, heroes)
 	if cast.card.arena_percent > 0:
-		cast.indicator = _vfx.mark_active_area(cast.area)
+		cast.indicator = _vfx.mark_active_area(cast.area, cast.card.area_selection_color())
 		_active_areas.append(cast)
 	_vfx.cast(cast.card, cast.area, heroes, _tower_actor, cast.priority, cast.summon_points, cast.phase)
 
@@ -206,7 +212,6 @@ func _schedule(cast: Cast, effect: Dictionary, interval: float, count: int, firs
 	pulse.until_next = first_delay if first_delay >= 0.0 else pulse.interval
 	pulse.count = count
 	_pulses.append(pulse)
-	cast.pending_area_effects += 1
 
 
 func _resolve(cast: Cast, effect: Dictionary, heroes: Array[BattleHero]) -> void:
@@ -286,7 +291,11 @@ func _apply_status(health: CombatHealth, source: StringName, effect: Dictionary)
 
 
 func _set_traps(cast: Cast, effect: Dictionary) -> void:
-	for point in cast.area.distributed_points(int(effect.count), cast.phase):
+	var count := int(effect.count)
+	var total := maxi(count, int(cast.card.visual_setup.get("count", count)))
+	var points := cast.area.mirrored_points(total, cast.phase)
+	for index in count:
+		var point := points[index]
 		var trap := Trap.new()
 		trap.card = cast.card
 		trap.cast = cast
@@ -295,7 +304,9 @@ func _set_traps(cast: Cast, effect: Dictionary) -> void:
 		trap.remaining = float(effect.duration_seconds)
 		trap.marker = _vfx.trap_marker(cast.card, point, trap.remaining)
 		_traps.append(trap)
-		cast.pending_area_effects += 1
+		cast.active_traps += 1
+	for index in range(count, points.size()):
+		cast.extra_trap_markers.append(_vfx.trap_marker(cast.card, points[index], float(effect.duration_seconds)))
 
 
 func advance(delta: float) -> void:
@@ -315,7 +326,6 @@ func advance(delta: float) -> void:
 			pulse.count -= 1
 			pulse.until_next += pulse.interval
 		if pulse.count == 0:
-			pulse.cast.pending_area_effects -= 1
 			_pulses.remove_at(index)
 	for index in range(_traps.size() - 1, -1, -1):
 		var trap := _traps[index]
@@ -323,13 +333,18 @@ func advance(delta: float) -> void:
 		if trap.remaining > 0.000001 and not _detonate_on_contact(trap):
 			continue
 		_vfx.finish_marker(trap.marker)
-		trap.cast.pending_area_effects -= 1
+		trap.cast.active_traps -= 1
+		if trap.cast.active_traps == 0:
+			for marker in trap.cast.extra_trap_markers:
+				_vfx.finish_marker(marker)
 		_traps.remove_at(index)
 	for index in range(_active_areas.size() - 1, -1, -1):
 		var cast := _active_areas[index]
-		cast.minimum_indicator_time -= delta
-		if cast.pending_area_effects == 0 and cast.minimum_indicator_time <= 0.0:
+		cast.indicator_time_left -= delta
+		if cast.indicator_time_left <= 0.0:
 			_remove_active_area(index)
+		else:
+			cast.indicator.modulate.a = cast.indicator_time_left / Cast.INDICATOR_DURATION
 	for index in range(_summons.size() - 1, -1, -1):
 		if not is_instance_valid(_summons[index]) or not _summons[index].health.is_alive():
 			_summons.remove_at(index)

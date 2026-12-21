@@ -558,6 +558,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/acid-splash.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 8}
 offensive = true
 
 [sub_resource type="Resource" id="field_alchemist_card_2"]
@@ -581,6 +582,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/poison-cloud.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 6, "sync": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_alchemist_card_3"]
@@ -606,6 +608,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/acid-splash.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/power-up-aura.png", "rotation_degrees": 0, "start_delay_seconds": 0.65}
 ])
+visual_setup = {"mode": "actors"}
 offensive = false
 
 [sub_resource type="Resource" id="field_alchemist_card_4"]
@@ -629,6 +632,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/cluster-bomb.png", "rotation_degrees": 0}
 ])
+visual_setup = {"sync": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_alchemist_card_5"]
@@ -652,6 +656,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/toxic-explosion.png", "rotation_degrees": 0}
 ])
+visual_setup = {"sync": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_archer_card_1"]
@@ -674,8 +679,9 @@ effects = Array[Dictionary]([
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arrow-flight.png", "rotation_degrees": 90, "motion": "vertical_fall"},
-{"path": "res://assets/runtime/cards/card-effects/arrow-impact.png", "rotation_degrees": 0}
+{"path": "res://assets/runtime/cards/card-effects/arrow-impact.png", "rotation_degrees": 90}
 ])
+visual_setup = {"count": 6, "groups": 3, "gap": 0.28, "mode": "rain"}
 offensive = true
 
 [sub_resource type="Resource" id="field_archer_card_2"]
@@ -699,6 +705,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shrapnel-blast.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 4, "groups": 2, "random": true, "mode": "rain", "mechanical_waves": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_archer_card_3"]
@@ -714,7 +721,7 @@ icon = ExtResource("icon_archer")
 cost = 2
 activation = 0
 field_targets = Array[StringName]([&"enemies_in_area"])
-arena_percent = 50
+arena_percent = 38
 reference_duration_seconds = 10
 effects = Array[Dictionary]([
 {"kind": "contact_traps", "count": 6, "attack_percent_per_detonation": 100, "duration_seconds": 10, "targets": ["enemies_in_area"], "max_detonations_per_trap": 1}
@@ -723,6 +730,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/rune-trap.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/small-explosion.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 14, "mode": "traps"}
 offensive = true
 
 [sub_resource type="Resource" id="field_archer_card_4"]
@@ -745,8 +753,9 @@ effects = Array[Dictionary]([
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arrow-flight.png", "rotation_degrees": 90, "motion": "vertical_fall"},
-{"path": "res://assets/runtime/cards/card-effects/arrow-impact.png", "rotation_degrees": 0}
+{"path": "res://assets/runtime/cards/card-effects/arrow-impact.png", "rotation_degrees": 90}
 ])
+visual_setup = {"count": 22, "random": true, "mode": "rain", "step": [0.1, 0.18]}
 offensive = true
 
 [sub_resource type="Resource" id="field_archer_card_5"]
@@ -769,8 +778,9 @@ effects = Array[Dictionary]([
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arrow-flight.png", "rotation_degrees": 90, "motion": "vertical_fall"},
-{"path": "res://assets/runtime/cards/card-effects/arrow-impact.png", "rotation_degrees": 0}
+{"path": "res://assets/runtime/cards/card-effects/arrow-impact.png", "rotation_degrees": 90}
 ])
+visual_setup = {"count": 32, "random": true, "mode": "rain", "step": [0.055, 0.1], "diagonal": 24}
 offensive = true
 
 [sub_resource type="Resource" id="field_assassin_card_1"]
@@ -794,6 +804,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/dagger-slash.png", "variable_radial_rotation": true}
 ])
+visual_setup = {"count": 5, "scale": 0.85, "random": true, "step": [0.055, 0.08], "once": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_assassin_card_2"]
@@ -803,20 +814,21 @@ hero_id = &"assassin"
 rank = 2
 title_en = "Veil of Shadows"
 title_pt_br = "Véu das Sombras"
-description_en = "Shadows protect all living heroes."
-description_pt_br = "Proteção coletiva."
+description_en = "Ward all living heroes against damage for 15 seconds."
+description_pt_br = "Protege todos os heróis vivos contra dano por 15 segundos."
 icon = ExtResource("icon_assassin")
 cost = 1
 activation = 2
 field_targets = Array[StringName]([&"living_heroes"])
 arena_percent = 0
-reference_duration_seconds = 5
+reference_duration_seconds = 15
 effects = Array[Dictionary]([
-{"kind": "damage_reduction", "reduction_percent": 15, "duration_seconds": 5, "targets": ["living_heroes"]}
+{"kind": "damage_reduction", "reduction_percent": 15, "duration_seconds": 15, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/cloak-shimmer.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.225, "layer": 1, "y": 2, "duration": 15, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_assassin_card_3"]
@@ -840,6 +852,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shadow-burst.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 8}
 offensive = true
 
 [sub_resource type="Resource" id="field_assassin_card_4"]
@@ -863,6 +876,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shadow-spikes.png", "rotation_degrees": 0}
 ])
+visual_setup = {"sync": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_assassin_card_5"]
@@ -886,6 +900,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shadow-explosion.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 32, "random": true, "step": [0.035, 0.055]}
 offensive = true
 
 [sub_resource type="Resource" id="field_barbarian_card_1"]
@@ -909,6 +924,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/ground-slam.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 5, "once": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_barbarian_card_2"]
@@ -918,21 +934,22 @@ hero_id = &"barbarian"
 rank = 2
 title_en = "War Cry"
 title_pt_br = "Grito de Guerra"
-description_en = "Empowers all living heroes."
-description_pt_br = "Fortalece todos os heróis."
+description_en = "Increases every living hero’s attack for 12 seconds."
+description_pt_br = "Aumenta o ataque de todos os heróis vivos por 12 segundos."
 icon = ExtResource("icon_barbarian")
 cost = 1
 activation = 2
 field_targets = Array[StringName]([&"living_heroes"])
 arena_percent = 0
-reference_duration_seconds = 6
+reference_duration_seconds = 12
 effects = Array[Dictionary]([
-{"kind": "attack_buff", "increase_percent": 20, "duration_seconds": 6, "targets": ["living_heroes"]}
+{"kind": "attack_buff", "increase_percent": 20, "duration_seconds": 12, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/berserk.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/enrage-flare.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.1, "duration": 12, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_barbarian_card_3"]
@@ -956,6 +973,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shockwave-ring.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 6}
 offensive = true
 
 [sub_resource type="Resource" id="field_barbarian_card_4"]
@@ -965,11 +983,11 @@ hero_id = &"barbarian"
 rank = 4
 title_en = "Earthbreaker"
 title_pt_br = "Ruptura da Terra"
-description_en = "Fissures split the ground."
-description_pt_br = "Rupturas distribuídas pelo solo."
+description_en = "Ruptures strike the ground around the arena center automatically."
+description_pt_br = "Rupturas atingem automaticamente o solo ao redor do centro da arena."
 icon = ExtResource("icon_barbarian")
 cost = 3
-activation = 1
+activation = 4
 field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 1.5
@@ -980,6 +998,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/ground-crack-warn.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/rock-shatter.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 8, "scale": 1.1}
 offensive = true
 
 [sub_resource type="Resource" id="field_barbarian_card_5"]
@@ -1004,6 +1023,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/ground-slam.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/shockwave-ring.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 24, "random": true, "step": [0.1, 0.2], "batch": [1, 3]}
 offensive = true
 
 [sub_resource type="Resource" id="field_bard_card_1"]
@@ -1027,6 +1047,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/buff-arrow.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.4, "layer": -1}
 offensive = false
 
 [sub_resource type="Resource" id="field_bard_card_2"]
@@ -1036,20 +1057,21 @@ hero_id = &"bard"
 rank = 2
 title_en = "Quick Tempo"
 title_pt_br = "Ritmo Acelerado"
-description_en = "Speeds up basic attacks and leaves trails of motion."
-description_pt_br = "Acelera ataques básicos; rastros de velocidade."
+description_en = "Increases allied basic attack speed for 9 seconds."
+description_pt_br = "Aumenta a velocidade dos ataques básicos aliados por 9 segundos."
 icon = ExtResource("icon_bard")
 cost = 1
 activation = 2
 field_targets = Array[StringName]([&"living_heroes"])
 arena_percent = 0
-reference_duration_seconds = 6
+reference_duration_seconds = 9
 effects = Array[Dictionary]([
-{"kind": "attack_speed_buff", "increase_percent": 20, "duration_seconds": 6, "targets": ["living_heroes"]}
+{"kind": "attack_speed_buff", "increase_percent": 20, "duration_seconds": 9, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/speed-lines.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.2, "duration": 9, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_bard_card_3"]
@@ -1074,6 +1096,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shockwave-ring.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/sonic-boom.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 8, "sync": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_bard_card_4"]
@@ -1083,21 +1106,22 @@ hero_id = &"bard"
 rank = 4
 title_en = "Anthem of Valor"
 title_pt_br = "Hino do Valor"
-description_en = "Empowers and protects all living heroes."
-description_pt_br = "Fortalecimento coletivo."
+description_en = "Boosts attack and reduces damage taken for 11 seconds."
+description_pt_br = "Aumenta o ataque e reduz o dano recebido por 11 segundos."
 icon = ExtResource("icon_bard")
 cost = 3
 activation = 2
 field_targets = Array[StringName]([&"living_heroes"])
 arena_percent = 0
-reference_duration_seconds = 8
+reference_duration_seconds = 11
 effects = Array[Dictionary]([
-{"kind": "attack_buff", "increase_percent": 15, "duration_seconds": 8, "targets": ["living_heroes"]},
-{"kind": "damage_reduction", "reduction_percent": 15, "duration_seconds": 8, "targets": ["living_heroes"]}
+{"kind": "attack_buff", "increase_percent": 15, "duration_seconds": 11, "targets": ["living_heroes"]},
+{"kind": "damage_reduction", "reduction_percent": 15, "duration_seconds": 11, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/power-up-aura.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "duration": 11, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_bard_card_5"]
@@ -1107,22 +1131,23 @@ hero_id = &"bard"
 rank = 5
 title_en = "Symphony of War"
 title_pt_br = "Sinfonia da Guerra"
-description_en = "A symphony empowers all living heroes."
-description_pt_br = "Sinfonia coletiva."
+description_en = "Boosts attack, attack speed and skill cooldown reduction for 13 seconds."
+description_pt_br = "Aumenta ataque, velocidade de ataque e redução de recarga por 13 segundos."
 icon = ExtResource("icon_bard")
 cost = 3
 activation = 2
 field_targets = Array[StringName]([&"living_heroes"])
 arena_percent = 0
-reference_duration_seconds = 8
+reference_duration_seconds = 13
 effects = Array[Dictionary]([
-{"kind": "attack_buff", "increase_percent": 20, "duration_seconds": 8, "targets": ["living_heroes"]},
-{"kind": "attack_speed_buff", "increase_percent": 20, "duration_seconds": 8, "targets": ["living_heroes"]},
-{"kind": "skill_cooldown_buff", "reduction_percent": 15, "duration_seconds": 8, "targets": ["living_heroes"]}
+{"kind": "attack_buff", "increase_percent": 20, "duration_seconds": 13, "targets": ["living_heroes"]},
+{"kind": "attack_speed_buff", "increase_percent": 20, "duration_seconds": 13, "targets": ["living_heroes"]},
+{"kind": "skill_cooldown_buff", "reduction_percent": 15, "duration_seconds": 13, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/music-notes.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.25, "layer": 1, "duration": 13, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_cleric_card_1"]
@@ -1132,8 +1157,8 @@ hero_id = &"cleric"
 rank = 1
 title_en = "Prayer of Healing"
 title_pt_br = "Prece de Cura"
-description_en = "Heals all living heroes."
-description_pt_br = "Cura todos os heróis."
+description_en = "Heals all living allied heroes for 36% of their maximum HP."
+description_pt_br = "Cura todos os heróis aliados vivos em 36% do PV máximo."
 icon = ExtResource("icon_cleric")
 cost = 1
 activation = 2
@@ -1141,11 +1166,12 @@ field_targets = Array[StringName]([&"living_heroes"])
 arena_percent = 0
 reference_duration_seconds = 1
 effects = Array[Dictionary]([
-{"kind": "heal", "max_hp_percent": 12, "targets": ["living_heroes"]}
+{"kind": "heal", "max_hp_percent": 36, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/heal-plus.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.25, "layer": 1}
 offensive = false
 
 [sub_resource type="Resource" id="field_cleric_card_2"]
@@ -1155,8 +1181,8 @@ hero_id = &"cleric"
 rank = 2
 title_en = "Divine Blessing"
 title_pt_br = "Bênção Divina"
-description_en = "Heals and empowers all living heroes."
-description_pt_br = "Cura e fortalece."
+description_en = "Heals living allies for 30% of their maximum HP and boosts their attack."
+description_pt_br = "Cura aliados vivos em 30% do PV máximo e aumenta seu ataque."
 icon = ExtResource("icon_cleric")
 cost = 1
 activation = 2
@@ -1164,12 +1190,13 @@ field_targets = Array[StringName]([&"living_heroes"])
 arena_percent = 0
 reference_duration_seconds = 6
 effects = Array[Dictionary]([
-{"kind": "heal", "max_hp_percent": 10, "targets": ["living_heroes"]},
+{"kind": "heal", "max_hp_percent": 30, "targets": ["living_heroes"]},
 {"kind": "attack_buff", "increase_percent": 15, "duration_seconds": 6, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/blessed.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.25, "layer": 1}
 offensive = false
 
 [sub_resource type="Resource" id="field_cleric_card_3"]
@@ -1179,8 +1206,8 @@ hero_id = &"cleric"
 rank = 3
 title_en = "Sacred Ground"
 title_pt_br = "Solo Sagrado"
-description_en = "Heals allies inside the target region."
-description_pt_br = "Cura aliados dentro da região."
+description_en = "Fully heals living allies in the chosen area."
+description_pt_br = "Restaura todo o PV dos aliados vivos na área escolhida."
 icon = ExtResource("icon_cleric")
 cost = 2
 activation = 0
@@ -1188,11 +1215,12 @@ field_targets = Array[StringName]([&"living_heroes_in_area"])
 arena_percent = 50
 reference_duration_seconds = 6
 effects = Array[Dictionary]([
-{"kind": "periodic_heal", "max_hp_percent_per_pulse": 3, "pulse_count": 6, "targets": ["living_heroes_in_area"], "pulse_interval_seconds": 1}
+{"kind": "heal", "max_hp_percent": 100, "targets": ["living_heroes_in_area"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/sanctuary.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "regional": true, "once": true, "scale": 1.3, "layer": -1, "y": 6}
 offensive = false
 
 [sub_resource type="Resource" id="field_cleric_card_4"]
@@ -1202,21 +1230,21 @@ hero_id = &"cleric"
 rank = 4
 title_en = "Greater Restoration"
 title_pt_br = "Restauração Maior"
-description_en = "Heals all heroes, with extra healing for the most injured."
-description_pt_br = "Cura coletiva prioritária."
+description_en = "Fully heals all living allied heroes."
+description_pt_br = "Restaura todo o PV dos heróis aliados vivos."
 icon = ExtResource("icon_cleric")
 cost = 3
 activation = 2
-field_targets = Array[StringName]([&"living_heroes", &"most_injured_living_hero"])
+field_targets = Array[StringName]([&"living_heroes"])
 arena_percent = 0
 reference_duration_seconds = 1
 effects = Array[Dictionary]([
-{"kind": "heal", "max_hp_percent": 20, "targets": ["living_heroes"]},
-{"kind": "priority_heal", "extra_max_hp_percent": 15, "targets": ["most_injured_living_hero"]}
+{"kind": "heal", "max_hp_percent": 100, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/holy-heal.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.8, "layer": 1, "y": 8, "once": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_cleric_card_5"]
@@ -1226,8 +1254,8 @@ hero_id = &"cleric"
 rank = 5
 title_en = "Divine Grace"
 title_pt_br = "Graça Divina"
-description_en = "Heals heroes immediately and restores more health over time."
-description_pt_br = "Cura e regeneração."
+description_en = "Fully heals all living allied heroes."
+description_pt_br = "Restaura todo o PV dos heróis aliados vivos."
 icon = ExtResource("icon_cleric")
 cost = 3
 activation = 2
@@ -1235,12 +1263,12 @@ field_targets = Array[StringName]([&"living_heroes"])
 arena_percent = 0
 reference_duration_seconds = 6
 effects = Array[Dictionary]([
-{"kind": "heal", "max_hp_percent": 20, "targets": ["living_heroes"]},
-{"kind": "periodic_heal", "max_hp_percent_per_pulse": 3, "pulse_count": 6, "targets": ["living_heroes"], "pulse_interval_seconds": 1}
+{"kind": "heal", "max_hp_percent": 100, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/angel-feathers.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "layer": 1, "once": true, "backdrop": true, "backdrop_scale": 1.3, "backdrop_y": 6}
 offensive = false
 
 [sub_resource type="Resource" id="field_druid_card_1"]
@@ -1264,6 +1292,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/thorn-wall.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 6, "random": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_druid_card_2"]
@@ -1287,6 +1316,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/bloom-heal.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.2, "layer": 1}
 offensive = false
 
 [sub_resource type="Resource" id="field_druid_card_3"]
@@ -1311,6 +1341,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/sprout-burst.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 8, "regional_actors": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_druid_card_4"]
@@ -1358,6 +1389,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/nature-cast.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 14, "radial_distribution": true, "regional_actors": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_firemage_card_1"]
@@ -1381,6 +1413,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/fire-nova.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 6}
 offensive = true
 
 [sub_resource type="Resource" id="field_firemage_card_2"]
@@ -1404,6 +1437,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/ground-flames.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 8}
 offensive = true
 
 [sub_resource type="Resource" id="field_firemage_card_3"]
@@ -1413,11 +1447,11 @@ hero_id = &"firemage"
 rank = 3
 title_en = "Pillars of Fire"
 title_pt_br = "Pilares de Fogo"
-description_en = "Pillars of flame erupt across the region."
-description_pt_br = "Pilares distribuídos."
+description_en = "Pillars of fire erupt around the arena center automatically."
+description_pt_br = "Pilares de fogo irrompem automaticamente ao redor do centro da arena."
 icon = ExtResource("icon_firemage")
 cost = 2
-activation = 1
+activation = 4
 field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 2
@@ -1450,6 +1484,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/fire-tornado.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 7, "motion": 22, "sync": true, "fade": 0.5}
 offensive = true
 
 [sub_resource type="Resource" id="field_firemage_card_5"]
@@ -1459,8 +1494,8 @@ hero_id = &"firemage"
 rank = 5
 title_en = "Meteor Storm"
 title_pt_br = "Tempestade de Meteoros"
-description_en = "Meteors strike in waves."
-description_pt_br = "Impactos escalonados."
+description_en = "Meteors fall individually across the affected region."
+description_pt_br = "Meteoros caem individualmente pela região afetada."
 icon = ExtResource("icon_firemage")
 cost = 3
 activation = 1
@@ -1474,6 +1509,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/meteor-shadow.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/meteor-strike.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 24, "mode": "meteor", "step": [0.065, 0.11], "scale": 1.15, "random": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_guardian_card_1"]
@@ -1497,6 +1533,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/frost-armor.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.25, "layer": -1, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_guardian_card_2"]
@@ -1520,6 +1557,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/bubble-shield.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.3, "y": 8, "layer": 1, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_guardian_card_3"]
@@ -1543,6 +1581,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/mana-shield.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 2, "tower_scale": 4, "layer": 1, "y": 6, "tower_y": 10, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_guardian_card_4"]
@@ -1567,6 +1606,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/shield-bubble.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.15, "layer": 1, "y": 8, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_guardian_card_5"]
@@ -1576,20 +1616,21 @@ hero_id = &"guardian"
 rank = 5
 title_en = "Unbreakable Bastion"
 title_pt_br = "Bastião Inquebrável"
-description_en = "Grants reinforced shields to heroes and the tower."
-description_pt_br = "Proteção reforçada."
+description_en = "Shields living heroes and the tower for 14 seconds."
+description_pt_br = "Protege heróis vivos e a torre com escudos por 14 segundos."
 icon = ExtResource("icon_guardian")
 cost = 3
 activation = 2
 field_targets = Array[StringName]([&"living_heroes", &"tower"])
 arena_percent = 0
-reference_duration_seconds = 10
+reference_duration_seconds = 14
 effects = Array[Dictionary]([
-{"kind": "shield", "max_hp_percent": 30, "duration_seconds": 10, "targets": ["living_heroes", "tower"]}
+{"kind": "shield", "max_hp_percent": 30, "duration_seconds": 14, "targets": ["living_heroes", "tower"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/energy-shield.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 2, "tower_scale": 3, "layer": 1, "y": 8, "duration": 14, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_knight_card_1"]
@@ -1613,6 +1654,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/spin-slash.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 6, "scale": 1.15, "once": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_knight_card_2"]
@@ -1622,21 +1664,22 @@ hero_id = &"knight"
 rank = 2
 title_en = "Rallying Guard"
 title_pt_br = "Guarda Motivadora"
-description_en = "Improves offense and defense for all living heroes."
-description_pt_br = "Ofensiva e defesa."
+description_en = "Boosts attack and reduces damage taken for 8 seconds."
+description_pt_br = "Aumenta o ataque e reduz o dano recebido por 8 segundos."
 icon = ExtResource("icon_knight")
 cost = 1
 activation = 2
 field_targets = Array[StringName]([&"living_heroes"])
 arena_percent = 0
-reference_duration_seconds = 6
+reference_duration_seconds = 8
 effects = Array[Dictionary]([
-{"kind": "attack_buff", "increase_percent": 10, "duration_seconds": 6, "targets": ["living_heroes"]},
-{"kind": "damage_reduction", "reduction_percent": 15, "duration_seconds": 6, "targets": ["living_heroes"]}
+{"kind": "attack_buff", "increase_percent": 10, "duration_seconds": 8, "targets": ["living_heroes"]},
+{"kind": "damage_reduction", "reduction_percent": 15, "duration_seconds": 8, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/blessed.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.5, "layer": 1, "duration": 8, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_knight_card_3"]
@@ -1646,11 +1689,11 @@ hero_id = &"knight"
 rank = 3
 title_en = "Sword Storm"
 title_pt_br = "Tempestade de Espadas"
-description_en = "Silver spectral swords strike the region."
-description_pt_br = "Espadas espectrais prateadas."
+description_en = "Silver spectral swords fall around the arena center automatically."
+description_pt_br = "Espadas espectrais prateadas caem automaticamente ao redor do centro da arena."
 icon = ExtResource("icon_knight")
 cost = 2
-activation = 1
+activation = 4
 field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 2
@@ -1660,6 +1703,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/holy-sword-fall.png", "rotation_degrees": 0, "experimental_recolor": true}
 ])
+visual_setup = {"count": 15, "step": [0.1, 0.1], "random": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_knight_card_4"]
@@ -1669,11 +1713,11 @@ hero_id = &"knight"
 rank = 4
 title_en = "Royal Bladestorm"
 title_pt_br = "Tormenta Real de Lâminas"
-description_en = "Circles of blades sweep across the region."
-description_pt_br = "Círculos de lâminas distribuídos."
+description_en = "Circles of blades sweep around the arena center automatically."
+description_pt_br = "Círculos de lâminas varrem automaticamente a região central da arena."
 icon = ExtResource("icon_knight")
 cost = 3
-activation = 1
+activation = 4
 field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 75
 reference_duration_seconds = 2
@@ -1684,6 +1728,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/spin-slash.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/attack-glint.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 24, "step": [0.1, 0.1], "random": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_knight_card_5"]
@@ -1708,6 +1753,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/holy-sword-fall.png", "rotation_degrees": 0, "experimental_recolor": true},
 {"path": "res://assets/runtime/cards/card-effects/shockwave-ring.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 36, "step": [0.1, 0.1], "random": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_lancer_card_1"]
@@ -1731,6 +1777,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/bone-spike-erupt.png", "rotation_degrees": 0, "experimental_recolor": true}
 ])
+visual_setup = {"count": 6, "step": [0.1, 0.1]}
 offensive = true
 
 [sub_resource type="Resource" id="field_lancer_card_2"]
@@ -1754,6 +1801,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/spear-thrust.png", "rotation_degrees": 90, "motion": "vertical_fall"}
 ])
+visual_setup = {"count": 12, "step": [0.1, 0.1]}
 offensive = true
 
 [sub_resource type="Resource" id="field_lancer_card_3"]
@@ -1777,6 +1825,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/crater-impact.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 15, "step": [0.1, 0.1], "random": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_lancer_card_4"]
@@ -1786,11 +1835,11 @@ hero_id = &"lancer"
 rank = 4
 title_en = "Lance Storm"
 title_pt_br = "Tempestade de Lanças"
-description_en = "Waves of spears fall from above."
-description_pt_br = "Ondas de lanças celestes."
+description_en = "Waves of spears fall automatically around the arena center."
+description_pt_br = "Ondas de lanças caem automaticamente ao redor do centro da arena."
 icon = ExtResource("icon_lancer")
 cost = 3
-activation = 1
+activation = 4
 field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 4
@@ -1800,6 +1849,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/spear-thrust.png", "rotation_degrees": 90, "motion": "vertical_fall"}
 ])
+visual_setup = {"count": 20, "step": [0.1, 0.1], "random": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_lancer_card_5"]
@@ -1824,6 +1874,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/air-burst.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 9, "step": [0.1, 0.1]}
 offensive = true
 
 [sub_resource type="Resource" id="field_mage_card_1"]
@@ -1847,6 +1898,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arcane-burst.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 5}
 offensive = true
 
 [sub_resource type="Resource" id="field_mage_card_2"]
@@ -1856,11 +1908,11 @@ hero_id = &"mage"
 rank = 2
 title_en = "Thunder Field"
 title_pt_br = "Campo de Trovões"
-description_en = "Vertical lightning bolts strike the region."
-description_pt_br = "Relâmpagos verticais."
+description_en = "Lightning strikes automatically around the arena center."
+description_pt_br = "Relâmpagos atingem automaticamente a região central da arena."
 icon = ExtResource("icon_mage")
 cost = 1
-activation = 1
+activation = 4
 field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 50
 reference_duration_seconds = 2
@@ -1896,6 +1948,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arcane-burst.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/arcane-beam.png", "rotation_degrees": 90, "anchor": "ground"}
 ])
+visual_setup = {"count": 20, "step": [0.1, 0.1], "random": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_mage_card_4"]
@@ -1905,11 +1958,11 @@ hero_id = &"mage"
 rank = 4
 title_en = "Arcane Rain"
 title_pt_br = "Chuva Arcana"
-description_en = "Arcane rain deals periodic damage."
-description_pt_br = "Chuva arcana."
+description_en = "Arcane rain deals periodic damage around the arena center automatically."
+description_pt_br = "A chuva arcana causa dano periódico automaticamente ao redor do centro da arena."
 icon = ExtResource("icon_mage")
 cost = 3
-activation = 1
+activation = 4
 field_targets = Array[StringName]([&"enemies_in_area"])
 arena_percent = 75
 reference_duration_seconds = 4
@@ -1919,6 +1972,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/arcane-rain.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 16, "step": [0.1, 0.1], "random": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_mage_card_5"]
@@ -1928,13 +1982,13 @@ hero_id = &"mage"
 rank = 5
 title_en = "Arcane Singularity"
 title_pt_br = "Singularidade Arcana"
-description_en = "Implosions strike across the target region."
-description_pt_br = "Implosões distribuídas."
+description_en = "Implosions strike enemies across the entire arena automatically."
+description_pt_br = "Implosões atingem automaticamente os inimigos em toda a arena."
 icon = ExtResource("icon_mage")
 cost = 3
-activation = 0
+activation = 2
 field_targets = Array[StringName]([&"enemies_in_area"])
-arena_percent = 75
+arena_percent = 100
 reference_duration_seconds = 2
 effects = Array[Dictionary]([
 {"kind": "damage", "attack_percent": 180, "wave_count": 3, "first_wave_seconds": 0.1, "wave_interval_seconds": 0.55, "targets": ["enemies_in_area"]}
@@ -1942,6 +1996,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/void-implosion.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 32, "step": [0.1, 0.1], "random": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_necromancer_card_1"]
@@ -1965,6 +2020,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/bone-spike-erupt.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 8, "scale": 0.85, "once": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_necromancer_card_2"]
@@ -1988,6 +2044,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/grave-rise.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "summons"}
 offensive = false
 
 [sub_resource type="Resource" id="field_necromancer_card_3"]
@@ -2012,6 +2069,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/soul-harvest.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 8, "groups": 2, "gap": 0.85}
 offensive = true
 
 [sub_resource type="Resource" id="field_necromancer_card_4"]
@@ -2060,6 +2118,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/dark-mist.png", "rotation_degrees": 0},
 {"path": "res://assets/runtime/cards/card-effects/shadow-tendrils.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "fade_layer", "fade": 1.1}
 offensive = true
 
 [sub_resource type="Resource" id="field_paladin_card_1"]
@@ -2083,6 +2142,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/holy-smite.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 7}
 offensive = true
 
 [sub_resource type="Resource" id="field_paladin_card_2"]
@@ -2092,20 +2152,21 @@ hero_id = &"paladin"
 rank = 2
 title_en = "Divine Protection"
 title_pt_br = "Proteção Divina"
-description_en = "Protects all living heroes."
-description_pt_br = "Proteção coletiva."
+description_en = "Protects living heroes from damage for 10 seconds."
+description_pt_br = "Protege os heróis vivos contra dano por 10 segundos."
 icon = ExtResource("icon_paladin")
 cost = 1
 activation = 2
 field_targets = Array[StringName]([&"living_heroes"])
 arena_percent = 0
-reference_duration_seconds = 6
+reference_duration_seconds = 10
 effects = Array[Dictionary]([
-{"kind": "damage_reduction", "reduction_percent": 20, "duration_seconds": 6, "targets": ["living_heroes"]}
+{"kind": "damage_reduction", "reduction_percent": 20, "duration_seconds": 10, "targets": ["living_heroes"]}
 ])
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/halo-crown.png", "rotation_degrees": 0}
 ])
+visual_setup = {"mode": "actors", "scale": 1.15, "layer": 1, "y": -70, "duration": 10, "sync": true}
 offensive = false
 
 [sub_resource type="Resource" id="field_paladin_card_3"]
@@ -2129,6 +2190,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/holy-explosion.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 8, "scale": 1.15, "once": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_paladin_card_4"]
@@ -2152,6 +2214,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/holy-sword-fall.png", "rotation_degrees": 0}
 ])
+visual_setup = {"sync": true}
 offensive = true
 
 [sub_resource type="Resource" id="field_paladin_card_5"]
@@ -2177,6 +2240,7 @@ vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/divine-beam.png", "rotation_degrees": 0, "anchor": "ground"},
 {"path": "res://assets/runtime/cards/card-effects/holy-nova.png", "rotation_degrees": 0}
 ])
+visual_setup = {"count": 20, "regional_actors": true}
 offensive = true
 
 [resource]

@@ -9,6 +9,7 @@
 [sub_resource type="Resource" id="Animation"]
 script = ExtResource("4")
 sheet = ExtResource("2")
+carry_pivot = Vector2(30, 61)
 attack_sheet = ExtResource("3")
 basic_frame = 2
 skill_apply_frame = 4

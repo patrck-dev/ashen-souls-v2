@@ -136,6 +136,7 @@ func _update_area_indicator() -> void:
 		_area_indicator.z_index = -1
 		add_child(_area_indicator)
 	var area := FieldCardArea.new(field_card_arena, _preview_point, _preview_card.arena_percent)
+	_area_indicator.fill = _preview_card.area_selection_color()
 	_area_indicator.present(area)
 
 

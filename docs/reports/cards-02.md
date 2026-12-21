@@ -44,7 +44,7 @@ Após a conferência manual da prévia, o desenvolvedor pediu um indicador está
 
 Os efeitos das cartas agora são ordenados individualmente pela base visível dos sprites, no mesmo grupo dos personagens e da torre. O pivô visual da torre foi alinhado ao pé da construção, preservando sua colisão. A conferência de sobreposição aguarda o F5.
 
-Após a confirmação de uma carta de área, o terreno permanece marcado até o último pulso, a última onda ou a retirada da última armadilha. Em efeitos instantâneos, o marcador fica brevemente visível. A animação tem seu próprio relógio e conclui o ciclo atual antes de desaparecer em uma transição curta de opacidade. O alcance e os instantes do dano permanecem iguais. Cancelar a mira remove somente a prévia. Limpar ou reiniciar a arena remove todos os marcadores e VFX.
+Após a confirmação de uma carta de área, o marcador fica na região resolvida e começa imediatamente um fade de 0,5 s. A animação tem seu próprio relógio e conclui o ciclo atual antes de desaparecer em uma transição curta de opacidade. O alcance e os instantes do dano permanecem iguais. Cancelar a mira remove somente a prévia. Limpar ou reiniciar a arena remove todos os marcadores e VFX.
 
 O tamanho visual agora usa unidades de mundo. Os efeitos regionais têm uma extensão padrão de 104 px, os de suporte 68 px e os sprites das flechas 44 px. Em Arrow Rain, Endless Rain e Skyfall, a flecha cai até o ponto de impacto, onde o sprite de impacto entra direto no quadro de contato, depois dos três quadros de deslocamento horizontal da folha original. A sequência de impacto termina normalmente. Alcance, dano e cadência mecânica foram preservados.
 

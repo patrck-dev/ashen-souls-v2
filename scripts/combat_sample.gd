@@ -202,6 +202,11 @@ func _update_hero_drag_preview() -> void:
 	var point := get_global_mouse_position()
 	_hero_drag_ghost.texture = source.texture
 	_hero_drag_ghost.offset = source.offset
+	if source.profile != null:
+		var carry := source.profile.carry_texture()
+		if carry != null:
+			_hero_drag_ghost.texture = carry
+			_hero_drag_ghost.offset = source.profile.carry_offset(source.flip_h)
 	_hero_drag_ghost.centered = source.centered
 	_hero_drag_ghost.flip_h = source.flip_h
 	_hero_drag_ghost.texture_filter = source.texture_filter

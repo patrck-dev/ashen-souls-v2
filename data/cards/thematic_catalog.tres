@@ -828,7 +828,7 @@ effects = Array[Dictionary]([
 vfx = Array[Dictionary]([
 {"path": "res://assets/runtime/cards/card-effects/cloak-shimmer.png", "rotation_degrees": 0}
 ])
-visual_setup = {"mode": "actors", "scale": 1.225, "layer": 1, "y": 10, "duration": 15, "sync": true, "x": 5}
+visual_setup = {"mode": "actors", "scale": 1.225, "layer": 1, "y": 7, "duration": 15, "sync": true, "x": 5}
 offensive = false
 
 [sub_resource type="Resource" id="field_assassin_card_3"]
